@@ -5,7 +5,7 @@ set -euo pipefail
 #
 # Usage:
 #   ./setup-web.sh                    # interactive (asks for user/binary path)
-#   ./setup-web.sh --user william-pereira --bin /home/owner/.opencode/bin/opencode
+#   ./setup-web.sh --user OWNER_NAME --bin /home/OWNER_NAME/.opencode/bin/opencode
 #   ./setup-web.sh --uninstall        # remove the service
 
 OPENCODE_BIN="${OPENCODE_BIN:-}"
