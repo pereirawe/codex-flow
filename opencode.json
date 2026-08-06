@@ -250,7 +250,7 @@
     },
     "skills": {
         "paths": [
-            "/home/OWNER_NAME/.config/opencode/vendor"
+            "~/.config/opencode/vendor"
         ]
     }
 }
