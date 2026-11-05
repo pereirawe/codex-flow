@@ -1,3 +1,5 @@
+> **Archived.** Active routing and agents: see [`README.md`](README.md) in this folder and `standards/design-pipeline.md`.
+
 CHAT COMPARTILHADO NO LINK - <redacted>
 
 ## ISSUES QUE EU IDENTIFIQUEI
