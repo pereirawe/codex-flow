@@ -134,10 +134,10 @@ merged issues stay resolved; the failed issue keeps its current status.
 On success **or** stop, this parent agent reads
 `~/.codex/flow/skills/shared/flow-steward/SKILL.md` and runs it once for
 `develop-full`. Cover tokens/cost, skills/agents, permissions, integrations,
-and one best practice. Prefer `flow-steward.sh retro …` so the lenses are
-ledgered under `.local/steward/retros/`. Apply at most one durable fix
-(≤12 lines) or record why nothing changed. Never skip because the run “looked
-fine”.
+and one best practice. **Must** call `flow-steward.sh retro …` (not bare
+`record`) so lenses are ledgered under `.local/steward/retros/`. Apply at most
+one durable fix (≤12 lines) that makes the next loop cheaper or clearer — or
+ledger why nothing changed. Never skip because the run “looked fine”.
 
 ### Loop profiles
 

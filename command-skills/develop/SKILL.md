@@ -114,7 +114,8 @@ exit when both channels fail → STOP the list. Delivered issues stay
 After success **or** stop — in this parent agent, read
 `~/.codex/flow/skills/shared/flow-steward/SKILL.md` and run the steward once for
 `develop`. Cover tokens/cost, skills/agents, permissions, integrations, and one
-best practice. Prefer `flow-steward.sh retro …` so the lenses are ledgered.
-Apply at most one durable fix (≤12 lines) or record why nothing changed. Never
-skip because the run “looked fine”.
+best practice. **Must** call `flow-steward.sh retro …` (not bare `record`) so
+lenses are ledgered under `.local/steward/retros/`. Apply at most one durable
+fix (≤12 lines) that makes the next loop cheaper or clearer — or ledger why
+nothing changed. Never skip because the run “looked fine”.
 
