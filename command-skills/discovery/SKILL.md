@@ -85,8 +85,9 @@ bash ~/.codex/flow/scripts/metrics-record.sh \
 
 7. **Loop retrospective (mandatory)**: read
    `~/.codex/flow/skills/shared/flow-steward/SKILL.md` for `discovery`. Cover
-   tokens, skills/agents, permissions, integrations; prefer
-   `flow-steward.sh retro …`. One durable fix or record why none.
+   tokens, skills/agents, permissions, integrations; **must** call
+   `flow-steward.sh retro …` (not bare `record`). One durable fix that cheapens
+   the next loop, or ledger why none.
 
 ### Quality bar (fail closed)
 
