@@ -38,10 +38,12 @@ Check if the Pull Request for an issue has been merged and auto-archive if so.
 
    **a. If `- PR: #<n>` field exists** → use `gh pr view <n>` directly
 
-   **b. If no PR field** → search merged PRs:
+   **b. If no PR field** → search merged PRs (local id, not Remote — issue #18):
    - Try `gh pr list --search "Issue: #<local-id> in:body" --state merged`
-   - If ambiguous, list all merged PRs and filter by branch matching
-     `issue-<remote-id>-*` (where remote-id is from `Remote:` field)
+     (`create-pr.sh` writes `Issue: #<local-id>` in the body)
+   - Also try `Closes #<remote-id>` when `Remote:` is set
+   - If ambiguous, list merged PRs and filter by branch matching
+     `issue-<local-id>-*` (same slug pattern as `promote.sh`)
 
 3. **If merged** → add `- PR: #<n>` field, update status to `resolved`,
    run `close_issue.sh <id>` to archive

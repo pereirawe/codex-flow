@@ -59,31 +59,50 @@ BASE="$BASE_ARG"
 if [[ -z "$BASE" && -n "$BASE_REF" && "$BASE_REF" != "-" ]]; then
   BASE="$BASE_REF"
 fi
-if [[ -z "$BASE" ]]; then
-  BASE=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null \
-      || git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's#.*/##' \
-      || echo "main")
+if [[ -z "$BASE" || "$BASE" == "-" ]]; then
+  BASE=""
+  if ref=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null); then
+    BASE="${ref#refs/remotes/origin/}"
+  fi
+  BASE="${BASE#origin/}"
+  if [[ -z "$BASE" || "$BASE" == "HEAD" ]]; then
+    BASE=""
+    if ref=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null); then
+      BASE="${ref#origin/}"
+    fi
+    BASE="${BASE#origin/}"
+  fi
+  if [[ -z "$BASE" || "$BASE" == "HEAD" ]]; then
+    BASE="main"
+  fi
+fi
+BASE="${BASE#origin/}"
+[[ "$BASE" == "HEAD" ]] && BASE="main"
+
+# Issue #7: never archive without a proven PR merge path.
+if [[ -z "$PR_ID" || "$PR_ID" == "-" ]]; then
+  echo "[merge] ERROR: no PR reference (PR: ${PR_REF:--}) — refusing to merge/close"
+  echo "[merge] Set - PR: #<n> (create-pr.sh) and ensure the PR is mergeable first."
+  exit 1
 fi
 
-if [[ -n "$PR_ID" && "$PR_ID" != "-" ]]; then
-  echo "[merge] merging PR #$PR_ID (strategy=$MERGE_STRATEGY)"
-  if [[ "$REMOTE_URL" == *"github.com"* ]]; then
-    gh pr merge "$PR_ID" --"$MERGE_STRATEGY" --delete-branch \
-      || { echo "[merge] FAILED to merge PR #$PR_ID"; exit 1; }
-  elif [[ "$REMOTE_URL" == *"gitlab"* ]]; then
-    glab mr merge "$PR_ID" --"$MERGE_STRATEGY" --yes \
-      || { echo "[merge] FAILED to merge MR #$PR_ID"; exit 1; }
-  else
-    echo "[merge] unknown remote host — cannot merge automatically"
-    exit 1
-  fi
+echo "[merge] merging PR #$PR_ID (strategy=$MERGE_STRATEGY)"
+if [[ "$REMOTE_URL" == *"github.com"* ]]; then
+  gh pr merge "$PR_ID" --"$MERGE_STRATEGY" --delete-branch \
+    || { echo "[merge] FAILED to merge PR #$PR_ID"; exit 1; }
+elif [[ "$REMOTE_URL" == *"gitlab"* ]]; then
+  glab mr merge "$PR_ID" --"$MERGE_STRATEGY" --yes \
+    || { echo "[merge] FAILED to merge MR #$PR_ID"; exit 1; }
 else
-  echo "[merge] no PR reference (PR: $PR_REF) — skipping merge"
+  echo "[merge] unknown remote host — cannot merge automatically"
+  exit 1
 fi
 
 echo "[base] checking out $BASE and pulling origin"
-git checkout "$BASE" >/dev/null 2>&1
-git pull origin "$BASE"
+git checkout "$BASE" >/dev/null 2>&1 \
+  || { echo "[merge] ERROR: checkout $BASE failed"; exit 1; }
+git pull origin "$BASE" \
+  || { echo "[merge] ERROR: pull origin $BASE failed"; exit 1; }
 
 echo "[close] archiving issue $ID (close_issue.sh)"
 "$SCRIPTS_DIR/close_issue.sh" "$ID"
