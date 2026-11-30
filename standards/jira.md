@@ -34,14 +34,15 @@ Sync is enabled only when `baseUrl`, `projectKey`, `email`, and `JIRA_API_TOKEN`
   "email": "you@example.com",
   "projectKey": "DEV",
   "statusMap": {
-    "backlog": "To Do",
+    "backlog": "Backlog",
     "ready": "To Do",
     "in-progress": "In Progress",
     "in-review": "In Review",
-    "in-qa": "QA/Testing",
-    "in-publish": "Ready for Release",
-    "resolved": "Done"
-  }
+    "in-qa": "In Review",
+    "in-publish": "Done",
+    "resolved": "Published"
+  },
+  "sprintDefaultWeeks": 2
 }
 ```
 
@@ -49,18 +50,52 @@ Bootstrap with `scripts/jira-init.sh` (looks up the CWD repo in `config/jira/reg
 
 Keep `jira.json` out of git (add to `.codex/.gitignore`).
 
+## Tracker field (`known_issues.md`)
+
+Canonical line (also in `standards/issues.md`):
+
+```markdown
+- Jira: - | <KEY-N> | <jira-status> | <browse-url>
+```
+
+Populated example:
+
+```markdown
+- Jira: KAN-42 | In Progress | https://codetomika.atlassian.net/browse/KAN-42
+```
+
+| Segment | Meaning |
+|---------|---------|
+| key | Jira issue key (`KAN-42`) |
+| jira-status | Workflow status name on the card |
+| browse-url | `${baseUrl}/browse/${key}` |
+
+`scripts/sync-jira.sh` writes this on `ensure-card` and refreshes status+URL on
+`transition` / `sync`. Agents using Atlassian MCP should keep the same shape
+when linking a card by hand. Bare `- Jira: KEY-N` is still accepted.
+
 ## Status map defaults
 
-| Local `Status:` | Jira status name |
-|-----------------|------------------|
-| backlog, ready | To Do |
-| in-progress | In Progress |
-| in-review | In Review |
-| in-qa | QA/Testing |
-| in-publish | Ready for Release |
-| resolved | Done |
+Canonical **delivery board** (English names, Backlog off-board, 2-week sprints):
+see **`standards/jira-delivery-workflow.md`**.
+
+| Local `Status:` | Jira status name | On board? |
+|-----------------|------------------|-----------|
+| backlog | Backlog | no (Backlog view only) |
+| ready | To Do | yes (sprint commit) |
+| in-progress | In Progress | yes |
+| in-review, in-qa | In Review | yes |
+| in-publish | Done | yes |
+| resolved | Published | yes |
 
 Override via `statusMap` in project or defaults JSON, or `JIRA_STATUS_MAP` (JSON string).
+
+Legacy 3-column TMP defaults (`Por hacer` / `En curso` / `Listo`) must be renamed
+to the English set above when onboarding a product space.
+
+**Direction of truth:** Jira adopts the local/`statusMap` English names. Never
+adapt `statusMap` downward to Spanish or mixed column/status labels (that causes
+advanced column mode and breaks agents). Apply on every portfolio project.
 
 ## MCP (Atlassian Rovo)
 

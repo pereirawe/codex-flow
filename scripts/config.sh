@@ -54,10 +54,10 @@ REVIEWER_COUNT="${REVIEWER_COUNT:-1}"
 # Product key map: `config/jira/registry.json` (see `scripts/jira-init.sh`,
 # `standards/jira.md`, skill `cf-jira`).
 #
-# Default status map (statusMap in jira.json overrides, else these):
-#   backlog/ready → "To Do", in-progress → "In Progress", in-review →
-#   "In Review", in-qa → "QA/Testing", in-publish → "Ready for Release",
-#   resolved → "Done"
+# Default status map (statusMap in jira.json overrides, else these —
+# standards/jira-delivery-workflow.md):
+#   backlog → "Backlog", ready → "To Do", in-progress → "In Progress",
+#   in-review/in-qa → "In Review", in-publish → "Done", resolved → "Published"
 #
 # Usage: jira_config_load && echo "enabled"; or check `sync-jira.sh config`.
 

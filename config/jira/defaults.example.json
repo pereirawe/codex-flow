@@ -1,4 +1,14 @@
 {
   "baseUrl": "https://codetomika.atlassian.net",
-  "email": "you@example.com"
+  "email": "you@example.com",
+  "sprintDefaultWeeks": 2,
+  "statusMap": {
+    "backlog": "Backlog",
+    "ready": "To Do",
+    "in-progress": "In Progress",
+    "in-review": "In Review",
+    "in-qa": "In Review",
+    "in-publish": "Done",
+    "resolved": "Published"
+  }
 }

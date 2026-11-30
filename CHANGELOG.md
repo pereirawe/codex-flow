@@ -7,6 +7,8 @@
 - `scripts/jira-init.sh` bootstraps `.codex/jira.json` from registry + defaults
 - `jira_config_load` falls back to `config/jira/defaults.json` for baseUrl/email
 - `$flow-sync-jira` / `mcp-registry.md` point at the shared Jira docs
+- Issue field `Jira:` is now `KEY | <status> | <browse-url>` (standards en/pt/es + sync-jira.sh)
+- Canonical Jira delivery board: Backlog off-board + To Do → In Progress → In Review → Done → Published (2-week sprints); see `standards/jira-delivery-workflow.md`
 
 ## Codex Flow 1.1.0 (2026-11-05)
 

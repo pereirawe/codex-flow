@@ -80,6 +80,35 @@ Update `config/jira/registry.json` when adding products; keep one key per produc
 with `manage:jira:agent-interface`. Until then, create spaces in the Jira UI and
 keep the registry + `jira-init.sh` in sync.
 
+## Delivery board workflow (all products)
+
+Canonical English columns/statuses + **2-week sprints**:
+`~/.codex/flow/standards/jira-delivery-workflow.md`.
+
+Board (visible): **To Do → In Progress → In Review → Done → Published**.  
+**Backlog** stays off the board. Apply when onboarding REV/KAN/VIZ/… and update
+each project `.codex/jira.json` `statusMap` accordingly.
+
+**Rule:** Jira adopts the `known_issues` English status model on **every**
+portfolio project. Never rewrite `statusMap` to match Spanish/legacy TMP names —
+rename the board statuses instead.
+
+**Full onboard playbook** (TMP backlog/sprints API, columns UI, known_issues sync,
+GitHub for Atlassian + Target Columns, Grok bots): Cursor skill `jira-delivery-onboard`
+(`~/.cursor/skills/jira-delivery-onboard/` and user Agent Store).
+
+## Issue tracker field
+
+Every issue may carry a rich `Jira:` line (see `standards/issues.md`):
+
+```markdown
+- Jira: KAN-42 | In Progress | https://codetomika.atlassian.net/browse/KAN-42
+```
+
+When creating or linking a card (MCP or `sync-jira.sh`), always set **key**,
+**Jira status**, and **browse URL**. Keep `standards/issues.md` (en/pt/es) and
+`standards/jira.md` as the source of truth for this shape.
+
 ## Sync command
 
 For full reconciliation of issues that already have a `Jira:` field, follow

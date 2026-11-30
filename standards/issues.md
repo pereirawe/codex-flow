@@ -23,7 +23,7 @@ Two-tier issue tracking:
 - Base branch: <default-branch> | <branch-name>
 - Reviewers: <number> (<profile1>, <profile2>)
 - Remote: - | #<remote-id>
-- Jira: - | <KEY-N>
+- Jira: - | <KEY-N> | <jira-status> | <browse-url>
 - PR: - | #<pr-number>
 - Location: <file-path>:<line-numbers>
 - Description: <brief description>
@@ -42,12 +42,19 @@ field; it does not replace `.codex/sessions/*/session-N.plan.md`.
 
 
 `Remote:` is required. Use `-` when no remote issue exists yet.
-`Jira:` is optional (default `-`) — the Jira Cloud issue key (e.g. `DEV-123`)
-for the card mirrored from this issue when the Jira sync is enabled (issue #48).
-It is separate from `Remote:` (which stays exclusive to the git provider
-GitHub/GitLab). Populated by `scripts/sync-jira.sh` (via hooks in
-`create_issue.sh`/`promote.sh`/`close_issue.sh` or the `$flow-sync-jira` command);
-the sync is non-blocking and the local `Status:` always wins over Jira.
+`Jira:` is optional (default `-`). When the Jira sync is enabled (issue #48),
+`scripts/sync-jira.sh` writes a rich value:
+
+```markdown
+- Jira: DEV-123 | In Progress | https://your-domain.atlassian.net/browse/DEV-123
+```
+
+Segments (pipe-separated): **card key**, **Jira workflow status**, **browse URL**.
+Bare keys (`- Jira: DEV-123`) remain valid for backward compatibility; sync
+rewrites them to the rich form on create/transition. Separate from `Remote:`
+(git provider). Hooks: `create_issue.sh` / `promote.sh` / `close_issue.sh` /
+`$flow-sync-jira`. Non-blocking; local `Status:` always wins over Jira for
+pipeline transitions. See `standards/jira.md` and skill `cf-jira`.
 `Business rules:` is required for `feat` type issues — document the specific
 business logic, domain constraints, and rules that must be implemented.
 For `bug` type issues, business rules are documented WHEN APPLICABLE: a bug

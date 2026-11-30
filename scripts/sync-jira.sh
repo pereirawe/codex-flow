@@ -149,6 +149,33 @@ field_value() {
   printf '%s\n' "$1" | awk -F': ' -v f="$2" '$0 ~ "^\\- " f ":" {print $2; exit}'
 }
 
+# jira_parse_key <jira-field-value> — extract KEY-N from rich or bare values.
+# Accepts: "-", "DEV-123", "DEV-123 | To Do | https://…/browse/DEV-123"
+jira_parse_key() {
+  local v="${1:-}"
+  [[ -z "$v" || "$v" == "-" ]] && { printf ''; return 0; }
+  printf '%s' "$v" | sed -E 's/[[:space:]]*\|.*//; s/^[[:space:]]+//; s/[[:space:]]+$//'
+}
+
+# jira_browse_url <key> — public browse URL for the card (requires JIRA_BASE_URL)
+jira_browse_url() {
+  local key="$1"
+  printf '%s/browse/%s' "${JIRA_BASE_URL%/}" "$key"
+}
+
+# jira_format_value <key> [status] — canonical tracker value:
+#   KEY | <jira-status> | <browse-url>
+jira_format_value() {
+  local key="$1" status="${2:-}"
+  local url
+  url="$(jira_browse_url "$key")"
+  if [[ -n "$status" ]]; then
+    printf '%s | %s | %s' "$key" "$status" "$url"
+  else
+    printf '%s | %s' "$key" "$url"
+  fi
+}
+
 # set_jira_field <file> <id> <value> — replace `- Jira:` or insert it right
 # after `- Remote:` (fallback: append at the end of the entry). Idempotent:
 # re-running replaces, never duplicates.
@@ -179,16 +206,24 @@ set_jira_field() {
   ' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
 }
 
+# write_jira_card <file> <id> <key> [status] — persist key + status + browse URL
+write_jira_card() {
+  local file="$1" id="$2" key="$3" status="${4:-}"
+  set_jira_field "$file" "$id" "$(jira_format_value "$key" "$status")"
+}
+
 # --- status mapping (BR 6) ------------------------------------------------------
 
+# Canonical delivery board (standards/jira-delivery-workflow.md). Override via
+# statusMap in jira.json / defaults.json or JIRA_STATUS_MAP.
 default_status_map() {
   case "$1" in
-    backlog|ready)   echo "To Do" ;;
+    backlog)         echo "Backlog" ;;
+    ready)           echo "To Do" ;;
     in-progress)     echo "In Progress" ;;
-    in-review)       echo "In Review" ;;
-    in-qa)           echo "QA/Testing" ;;
-    in-publish)      echo "Ready for Release" ;;
-    resolved)        echo "Done" ;;
+    in-review|in-qa) echo "In Review" ;;
+    in-publish)      echo "Done" ;;
+    resolved)        echo "Published" ;;
     *)               echo "" ;;
   esac
 }
@@ -272,13 +307,14 @@ cmd_ensure_card() { # <file> <id> — create the card when Jira: - (BR 4/BR 5)
     echo "[jira] issue $id not found in $file" >&2
     return 1
   fi
-  local cur
+  local cur key_existing
   cur="$(field_value "$sec" Jira)"
-  if [[ -n "$cur" && "$cur" != "-" ]]; then
-    echo "[jira] card already exists for issue $id ($cur) — skipping creation (BR 5)"
+  key_existing="$(jira_parse_key "$cur")"
+  if [[ -n "$key_existing" ]]; then
+    echo "[jira] card already exists for issue $id ($key_existing) — skipping creation (BR 5)"
     return 0
   fi
-  local title body payload resp key
+  local title body payload resp key local_status jira_status
   title="$(printf '%s\n' "$sec" | sed -n '1s/^### [0-9]*\. //p')"
   body="$(printf '%s\n' "$sec" | awk '
     NR == 1 { next }
@@ -312,8 +348,11 @@ print(json.dumps(p))' 2>/dev/null || true)"
     echo "[jira] WARNING: no issue key in create response (non-blocking)" >&2
     return 1
   fi
-  set_jira_field "$file" "$id" "$key"
-  echo "[jira] card created: $key for issue $id"
+  local_status="$(field_value "$sec" Status)"
+  jira_status="$(map_status "$local_status")"
+  [[ -z "$jira_status" ]] && jira_status="To Do"
+  write_jira_card "$file" "$id" "$key" "$jira_status"
+  echo "[jira] card created: $key for issue $id ($jira_status) $(jira_browse_url "$key")"
 }
 
 cmd_transition() { # <file> <id> [--terminal] — move the card to the mapped status (BR 6)
@@ -328,9 +367,9 @@ cmd_transition() { # <file> <id> [--terminal] — move the card to the mapped st
     return 1
   fi
   local key status target cur tid resp
-  key="$(field_value "$sec" Jira)"
-  if [[ -z "$key" || "$key" == "-" ]]; then
-    echo "[jira] no card for issue $id (Jira: ${key:-none}) — transition skipped"
+  key="$(jira_parse_key "$(field_value "$sec" Jira)")"
+  if [[ -z "$key" ]]; then
+    echo "[jira] no card for issue $id (Jira: none) — transition skipped"
     return 0
   fi
   if ! [[ "$key" =~ ^[A-Z][A-Z0-9]*-[0-9]+$ ]]; then
@@ -338,8 +377,8 @@ cmd_transition() { # <file> <id> [--terminal] — move the card to the mapped st
     return 1
   fi
   # --terminal forces the resolved/terminal mapping (close path): the entry is
-  # archived right after, so the card must reach Done regardless of whether the
-  # local status was in-publish or resolved (reviewer finding).
+  # archived right after, so the card must reach Published (canonical terminal)
+  # regardless of whether the local status was in-publish or resolved.
   status="$(field_value "$sec" Status)"
   if [[ "$terminal" == "1" ]]; then
     status="resolved"
@@ -351,6 +390,7 @@ cmd_transition() { # <file> <id> [--terminal] — move the card to the mapped st
   fi
   cur="$(card_status "$key")" || return 1
   if [[ -n "$cur" && "$cur" == "$target" ]]; then
+    write_jira_card "$file" "$id" "$key" "$target"
     echo "[jira] card $key already in '$target' — no transition"
     return 0
   fi
@@ -361,7 +401,8 @@ cmd_transition() { # <file> <id> [--terminal] — move the card to the mapped st
   fi
   resp="$(jira_http POST "/rest/api/3/issue/$key/transitions" \
     "{\"transition\":{\"id\":\"$tid\"}}")" || return 1
-  echo "[jira] card $key transitioned to '$target' (id $tid)"
+  write_jira_card "$file" "$id" "$key" "$target"
+  echo "[jira] card $key transitioned to '$target' (id $tid) $(jira_browse_url "$key")"
 }
 
 cmd_add_comment() { # <file> <id> [text] — text from argv or stdin (BR 10)
@@ -372,9 +413,9 @@ cmd_add_comment() { # <file> <id> [text] — text from argv or stdin (BR 10)
   local sec key payload
   sec="$(issue_section "$file" "$id")"
   [[ -n "$sec" ]] || { echo "[jira] issue $id not found in $file" >&2; return 1; }
-  key="$(field_value "$sec" Jira)"
-  if [[ -z "$key" || "$key" == "-" ]]; then
-    echo "[jira] no card for issue $id (Jira: ${key:-none}) — comment skipped"
+  key="$(jira_parse_key "$(field_value "$sec" Jira)")"
+  if [[ -z "$key" ]]; then
+    echo "[jira] no card for issue $id (Jira: none) — comment skipped"
     return 0
   fi
   if ! [[ "$key" =~ ^[A-Z][A-Z0-9]*-[0-9]+$ ]]; then
@@ -399,8 +440,8 @@ cmd_sync() { # [file] — reconcile every issue that has a card (AC 5)
   local synced=0 skipped=0 failed=0
   for id in $ids; do
     sec="$(issue_section "$file" "$id")"
-    key="$(field_value "$sec" Jira)"
-    if [[ -z "$key" || "$key" == "-" ]]; then
+    key="$(jira_parse_key "$(field_value "$sec" Jira)")"
+    if [[ -z "$key" ]]; then
       skipped=$((skipped + 1))
       continue
     fi
