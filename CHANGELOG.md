@@ -10,6 +10,9 @@
 - Issue field `Jira:` is now `KEY | <status> | <browse-url>` (standards en/pt/es + sync-jira.sh)
 - Canonical Jira delivery board: Backlog off-board + To Do → In Progress → In Review → Done → Published (2-week sprints); see `standards/jira-delivery-workflow.md`
 
+### Marketing / SEO
+- `cf-seo-optimizer`: first-position attack playbook (GSC → Planner → Trends → AnswerThePublic → Ubersuggest → Screaming Frog → PageSpeed → Rich Results → Yoast → GBP) + battle card
+
 ## Codex Flow 1.1.0 (2026-11-05)
 
 ### Cross-platform install

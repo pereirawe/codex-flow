@@ -70,7 +70,7 @@ Pick **one primary skill** (add secondary only when the brief spans domains). Re
 | Landing structure + CRO (stub) | `landing-pages` → `conversion-optimization`, `copywriting` |
 | Funnel audits, experiments | `conversion-optimization` |
 | A/B tests, sample size | `ab-testing` |
-| SEO, meta, OG cards | `SEO Optimizer` |
+| SEO, #1 rankings, meta, OG, local/GBP | `SEO Optimizer` (first-position playbook) |
 | Marketing page **visual system** (explore) | `frontend-design` |
 | Shipped product UI with critic gate | `$flow-build-ui` + `design-tokens` (see `standards/design-pipeline.md`) |
 | Token themes for campaigns | `theme-factory` |
