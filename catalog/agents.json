@@ -1828,7 +1828,7 @@
     "name": "cf_marketing_seo",
     "path": "agents/marketing/seo.md",
     "config_file": "codex-agents/cf_marketing_seo.toml",
-    "description": "SEO specialist — keyword research, content strategy, technical SEO, social sharing & Open Graph previews, AI crawlers, llms.txt, robots.txt and sitemaps",
+    "description": "SEO specialist — #1 ranking playbook (GSC → Planner → Trends → AnswerThePublic → Ubersuggest → Screaming Frog → PageSpeed → Rich Results → Yoast → GBP), keyword research, content strategy, technical SEO, social sharing & Open Graph, AI crawlers, llms.txt, robots.txt and sitemaps",
     "source_settings": {
       "mode": "subagent"
     }
