@@ -83,8 +83,10 @@ bash ~/.codex/flow/scripts/metrics-record.sh \
   --agents "<comma roles used>" --result ok|fail
 ```
 
-7. **Steward**: read `~/.codex/flow/skills/shared/flow-steward/SKILL.md` for
-   `discovery`.
+7. **Loop retrospective (mandatory)**: read
+   `~/.codex/flow/skills/shared/flow-steward/SKILL.md` for `discovery`. Cover
+   tokens, skills/agents, permissions, integrations; prefer
+   `flow-steward.sh retro …`. One durable fix or record why none.
 
 ### Quality bar (fail closed)
 

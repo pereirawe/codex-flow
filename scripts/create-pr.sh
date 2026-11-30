@@ -59,6 +59,7 @@ ${TESTS:-}
 ## Location
 ${LOCATION:-}
 
+Issue: #$ID
 Closes #$REMOTE_ID
 EOF
 )
@@ -85,12 +86,41 @@ fi
 
 if [[ -z "$PR" ]]; then echo "create-pr: could not parse PR number"; exit 1; fi
 
-# Record - PR: #<n>
+# Upsert - PR: #<n> (issue #16): replace existing line or insert after Remote:
 awk -v id="$ID" -v pr="$PR" '
-  $0 ~ "^### " id "\\." {f=1}
-  f && $0 ~ /^- PR:/ {print "- PR: #" pr; next}
+  $0 ~ "^### " id "\\." {f=1; done=0}
+  f && $0 ~ /^- PR:/ {
+    print "- PR: #" pr
+    done=1
+    next
+  }
+  f && !done && $0 ~ /^- Remote:/ {
+    print
+    print "- PR: #" pr
+    done=1
+    next
+  }
+  f && !done && ($0 ~ /^### [0-9]+\./ && $0 !~ "^### " id "\\.") {
+    print "- PR: #" pr
+    done=1
+    f=0
+  }
   f && $0 ~ /^### [0-9]+\./ && $0 !~ "^### " id "\\." {f=0}
   {print}
+  END {
+    if (f && !done) print "- PR: #" pr
+  }
 ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+
+# Verify persistence before announcing success
+persisted="$(awk -v id="$ID" -v pr="$PR" '
+  $0 ~ "^### " id "\\." {f=1}
+  f && $0 ~ /^- PR:/ {print $0; exit}
+  f && $0 ~ /^### [0-9]+\./ && $0 !~ "^### " id "\\." {exit}
+' "$FILE")"
+if [[ "$persisted" != "- PR: #$PR" ]]; then
+  echo "create-pr: ERROR — PR #$PR created but tracker write failed (got: ${persisted:-none})"
+  exit 1
+fi
 
 echo "[create-pr] PR #$PR created for issue $ID (base=$BASE)"

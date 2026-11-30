@@ -639,7 +639,7 @@
     "legacy_name": "flow-steward",
     "name": "flow-steward",
     "path": "skills/shared/flow-steward/SKILL.md",
-    "description": "Reviews discovery, develop, and develop-full after they finish or stop, and applies one small durable fix."
+    "description": "Mandatory loop retrospective after discovery, develop, or develop-full finishes or stops. Evaluates tokens, skills/agents, permissions, and integrations; applies one small durable fix."
   },
   {
     "legacy_name": "telegram-notifier",

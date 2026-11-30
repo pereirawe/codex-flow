@@ -16,6 +16,9 @@
 ### Grok Bots
 - Dual-home skills: versioned under `grok-bots/skills/` (mirrored with the Grok Bot app); inventory in `grok-bots/skills/README.md`
 
+### Delivery loops
+- Mandatory loop retrospective after `develop` / `develop-full` (and discovery steward): tokens, skills/agents, permissions, integrations; `flow-steward.sh retro`
+
 ## Codex Flow 1.1.0 (2026-11-05)
 
 ### Cross-platform install
