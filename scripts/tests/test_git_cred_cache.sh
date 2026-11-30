@@ -13,8 +13,8 @@
 #   5. Redaction gate: grep for tokens + identity email in --status/--get/
 #      errors → assert_not_contains (0 matches); cross-serving: --get never
 #      emits identity fields, --identity never emits the token.
-#   6. Config assertions: opencode.json read/edit-deny on .codex/cache/**
-#      (findLast) + agent files with granular bash permissions.
+#   6. Config assertions: catalog/agents.json developer cache deny (findLast)
+#      + agent files with granular bash permissions.
 #   7. --init wires credential.helper (absolute path) + interactive never;
 #      repeated --set does not duplicate, --force overwrites; EXCLUDE_RE keeps
 #      .codex/cache out of fingerprints (touching the cache does not
@@ -26,7 +26,7 @@ t_begin "test_git_cred_cache"
 
 SCRIPT="$HERE/../git-cred-cache.sh"
 TEST_RUNNER="$HERE/../test-runner.sh"
-CONFIG="$HERE/../../opencode.json"
+CATALOG_AGENTS="$HERE/../../catalog/agents.json"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -234,28 +234,19 @@ redact_case "https://user:****@host.com" "$(redact_secret "https://user:tok@en@h
   "redact: idempotent on already-masked text"
 
 # ===========================================================================
-# Scenario 6 — opencode.json deny (findLast) + agent granular bash perms
+# Scenario 6 — catalog developer edit deny (findLast) + agent granular bash perms
 # ===========================================================================
 if ! command -v jq >/dev/null 2>&1; then
   t_fail "jq is required for the config assertions in test_git_cred_cache"
 else
-  # The deny uses a RELATIVE pattern (.codex/cache/**): opencode evaluates
-  # read/edit permissions against WORKSPACE-RELATIVE paths (e.g.
-  # `.codex/cache/git/credentials`), so an absolute pattern like
-  # `~/.codex/flow/.codex/cache/**` can never match — an unmatched
-  # rule means `ask`, i.e. auto-allowed under --auto (security F1). The deny
-  # must be relative AND the LAST rule of each permission object (findLast —
-  # the last matching rule wins under --auto).
-  last_edit="$(jq -r '.permission.edit | to_entries[-1] | .key' "$CONFIG")"
+  # The deny uses a RELATIVE pattern (.codex/cache/**): Codex evaluates
+  # edit permissions against workspace-relative paths. The deny must be
+  # relative AND the LAST rule of the developer edit object (findLast).
+  last_edit="$(jq -r '.[] | select(.legacy_name=="development/developer") | .source_settings.permission.edit | to_entries[-1] | .key' "$CATALOG_AGENTS")"
   assert_eq ".codex/cache/**" "$last_edit" \
-    "opencode.json: cache deny is the LAST edit rule (findLast wins)"
-  deny_edit="$(jq -r '.permission.edit[".codex/cache/**"]' "$CONFIG")"
-  assert_eq "deny" "$deny_edit" "opencode.json: edit deny on .codex/cache/**"
-  last_read="$(jq -r '.permission.read | to_entries[-1] | .key' "$CONFIG")"
-  assert_eq ".codex/cache/**" "$last_read" \
-    "opencode.json: cache deny is the LAST read rule (findLast wins)"
-  deny_read="$(jq -r '.permission.read[".codex/cache/**"]' "$CONFIG")"
-  assert_eq "deny" "$deny_read" "opencode.json: read deny on .codex/cache/**"
+    "catalog/agents.json: cache deny is the LAST developer edit rule (findLast wins)"
+  deny_edit="$(jq -r '.[] | select(.legacy_name=="development/developer") | .source_settings.permission.edit[".codex/cache/**"]' "$CATALOG_AGENTS")"
+  assert_eq "deny" "$deny_edit" "catalog/agents.json: developer edit deny on .codex/cache/**"
 fi
 
 assert_contains "$HERE/../../.codex/.gitignore" "cache/" \

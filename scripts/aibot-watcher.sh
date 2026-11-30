@@ -40,6 +40,7 @@ source "$SCRIPT_DIR/config.sh"
 # correctly even when this file is sourced (tests) rather than executed.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 source "$SCRIPT_DIR/remote.sh"
+source "$SCRIPT_DIR/aibot-tracker.sh"
 
 # --- configuration (env-overridable) ---
 CONFIG_ROOT="${AIBOT_CONFIG_DIR:-$CONFIG_DIR}"
@@ -123,59 +124,6 @@ write_cursor() {
   f="$(cursor_file "$1")"
   tmp="$f.tmp.$$"
   printf '%s\n' "$2" > "$tmp" && mv "$tmp" "$f" || rm -f "$tmp"
-}
-
-# resolve_tracker <workspace> — BR 4: prefer the workspace .codex tracker,
-# falling back to the workspace root tracker when the .codex one has no
-# real entries (e.g. the opencode config repo ships an empty template).
-has_entries() { grep -qE '^### [0-9]+\.' "$1" 2>/dev/null; }
-
-resolve_tracker() {
-  local workspace="$1"
-  local local_tracker="$workspace/.codex/known_issues.md"
-  local root_tracker="$workspace/known_issues.md"
-  if [[ -f "$local_tracker" ]] && has_entries "$local_tracker"; then
-    printf '%s\n' "$local_tracker"; return 0
-  fi
-  if [[ -f "$root_tracker" ]] && has_entries "$root_tracker"; then
-    printf '%s\n' "$root_tracker"; return 0
-  fi
-  if [[ -f "$local_tracker" ]]; then printf '%s\n' "$local_tracker"; return 0; fi
-  if [[ -f "$root_tracker" ]]; then printf '%s\n' "$root_tracker"; return 0; fi
-  printf '%s\n' ""
-}
-
-# find_tracked_issue <tracker> <remote_id> — echo the local id of the entry
-# whose `Remote:` equals `#<remote_id>`, or empty when not tracked (BR 4).
-# Note: `exit` inside awk still runs the END rule, so the match is guarded by
-# a `found` flag to avoid double printing.
-find_tracked_issue() {
-  local tracker="$1"
-  local rid="#$2"
-  [[ -f "$tracker" ]] || { printf '%s\n' ""; return 0; }
-  awk -v rid="$rid" '
-    /^### [0-9]+\./ {
-      if (in_section && remote == rid) { found = 1; print current_id; exit }
-      current_id = $2; sub(/\.$/, "", current_id)
-      remote = ""; in_section = 1
-      next
-    }
-    in_section && /^- Remote:/ {
-      remote = substr($0, index($0, ":")+2)
-      sub(/[[:space:]]+$/, "", remote)
-    }
-    END { if (found != 1 && in_section && remote == rid) print current_id }
-  ' "$tracker"
-}
-
-# get_field <tracker> <local_id> <Field> — echo the field value (Status/PR/...)
-get_field() {
-  local tracker="$1" id="$2" field="$3"
-  awk -v id="$id" -v f="^- $field:" '
-    $0 ~ "^### " id "\\." { found=1; next }
-    found && $0 ~ /^### [0-9]+\./ { exit }
-    found && $0 ~ f { sub(/^[^:]*: /, ""); print; exit }
-  ' "$tracker"
 }
 
 # has_token <body> — 0 when the standalone token appears as a whole line
@@ -434,16 +382,15 @@ handle_comment() {
 
   # BR 7 / AC 2: trigger the full continuous pipeline
   if run_develop "$workspace" "$local_id"; then
-    local new_status="" new_pr=""
-    new_status="$(get_field "$tracker" "$local_id" "Status")"
-    new_pr="$(get_field "$tracker" "$local_id" "PR")"
-    if [[ "$new_status" == "in-publish" && -n "$new_pr" && "$new_pr" != "-" ]]; then
+    local pr_num=""
+    if develop_delivery_success "$workspace" "$local_id"; then
+      pr_num="$(develop_delivery_pr "$workspace" "$local_id")"
       # BR 8 / AC 2 / AC 10: success → standardized message with MR link
-      log "develop finished: issue #$local_id in-publish, PR $new_pr"
-      notify_issue "$workspace" "$cissue" "success" "${new_pr#\#}"
+      log "develop finished: issue #$local_id delivered, PR #$pr_num"
+      notify_issue "$workspace" "$cissue" "success" "$pr_num"
     else
       # BR 9 / AC 11: finished but no MR → cannot-develop
-      log "develop finished without MR (status=$new_status pr=$new_pr) — cannot-develop"
+      log "develop finished without MR (issue #$local_id) — cannot-develop"
       notify_issue "$workspace" "$cissue" "cannot-develop" ""
     fi
   else
