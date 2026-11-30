@@ -17,7 +17,10 @@
 - Dual-home skills: versioned under `grok-bots/skills/` (mirrored with the Grok Bot app); inventory in `grok-bots/skills/README.md`
 
 ### Delivery loops
-- Mandatory loop retrospective after `develop` / `develop-full` (and discovery steward): tokens, skills/agents, permissions, integrations; `flow-steward.sh retro`
+- Mandatory loop retrospective after every `discovery` / `develop` / `develop-full` outcome: tokens, skills/agents, permissions, integrations, best practice — **must** call `flow-steward.sh retro` (not bare `record`); one durable ≤12-line fix or ledger why none
+- CI `validate.yml` installs Pillow so `--core` `carousel_gen` does not fail closed on missing PIL
+- `run_all.sh --core` includes `flow_cursor` (steward/retro contract)
+- Local tracker: archived wave issues #5–#19 (GitHub #4–#18) into `resolved_issues.md`
 
 ## Codex Flow 1.1.0 (2026-11-05)
 
