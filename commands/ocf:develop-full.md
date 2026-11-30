@@ -65,11 +65,11 @@ Missing data handled gracefully: `Base branch:` → git default; `Reviewers:` �
    **one `Task(development/senior-reviewers/<profile>)` per profile in a SINGLE
    message** for true parallelism. All must approve. On issues → `Task(<devagent>)`
    fixes, then re-review (loop within this step).
-9. **Quality + committer gate**: run `scripts/committer-check.sh <id>` — the
-   single gate. Must PASS → `transition.sh <id> in-publish`. On FAIL → STOP
-   the list, notify (do not auto-merge).
-10. **Create MR**: `scripts/create-pr.sh <id>` (builds body from issue fields,
-    sets `- PR: #<n>`).
+9. **Quality + committer gate**: run `scripts/test-runner.sh --run` then
+   `scripts/committer-check.sh <id>`. Must PASS → `transition.sh <id> in-publish`.
+   On FAIL → STOP the list, notify (do not auto-merge).
+10. **Commit + push + MR**: commit deliverables, `git push -u origin HEAD`, then
+    `scripts/create-pr.sh <id>` (builds body from issue fields, sets `- PR: #<n>`).
 11. **Merge + archive**: `OCF_CLOSE_COMMENT=1 scripts/merge-and-close.sh <id>`
     (merges MR, returns to base + pull, archives via `close_issue.sh`).
 12. **Warm next**: if there is a next ID, `scripts/preflight.sh <next-id>` now

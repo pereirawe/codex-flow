@@ -5,20 +5,17 @@ source "$(dirname "$0")/config.sh"
 # Usage: committer-check.sh <local_issue_id>
 #
 # Mechanical gate verification for the Committer stage. Performs the objective
-# checks (test cache, business-rules presence, security review report, status
-# precondition) and prints a structured verdict. The committer AGENT then only
-# applies judgment on the verdict instead of re-scanning files — saving tokens.
+# checks (test cache, business-rules presence, reviewer reports, QA evidence,
+# status precondition) and prints a structured verdict. The committer AGENT then
+# only applies judgment on the verdict instead of re-scanning files — saving tokens.
 #
 # Exit code: 0 = all hard gates pass (safe to set in-publish);
 #            2 = a hard gate failed (do NOT set in-publish);
 #            3 = usage/parse error.
 
-# security_report_blocks <report> — returns 0 (ok) when the security report
-# approves, 1 (block) when it refuses approval. The verdict is read from the
-# LAST verdict anchor (`## Verdict` section or `**Verdict:**` header) with a
-# bounded window, so quoted/archived earlier REFUSED rounds inside a final
-# APPROVED report are never mistaken for the current verdict.
-security_report_blocks() {
+# review_report_blocks <report> — returns 0 when the report refuses/blocks;
+# 1 when it explicitly approves; 0 when approval cannot be verified (fail closed).
+review_report_blocks() {
   local report="$1" anchor text
   anchor=$(awk '
     /^#+[[:space:]]*Verdict/ {l=NR}
@@ -36,10 +33,46 @@ security_report_blocks() {
     'refus|request ?[-_ ]?changes|changes requested|denied|block ?approval|not approved|does+ ?not ?pass|gate does not|minimum required fixes|unresolved (critical|high)'; then
     return 0
   fi
-  # Only explicit approval clears the gate; an unverifiable report is treated
-  # as blocking (never assume approval from silence).
   printf '%s' "$text" | grep -qiE 'APPROVED|APPROVE|PASS|SATISFIED' && return 1
   return 0
+}
+
+security_report_blocks() { review_report_blocks "$@"; }
+
+find_review_report() {
+  local profile="$1" id="$2" pattern report=""
+  for pattern in "${profile}-issue-${id}-" "${profile}-${id}-"; do
+    report=$(ls -1t "$PROJECT_ISSUES_DIR"/reviews/${pattern}*.md 2>/dev/null | head -1 || true)
+    [[ -n "$report" ]] && break
+  done
+  printf '%s' "$report"
+}
+
+report_links_head() {
+  local report="$1" head short12 short7
+  head=$(git rev-parse HEAD 2>/dev/null || true)
+  [[ -z "$head" || ! -f "$report" ]] && return 0
+  short12="${head:0:12}"
+  short7="${head:0:7}"
+  grep -qF "$head" "$report" && return 0
+  [[ -n "$short12" ]] && grep -qF "$short12" "$report" && return 0
+  [[ -n "$short7" ]] && grep -qF "$short7" "$report" && return 0
+  grep -qiE "HEAD:[[:space:]]*${short7}" "$report" && return 0
+  return 1
+}
+
+parse_reviewer_profiles() {
+  local reviewers="$1"
+  REVIEW_PROFILES=()
+  if [[ "$reviewers" =~ ^[0-9]+[[:space:]]*\((.+)\)$ ]]; then
+    local raw="${BASH_REMATCH[1]}"
+    local p
+    IFS=',' read -r -a raw_parts <<< "$raw"
+    for p in "${raw_parts[@]}"; do
+      p=$(echo "$p" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+      [[ -n "$p" ]] && REVIEW_PROFILES+=("$p")
+    done
+  fi
 }
 
 ID=${1:-}
@@ -70,15 +103,41 @@ STATUS=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Status:/ {print $2; exit}')
 TYPE=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Type:/ {print $2; exit}')
 REVIEWERS=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Reviewers:/ {print $2; exit}')
 BUSRULES=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Business rules:/ {print $2; exit}')
+BASE_BRANCH=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Base branch:/ {print $2; exit}')
+BASE_BRANCH=${BASE_BRANCH:-main}
+[[ "$BASE_BRANCH" == "-" ]] && BASE_BRANCH="main"
+IN_QA=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- In QA:/ {print $2; exit}')
+
+HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || true)
+FINGERPRINT=""
+if [[ -x "$SCRIPTS_DIR/test-runner.sh" ]]; then
+  FINGERPRINT=$(bash "$SCRIPTS_DIR/test-runner.sh" --status 2>/dev/null \
+    | awk '/^[[:space:]]+fingerprint:/{print $2; exit}')
+fi
 
 echo "=== Committer gate check: #$ID ==="
 echo "Status: ${STATUS:-(unknown)}"
+[[ -n "$HEAD_SHA" ]] && echo "HEAD: $HEAD_SHA"
+[[ -n "$FINGERPRINT" ]] && echo "Fingerprint: $FINGERPRINT"
 
 FAIL=0
 
 if [[ "$STATUS" != "in-review" && "$STATUS" != "in-qa" ]]; then
   echo "GATE: FAIL — status '$STATUS' (expected in-review/in-qa before publish)"
   FAIL=1
+fi
+
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && \
+   git rev-parse --verify "$BASE_BRANCH" >/dev/null 2>&1; then
+  if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+    echo "GATE: FAIL — uncommitted changes; commit and push before publish"
+    FAIL=1
+  fi
+  DIFF_NAMES=$(git diff --name-only "$BASE_BRANCH...HEAD" 2>/dev/null || true)
+  if [[ -z "${DIFF_NAMES//$'\n'/}" ]]; then
+    echo "GATE: FAIL — no committed diff against '$BASE_BRANCH'"
+    FAIL=1
+  fi
 fi
 
 # Test-cache gate (issue #239): in a repo with no test surface (no runner
@@ -100,29 +159,52 @@ fi
 
 if [[ "$TYPE" == "feat" ]]; then
   if [[ -z "$BUSRULES" || "$BUSRULES" == "-" ]]; then
-    echo "GATE: WARN — feat without Business rules (committer may block)"
+    echo "GATE: FAIL — feat without Business rules"
+    FAIL=1
   else
     echo "Business rules: present"
   fi
 fi
 
-if printf '%s' "$REVIEWERS" | grep -qi 'security'; then
-  # Prefer issue-scoped reports, most recent by mtime (handles -recheck/-rereview
-  # superseding the original verdict). No broad legacy fallback: that was the
-  # #222 false-GATE-FAIL (report of another issue picked via `ls | head -1`).
-  REPORT=""
-  for pattern in "security-issue-${ID}-" "security-${ID}-"; do
-    REPORT=$(ls -1t "$PROJECT_ISSUES_DIR"/reviews/${pattern}*.md 2>/dev/null | head -1 || true)
-    [[ -n "$REPORT" ]] && break
-  done
+parse_reviewer_profiles "${REVIEWERS:-}"
+for profile in "${REVIEW_PROFILES[@]}"; do
+  REPORT=$(find_review_report "$profile" "$ID")
   if [[ -z "$REPORT" ]]; then
-    echo "GATE: FAIL — security reviewer profile set but no issue-scoped report found (expected reviews/security-issue-${ID}-*.md)"
+    echo "GATE: FAIL — reviewer profile '$profile' set but no issue-scoped report (expected reviews/${profile}-issue-${ID}-*.md)"
     FAIL=1
-  elif security_report_blocks "$REPORT"; then
-    echo "GATE: FAIL — security report refuses approval ($REPORT)"
+    continue
+  fi
+  if review_report_blocks "$REPORT"; then
+    echo "GATE: FAIL — $profile report refuses approval ($REPORT)"
+    FAIL=1
+    continue
+  fi
+  if [[ -n "$HEAD_SHA" ]] && ! report_links_head "$REPORT"; then
+    echo "GATE: FAIL — $profile report not linked to current HEAD ($REPORT)"
+    FAIL=1
+    continue
+  fi
+  echo "EVIDENCE: profile=$profile issue=$ID head=${HEAD_SHA:-unknown} fingerprint=${FINGERPRINT:-na} report=$REPORT verdict=approved"
+done
+
+# Post-review QA analyst evidence when the issue reached in-qa (timestamp set).
+if [[ -n "$IN_QA" && "$IN_QA" != "-" ]]; then
+  QA_REPORT=""
+  for pattern in "quality-analyst-issue-${ID}-" "qa-analyst-issue-${ID}-" "qa-post-${ID}-"; do
+    QA_REPORT=$(ls -1t "$PROJECT_ISSUES_DIR"/reviews/${pattern}*.md 2>/dev/null | head -1 || true)
+    [[ -n "$QA_REPORT" ]] && break
+  done
+  if [[ -z "$QA_REPORT" ]]; then
+    echo "GATE: FAIL — QA phase recorded but no QA analyst report (quality-analyst-issue-${ID}-*.md)"
+    FAIL=1
+  elif review_report_blocks "$QA_REPORT"; then
+    echo "GATE: FAIL — QA analyst report refuses approval ($QA_REPORT)"
+    FAIL=1
+  elif [[ -n "$HEAD_SHA" ]] && ! report_links_head "$QA_REPORT"; then
+    echo "GATE: FAIL — QA report not linked to current HEAD ($QA_REPORT)"
     FAIL=1
   else
-    echo "Security review: report present and approved ($REPORT)"
+    echo "EVIDENCE: profile=quality-analyst issue=$ID head=${HEAD_SHA:-unknown} fingerprint=${FINGERPRINT:-na} report=$QA_REPORT verdict=approved"
   fi
 fi
 
