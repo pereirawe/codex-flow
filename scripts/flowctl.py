@@ -32,20 +32,39 @@ def slug(value):
     return name if len(name) <= 64 else name[:54] + '-' + hashlib.sha256(value.encode()).hexdigest()[:8]
 
 def metadata(text):
-    """Read the two identifying scalar fields, including legacy invalid YAML."""
+    """Read name/description from YAML frontmatter, including folded/literal scalars."""
     match = re.match(r'^---\s*\n(.*?)\n---\s*\n', text, re.S)
     if not match:return {}, text
+    frontmatter, body = match[1], text[match.end():]
     fields = {}
+    try:
+        import yaml
+        parsed = yaml.safe_load(frontmatter)
+        if isinstance(parsed, dict):
+            for key in ('name', 'description'):
+                value = parsed.get(key)
+                if isinstance(value, str) and value.strip():
+                    fields[key] = value.strip()
+    except ImportError:
+        pass
+    except Exception:
+        pass
     for key in ('name', 'description'):
-        item = re.search(r'^' + key + r':\s*(.+)$', match[1], re.M)
-        if item:
-            value = item[1].strip()
-            if value.startswith('"'):
-                try:value = json.loads(value)
-                except json.JSONDecodeError:value = value.strip('"')
-            elif value.startswith("'"):value = value.strip("'")
-            fields[key] = value
-    return fields, text[match.end():]
+        if fields.get(key):
+            continue
+        item = re.search(r'^' + key + r':\s*(.+)$', frontmatter, re.M)
+        if not item:
+            continue
+        value = item[1].strip()
+        if value in {'>', '>-', '|', '|-', '|+'}:
+            continue
+        if value.startswith('"'):
+            try:value = json.loads(value)
+            except json.JSONDecodeError:value = value.strip('"')
+        elif value.startswith("'"):
+            value = value.strip("'")
+        fields[key] = value
+    return fields, body
 
 def jsonc(text):
     """Remove JSONC comments outside strings; preserve URLs and prompt text."""
