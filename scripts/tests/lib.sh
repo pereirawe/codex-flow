@@ -60,3 +60,38 @@ t_finish() {
     "$CURRENT_FILE" "$((TESTS_RUN - TESTS_FAILED))" "$TESTS_FAILED"
   [[ "$TESTS_FAILED" -eq 0 ]]
 }
+
+LIB_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)"
+LIB_CATALOG="$LIB_REPO_ROOT/catalog"
+
+# assert_catalog_command <legacy_name> <label>
+assert_catalog_command() {
+  local legacy="$1" label="$2"
+  if python3 - "$LIB_CATALOG/commands.json" "$legacy" <<'PY' >/dev/null 2>&1
+import json, sys
+legacy = sys.argv[2]
+cmds = json.load(open(sys.argv[1]))
+assert any(c.get("legacy_name") == legacy for c in cmds), legacy
+PY
+  then
+    t_ok "$label"
+  else
+    t_fail "$label (missing legacy_name=$legacy in catalog/commands.json)"
+  fi
+}
+
+# assert_catalog_skill <legacy_name> <label>
+assert_catalog_skill() {
+  local legacy="$1" label="$2"
+  if python3 - "$LIB_CATALOG/skills.json" "$legacy" <<'PY' >/dev/null 2>&1
+import json, sys
+legacy = sys.argv[2]
+skills = json.load(open(sys.argv[1]))
+assert any(s.get("legacy_name") == legacy for s in skills), legacy
+PY
+  then
+    t_ok "$label"
+  else
+    t_fail "$label (missing legacy_name=$legacy in catalog/skills.json)"
+  fi
+}
