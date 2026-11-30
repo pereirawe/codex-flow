@@ -20,7 +20,7 @@ Single source of truth for tracked work in this project.
 - Base branch: <default-branch> | <branch-name>
 - Reviewers: <number> (<profile1>, <profile2>)
 - Remote: - | #<remote-id>
-- Jira: - | <KEY-N>
+- Jira: - | <KEY-N> | <jira-status> | <browse-url>
 - PR: - | #<pr-number>
 - Location: <file-path>:<line-numbers>
 - Description: <brief>
@@ -44,11 +44,11 @@ not a bug.
 `Base branch:` is set during discovery (usually `main`/`master`).
 `Reviewers:` stores count and profiles (set during discovery, e.g. `1 (backend)`).
 `Remote:` is populated automatically during promotion, after local discovery.
-`Jira:` is optional (default `-`) — the Jira Cloud card key (e.g. `DEV-123`)
-mirrored from this issue when the Jira sync is enabled (issue #48), separate
-from `Remote:`. Populated by `scripts/sync-jira.sh` (hooks in
-create_issue.sh/promote.sh/close_issue.sh or the `ocf:sync-jira` command);
-non-blocking, local `Status:` always wins.
+`Jira:` is optional (default `-`). When sync is enabled, `sync-jira.sh` writes
+`KEY | <jira-status> | <browse-url>` (e.g.
+`DEV-123 | In Progress | https://acme.atlassian.net/browse/DEV-123`). Bare keys
+remain valid; sync upgrades them on create/transition. Separate from `Remote:`.
+See `standards/jira.md` / `cf-jira`.
 `Opened:`/`Ready:`/`Started:`/`In review:`/`In QA:`/`In publish:` lifecycle
 timestamps are stamped by the pipeline scripts (create_issue.sh on remote
 creation success; promote.sh on backlog→ready and ready→in-progress;

@@ -5,7 +5,7 @@
 #   t01/t02 config enable/disable, t03 card creation via create_issue.sh,
 #   t04 creation idempotency, t05 ensure-card on existing remote,
 #   t06 promote mode 2 transition (In Progress), t07 promote mode 1 (To Do),
-#   t08 close_issue resolved → Done, t08b custom statusMap (Closed),
+#   t08 close_issue resolved → Published, t08b custom statusMap (Closed),
 #   t09 network failure is non-blocking, t10 disabled state = zero Jira calls
 #   (regression-free AC 6), t11 secret never leaks (AC 9), t12 sync reconcile
 #   (AC 5), t13 transition not allowed → no-op warning (BR 9), t14 already in
@@ -88,7 +88,7 @@ else
       if [[ "${JIRA_TRANSITIONS_MODE:-full}" == "limited" ]]; then
         BODY='{"transitions":[{"id":"21","name":"Done"},{"id":"31","name":"Closed"}]}'
       else
-        BODY='{"transitions":[{"id":"41","name":"To Do"},{"id":"11","name":"In Progress"},{"id":"51","name":"In Review"},{"id":"61","name":"QA/Testing"},{"id":"71","name":"Ready for Release"},{"id":"21","name":"Done"},{"id":"31","name":"Closed"}]}'
+        BODY='{"transitions":[{"id":"81","name":"Backlog"},{"id":"41","name":"To Do"},{"id":"11","name":"In Progress"},{"id":"51","name":"In Review"},{"id":"21","name":"Done"},{"id":"91","name":"Published"},{"id":"31","name":"Closed"}]}'
       fi
     else
       BODY='{"status":"ok"}'
@@ -208,7 +208,7 @@ envs="$(jira_env) CURL_LOG=$TMP/t03.log"; export CURL_LOG="$TMP/t03.log"; : > "$
 rc=$(run "$fix" "$CREATE" "$envs" 1)
 assert_eq "0" "$rc" "t03: create_issue exit 0"
 assert_eq "#42" "$(field "$fix/.codex/known_issues.md" Remote)" "t03: Remote = #42 (gh)"
-assert_eq "DEV-123" "$(field "$fix/.codex/known_issues.md" Jira)" "t03: Jira = DEV-123 (card created)"
+assert_contains "$fix/.codex/known_issues.md" "Jira: DEV-123 | To Do | https://acme.atlassian.net/browse/DEV-123" "t03: rich Jira field (key|status|url)"
 assert_eq "ready" "$(field "$fix/.codex/known_issues.md" Status)" "t03: status stays ready"
 assert_eq "1" "$(jira_calls "$CURL_LOG")" "t03: exactly one Jira API call (issue create)"
 assert_contains "$CURL_LOG" "POST https://acme.atlassian.net/rest/api/3/issue" "t03: POST to issue endpoint"
@@ -239,7 +239,7 @@ write_jira_json "$fix"
 envs="$(jira_env) CURL_LOG=$TMP/t05.log"; export CURL_LOG="$TMP/t05.log"; : > "$CURL_LOG"
 rc=$(run "$fix" "$SYNC" "$envs" ensure-card "$fix/.codex/known_issues.md" 1)
 assert_eq "0" "$rc" "t05: ensure-card exit 0"
-assert_eq "DEV-123" "$(field "$fix/.codex/known_issues.md" Jira)" "t05: Jira field populated"
+assert_contains "$fix/.codex/known_issues.md" "Jira: DEV-123 | To Do | https://acme.atlassian.net/browse/DEV-123" "t05: rich Jira field populated"
 assert_eq "1" "$(cnt "$fix/.codex/known_issues.md" 'Jira: DEV-123')" "t05: single Jira line (no duplicate)"
 
 # ===========================================================================
@@ -253,6 +253,7 @@ assert_eq "in-progress" "$(field "$fix/.codex/known_issues.md" Status)" "t06: st
 assert_contains "$CURL_LOG" "POST https://acme.atlassian.net/rest/api/3/issue/DEV-123/transitions" "t06: transition POST issued"
 assert_contains "$CURL_LOG" '-d {"transition":{"id":"11"}}' "t06: transition id 11 = In Progress"
 assert_contains "$RUN_OUT" "transitioned to 'In Progress'" "t06: transition logged"
+assert_contains "$fix/.codex/known_issues.md" "Jira: DEV-123 | In Progress | https://acme.atlassian.net/browse/DEV-123" "t06: tracker Jira status+URL refreshed"
 
 # ===========================================================================
 # t07 — promote backlog→ready transitions the card to "To Do"
@@ -266,13 +267,13 @@ assert_contains "$CURL_LOG" '-d {"transition":{"id":"41"}}' "t07: transition id 
 assert_contains "$RUN_OUT" "transitioned to 'To Do'" "t07: mode 1 transition logged"
 
 # ===========================================================================
-# t08 — close_issue resolved transitions the card to "Done"
+# t08 — close_issue resolved transitions the card to "Published"
 # ===========================================================================
 fix="$TMP/t08"; make_fixture "$fix" resolved "#42" "DEV-123" "#9"
 envs="$(jira_env) CURL_LOG=$TMP/t08.log"; export CURL_LOG="$TMP/t08.log"; : > "$CURL_LOG"
 rc=$(run "$fix" "$CLOSE" "$envs" 1)
 assert_eq "0" "$rc" "t08: close exit 0"
-assert_contains "$CURL_LOG" '-d {"transition":{"id":"21"}}' "t08: transition id 21 = Done"
+assert_contains "$CURL_LOG" '-d {"transition":{"id":"91"}}' "t08: transition id 91 = Published"
 assert_contains "$fix/.codex/resolved_issues.md" "- Resolved:" "t08: local archive written"
 assert_not_contains "$fix/.codex/known_issues.md" "### 1." "t08: entry archived"
 
@@ -349,7 +350,7 @@ rc=$(run "$fix" "$SYNC" "$envs" sync "$fix/.codex/known_issues.md")
 assert_eq "0" "$rc" "t12: sync exit 0"
 assert_eq "2" "$(grep -c 'POST https://acme.atlassian.net/rest/api/3/issue/DEV-1[01][0-9]/transitions' "$CURL_LOG")" "t12: two cards transitioned"
 assert_contains "$CURL_LOG" "-d {\"transition\":{\"id\":\"11\"}}" "t12: DEV-101 → In Progress"
-assert_contains "$CURL_LOG" "-d {\"transition\":{\"id\":\"71\"}}" "t12: DEV-102 → Ready for Release"
+assert_contains "$CURL_LOG" "-d {\"transition\":{\"id\":\"21\"}}" "t12: DEV-102 → Done (in-publish)"
 assert_contains "$RUN_OUT" "2 synced, 1 without card" "t12: sync summary covers all issues"
 
 # ===========================================================================
@@ -382,7 +383,7 @@ envs="$(jira_env) GH_FAIL=1 CURL_LOG=$TMP/t15.log"; export CURL_LOG="$TMP/t15.lo
 rc=$(run "$fix" "$CREATE" "$envs" 1)
 assert_eq "0" "$rc" "t15: create_issue exit 0 despite gh failure"
 assert_contains "$fix/.codex/known_issues.md" "error:mock create failed" "t15: Remote: error:... recorded"
-assert_eq "DEV-123" "$(field "$fix/.codex/known_issues.md" Jira)" "t15: card still created (BR 4 independent of git provider)"
+assert_contains "$fix/.codex/known_issues.md" "Jira: DEV-123 | To Do | https://acme.atlassian.net/browse/DEV-123" "t15: card still created (BR 4 independent of git provider)"
 
 # ===========================================================================
 # t16 — standards parity: issues.md (en/pt/es) + known_issues Format block
@@ -390,13 +391,13 @@ assert_eq "DEV-123" "$(field "$fix/.codex/known_issues.md" Jira)" "t15: card sti
 ROOT="$HERE/../.."
 for lang in "" "/pt" "/es"; do
   doc="$ROOT/standards${lang}/issues.md"
-  if [[ -f "$doc" ]] && grep -qF -- "- Jira: - | <KEY-N>" "$doc"; then
+  if [[ -f "$doc" ]] && grep -qE -- "- Jira: - \| <KEY-N>( \| <[^>]+>){0,2}" "$doc"; then
     t_ok "t16: standards${lang:-/en}/issues.md documents Jira field"
   else
     t_fail "t16: standards${lang:-/en}/issues.md missing Jira field"
   fi
 done
-assert_contains "$ROOT/known_issues.md" "- Jira: - | <KEY-N>" "t16: known_issues.md Format block documents Jira field"
+assert_contains "$ROOT/known_issues.md" "- Jira: - | <KEY-N> | <jira-status> | <browse-url>" "t16: known_issues.md Format block documents Jira field"
 assert_contains "$ROOT/standards/mcp-registry.md" "sync-jira.sh" "t16: mcp-registry.md documents the Jira sync"
 assert_contains "$ROOT/scripts/README.md" "sync-jira.sh" "t16: scripts/README.md documents sync-jira.sh"
 
@@ -469,13 +470,13 @@ assert_eq "in-progress" "$(field "$fix/.codex/known_issues.md" Status)" "t23: lo
 assert_contains "$RUN_OUT" "Warning: status sync failed" "t23: warning logged"
 
 # ===========================================================================
-# t24 — close from in-publish: card moved to Done (terminal) — reviewer finding
+# t24 — close from in-publish: card moved to Published (terminal) — reviewer finding
 # ===========================================================================
 fix="$TMP/t24"; make_fixture "$fix" in-publish "#42" "DEV-123" "#9"
 envs="$(jira_env) CURL_LOG=$TMP/t24.log"; export CURL_LOG="$TMP/t24.log"; : > "$CURL_LOG"
 rc=$(run "$fix" "$CLOSE" "$envs" 1)
 assert_eq "0" "$rc" "t24: close in-publish exit 0"
-assert_contains "$CURL_LOG" '-d {"transition":{"id":"21"}}' "t24: in-publish close → card to Done (id 21)"
+assert_contains "$CURL_LOG" '-d {"transition":{"id":"91"}}' "t24: in-publish close → card to Published (id 91)"
 assert_contains "$fix/.codex/resolved_issues.md" "- Resolved:" "t24: local archive written"
 
 # ===========================================================================
