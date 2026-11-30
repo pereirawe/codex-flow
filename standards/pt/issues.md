@@ -21,7 +21,7 @@ Rastreamento em dois níveis:
 - Base branch: <default-branch> | <branch-name>
 - Reviewers: <número> (<perfil1>, <perfil2>)
 - Remote: - | #<id-remoto>
-- Jira: - | <KEY-N>
+- Jira: - | <KEY-N> | <status-jira> | <url-do-card>
 - PR: - | #<pr-number>
 - Location: <caminho-arquivo>:<linhas>
 - Description: <descrição breve>
@@ -32,13 +32,17 @@ Rastreamento em dois níveis:
 - Suggested fix: <abordagem ou próximo passo>
 ```
 
-`Jira:` é opcional (default `-`) — a chave da issue no Jira Cloud (ex.:
-`DEV-123`) para o card espelhado a partir desta issue quando o sync do Jira
-está habilitado (issue #48). É separado de `Remote:` (que continua exclusivo
-do provider git GitHub/GitLab). Preenchido por `scripts/sync-jira.sh` (via
-hooks em `create_issue.sh`/`promote.sh`/`close_issue.sh` ou o comando
-`$flow-sync-jira`); o sync é não-bloqueante e o `Status:` local sempre vence o
-Jira.
+`Jira:` é opcional (default `-`). Com o sync habilitado (issue #48),
+`scripts/sync-jira.sh` grava valor rico:
+
+```markdown
+- Jira: DEV-123 | In Progress | https://seu-dominio.atlassian.net/browse/DEV-123
+```
+
+Segmentos (separados por `|`): **chave do card**, **status no workflow Jira**,
+**URL browse**. Chaves soltas (`- Jira: DEV-123`) continuam válidas; o sync
+reescreve para a forma rica na criação/transição. Separado de `Remote:`
+(provider git). Ver `standards/jira.md` e skill `cf-jira`.
 
 ### Timestamps (Opened / Ready / Started / In review / In QA / In publish / Resolved + Durations)
 

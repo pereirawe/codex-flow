@@ -29,8 +29,15 @@ Pedido da Igreja vai inteiro para o Oni.
 
 ## Skills
 
-Duas skills operacionais estão descritas nas rotinas abaixo. As duas estão
-pausadas. Identificadores internos do app ficam de fora desta documentação.
+Duas skills operacionais (rotinas abaixo) estão **pausadas**. Espelhos:
+
+| Skill | Status | Arquivo |
+| --- | --- | --- |
+| resumo/posts tech no X | paused | [skills/ika/x-tech-resumo.md](skills/ika/x-tech-resumo.md) |
+| triagem de e-mail | paused | [skills/ika/email-triagem.md](skills/ika/email-triagem.md) |
+
+Identificadores internos do app ficam de fora. Inventário:
+[skills/README.md](skills/README.md).
 
 ## Rotinas
 

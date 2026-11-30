@@ -1,12 +1,16 @@
 ---
 name: cf-seo-optimizer
-description: Search Engine Optimization specialist for content strategy, technical
-  SEO, keyword research, ranking improvements, and social sharing previews. Use when
+description: >-
+  Search Engine Optimization specialist for first-page / #1 rankings, content
+  strategy, technical SEO, keyword research, and social sharing previews. Use when
+  the user wants first page or first position on Google, a full SEO attack playbook
+  (Search Console → Keyword Planner → Trends → AnswerThePublic → Ubersuggest →
+  Screaming Frog → PageSpeed → Rich Results → Yoast → Google Business Profile),
   optimizing website content, improving search rankings, conducting keyword analysis,
   implementing SEO best practices, auditing or fixing Open Graph / social sharing
   meta (og:image, og:description, Twitter Cards, image_src), making link previews
-  work on Facebook, WhatsApp, LinkedIn, Twitter/X, or designing og:image cards. Expert
-  in on-page SEO, meta tags, schema markup, and Core Web Vitals.
+  work on Facebook, WhatsApp, LinkedIn, Twitter/X, or designing og:image cards.
+  Expert in on-page SEO, meta tags, schema markup, Core Web Vitals, and local SEO.
 ---
 
 ## Codex runtime contract
@@ -39,6 +43,8 @@ Comprehensive guidance for search engine optimization across content, technical 
 ## When to Use This Skill
 
 Use this skill when:
+- The goal is **#1 / first page** organic ranking for a site or niche
+- Running (or reporting against) the first-position attack playbook below
 - Optimizing website content for search engines
 - Conducting keyword research and analysis
 - Implementing technical SEO improvements
@@ -47,6 +53,72 @@ Use this skill when:
 - Improving Core Web Vitals and page speed
 - Implementing schema markup (structured data)
 - Planning content strategy for organic traffic
+- Hardening local visibility (Google Business Profile / Maps pack)
+
+## First-position attack playbook (mandatory order)
+
+When the user wants top rankings (or says “chegar em #1 / primeira posição”),
+**run this sequence in order**. Do not skip ahead to content rewrites before
+evidence from steps 1–5, and do not ship on-page changes before technical/CWV
+gates (6–7) are green enough to not waste ranking signals.
+
+Each step has a clear job. Capture outputs into a short battle card before the
+next tool: what is winning, what is rising, what to attack this sprint.
+
+| # | Tool | Job | Extract / decide |
+|---|------|-----|------------------|
+| 1 | **Google Search Console** | What already works | Queries/pages with impressions but weak CTR or position 4–20; index coverage errors; Core Web Vitals / enhancements; sitemap status. Double down on near-wins before inventing new topics. |
+| 2 | **Google Keyword Planner** | Volume + competition truth | Seed from GSC winners + business offers. Record avg monthly searches, competition, bid ranges. Prefer high-intent terms the site can defend. |
+| 3 | **Google Trends** | What is rising / about to spike | Compare niche seeds regionally (user’s market). Flag breakouts and rising related queries for timely content/updates. Ignore one-day noise; prefer 90d + 12m views. |
+| 4 | **AnswerThePublic** (or equivalent People-Also-Ask / “perguntas”) | Real question language | Map question clusters (how/what/where/quanto/melhor) to FAQ blocks, H2s, and snippet-shaped answers. Feed content briefs, not keyword stuffing lists. |
+| 5 | **Ubersuggest** | Quick-win opportunities | Low/medium difficulty keywords with meaningful volume, content gap vs competitors, weak competitor URLs to outrank. Prioritize **quick wins** for the next 2-week sprint. |
+| 6 | **Screaming Frog** (or equivalent crawl) | Fix the site before more content | 4xx/5xx, redirect chains, missing titles/H1s, thin/dupe titles, canonical conflicts, orphan pages, blocked assets, broken internals. Fix blockers first. |
+| 7 | **PageSpeed Insights** | Speed, especially **mobile** | LCP/INP/CLS on key money pages (home, service, location, top landing). Mobile fails block the playbook from claiming “ready to rank”. |
+| 8 | **Google Rich Results Test** (+ Search Console enhancements) | Earn SERP real estate | Validate JSON-LD for types that still qualify; ensure visible HTML matches schema. Prefer Organization / LocalBusiness / Product / Article / BreadcrumbList as appropriate. Do not rely on FAQ/HowTo for Google rich results. |
+| 9 | **Yoast SEO** (WordPress only) | Page-level optimization gate | If the CMS is WordPress, run Yoast (or Rank Math) per money page: focus keyphrase, title/slug/meta, internal links, readability. Non-WP stacks: apply the same checklist manually / via CMS fields. |
+| 10 | **Google Business Profile** (Google Meu Negócio) | Local pack dominance | Complete NAP, categories, service area, hours, photos, products/services, weekly posts, review response SLA. Align on-site LocalBusiness schema + location pages with the GBP entity. |
+
+### Playbook rules (field-tested)
+
+1. **Evidence → opportunity → fix → amplify.** Never invent a keyword strategy without GSC + Planner + Trends triangulation.
+2. **Near-wins first.** Position 4–20 + decent impressions beats chasing brand-new head terms.
+3. **Trends time-box content.** Rising queries get fast updates/new URLs; declining winners get refresh or consolidation.
+4. **Questions become structure.** AnswerThePublic clusters become H2/FAQ and the first ~40–60 words under each heading (snippet bait).
+5. **Ubersuggest picks the sprint backlog.** Cap the attack list; depth beats spraying 50 thin pages.
+6. **Crawl + CWV are gates.** Do not scale content while Screaming Frog still shows systemic title/canonical/4xx debt or mobile PSI is red on money URLs.
+7. **Rich results are a multiplier**, not a substitute for relevance and links.
+8. **Yoast is a checklist, not a score religion.** Green lights help; thin “green” pages still lose.
+9. **Local is a separate SERP.** GBP + reviews + NAP consistency win Maps; organic #1 alone does not.
+10. **Report as a battle card:** Winning now (GSC) · Rising (Trends/ATP) · Quick wins (Ubersuggest) · Blockers (Frog/PSI) · Ship list (URLs + owner + due).
+
+### Battle card template
+
+```markdown
+# SEO battle card — <site> — <region> — <date>
+
+## Winning now (GSC)
+- query → landing → pos → impressions → CTR → action
+
+## Rising / about to spike (Trends + AnswerThePublic)
+- topic/question → evidence → content action
+
+## Quick wins (Ubersuggest + Planner)
+- keyword → volume → difficulty → target URL (new|refresh)
+
+## Blockers (Screaming Frog + PSI mobile)
+- issue → URL → severity → fix
+
+## SERP features / local
+- Rich Results status · GBP completeness · review gaps
+
+## This sprint ship list
+1. …
+```
+
+Load vendor depth when needed: `vendor-marketing-skills-google-search-console`,
+`vendor-agent-skills-marketing-seo-geo`, and Core Web Vitals / structured-data
+vendor skills for implementation detail. This playbook stays the **orchestration
+layer**.
 
 ## SEO Fundamentals
 
@@ -60,12 +132,13 @@ Use this skill when:
 
 **Keyword Research Process:**
 ```
-1. Identify seed keywords from business objectives
-2. Use tools to expand keyword list (Google Keyword Planner, Ahrefs, SEMrush)
-3. Analyze search volume and difficulty
-4. Group keywords by topic clusters
-5. Map keywords to content types and pages
-6. Prioritize based on potential ROI
+1. Pull winning/near-win queries from Google Search Console (playbook step 1)
+2. Expand with Google Keyword Planner (volume/competition)
+3. Validate rising demand in Google Trends (region + niche)
+4. Mine question language via AnswerThePublic
+5. Score quick wins in Ubersuggest (or Ahrefs/SEMrush)
+6. Group into topic clusters; map to URLs (new vs refresh)
+7. Prioritize sprint backlog by intent × winnability × business value
 ```
 
 **Content Optimization Formula:**
@@ -701,14 +774,21 @@ DOM implementation.
 | Vue       | Excellent   | Easy           | Growing   |
 | Angular   | Good        | Steep          | Mature    |
 
-## Local SEO (for businesses with physical locations)
+## Local SEO (for businesses with physical locations / service areas)
+
+Playbook step 10. Treat **Google Business Profile (Google Meu Negócio)** as the
+primary local ranking asset for the region served.
 
 **Google Business Profile Optimization:**
-- Complete all business information
-- Regular posts and updates
-- Respond to reviews
-- Add high-quality photos
-- Verify business hours
+- Exact NAP (name, address, phone) matching the site footer + LocalBusiness schema
+- Primary + secondary categories aligned to money services
+- Service area / cities covered when hiding address or serving a region
+- Hours verified; special hours for holidays
+- High-quality photos (exterior, team, work, geo-relevant)
+- Products/services listed with clear names matching on-site pages
+- Weekly posts; Q&A seeded with real customer language (from AnswerThePublic)
+- Review response SLA (every review, especially negatives, within 48h)
+- UTM on website link for GA4 attribution from GBP
 
 **Local Schema Markup:**
 ```json
@@ -722,7 +802,14 @@ DOM implementation.
     "addressRegion": "CA",
     "postalCode": "94102"
   },
-  "telephone": "+1-415-555-0123"
+  "telephone": "+1-415-555-0123",
+  "url": "https://example.com/",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.7749,
+    "longitude": -122.4194
+  },
+  "areaServed": ["San Francisco", "Oakland"]
 }
 ```
 
@@ -730,18 +817,25 @@ DOM implementation.
 
 **Key Metrics to Track:**
 - Organic traffic trends
-- Keyword rankings
-- Click-through rates (CTR)
+- Keyword rankings (especially playbook quick-win set)
+- Click-through rates (CTR) vs position (GSC)
 - Bounce rate and dwell time
-- Core Web Vitals scores
+- Core Web Vitals scores (mobile money URLs)
 - Backlink profile growth
 - Conversion rates from organic traffic
+- GBP insights (calls, direction requests, website clicks)
 
-**Tools:**
-- Google Search Console (performance, indexing issues)
-- Google Analytics 4 (traffic, behavior, conversions)
-- PageSpeed Insights (Core Web Vitals)
-- Ahrefs/SEMrush (keywords, backlinks, competition)
-- Screaming Frog (technical audits)
+**Tools (aligned to the attack playbook):**
+- Google Search Console — performance, indexing, enhancements
+- Google Keyword Planner — volume / competition
+- Google Trends — rising niche demand
+- AnswerThePublic — question mining
+- Ubersuggest — quick-win & gap analysis (Ahrefs/SEMrush as alternatives)
+- Screaming Frog — technical crawl audits
+- PageSpeed Insights — Core Web Vitals (mobile-first)
+- Google Rich Results Test — structured data eligibility
+- Yoast SEO — WordPress on-page gate
+- Google Business Profile — local pack
+- Google Analytics 4 — traffic, behavior, conversions
 
 When optimizing for SEO, prioritize user experience and value delivery. Search engines increasingly reward content that genuinely helps users and provides authoritative, trustworthy information.

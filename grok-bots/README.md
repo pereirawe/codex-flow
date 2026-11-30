@@ -4,8 +4,9 @@ Assistentes pessoais que rodam no app Grok Bot. O Ika é o bot principal, o
 maior da família, e o coordenador: recebe o pedido, entrega ao bot da área e,
 quando o trabalho é dos papéis deste repositório, aciona o time Codex.
 
-Esta pasta é documentação de papéis. Ela não entra em `catalog/agents.json`,
-não vira manifesto TOML e o instalador não a registra como agente Codex.
+Esta pasta é documentação de papéis e skills. Ela não entra em
+`catalog/agents.json`, não vira manifesto TOML e o instalador não a registra
+como agente Codex.
 
 ## Diferença para os agentes Codex
 
@@ -14,7 +15,7 @@ não vira manifesto TOML e o instalador não a registra como agente Codex.
 | Onde rodam | App Grok Bot | Codex, com instruções em `agents/` e manifestos em `codex-agents/` |
 | O que são | Assistentes pessoais, um por área da vida e do negócio | Papéis de entrega, estratégia e operação no fluxo do codex-flow |
 | Como se organizam | O Ika roteia entre os bots abaixo | `catalog/agents.json` mapeia o nome `cf_*` para o TOML e para o Markdown |
-| O que este repo versiona | O papel, o gatilho e o limite | Instruções, skills, scripts e catálogos |
+| O que este repo versiona | Papel, gatilho, limite e texto das skills em `grok-bots/skills/` (espelho do app) | Instruções, skills, scripts e catálogos |
 | Quem liga os dois | O Ika aciona o time Codex | O time executa o papel pedido; o resultado volta pelo Ika |
 
 O time Codex ligado ao Ika é o conjunto `cf_ceo`, `cf_cto`, `cf_cfo`,
@@ -77,17 +78,32 @@ página de cada bot e na do [Ika](ika.md).
 | Vacina, vermífugo, consulta ou lembrete dos animais | Ani |
 | Papel `cf_*` ou grupo deste repositório | Ika aciona o time Codex |
 
+## Skills (dual-home)
+
+Texto canônico das skills vive em **dois** lugares:
+
+1. **App Grok Bot** — runtime (execução, rotinas, aprovações).
+2. **`grok-bots/skills/`** neste repositório — espelho versionado no git.
+
+Inventário e status (`mirrored` / `missing` / `paused` / `external`):
+[skills/README.md](skills/README.md). Template: [_skill-template.md](_skill-template.md).
+
+Fluxo: editar no repo → colar no app (ou exportar do app → commit aqui). Skills
+ainda só no app ficam `missing` até o espelho existir.
+
+Bots de produto Codetomika (ex.: Prospecta) ficam em
+`codetomika-landing-page/company/bots/` e entram no inventário como `external`.
+
 ## O que fica de fora deste repositório
 
-A documentação é genérica. Cabe papel, gatilho e regra. Ficam de fora nomes
-de membros da Igreja, dados financeiros, telefone, e-mail, salário, processos
-judiciais, dados de saúde, identificadores internos de bots e identificadores
-de pastas de drive.
-
-Skills que só existem no app Grok Bot são citadas pelo nome quando ele já é
-conhecido (`candidaturas-fluxo`). O texto da skill permanece no app.
+A documentação é genérica. Cabe papel, gatilho, regra e skill operacional.
+Ficam de fora nomes de membros da Igreja, dados financeiros, telefone, e-mail,
+salário, processos judiciais, dados de saúde, identificadores internos de bots
+e identificadores de pastas de drive.
 
 ## Bot novo
 
 Copie [_template.md](_template.md) para `grok-bots/<nome>.md`, preencha as
 seções e acrescente o bot no organograma, na tabela e no roteamento acima.
+Skills novas: copiar [_skill-template.md](_skill-template.md) para
+`skills/<bot>/` e registrar em [skills/README.md](skills/README.md).
