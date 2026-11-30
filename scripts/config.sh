@@ -10,26 +10,37 @@ SCRIPTS_DIR="$CONFIG_DIR/scripts"
 
 # Resolve the checkout root before choosing the project tracker.
 ISSUES_FILE="$CONFIG_DIR/known_issues.md"
-FLOW_PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
-[[ -n "$FLOW_PROJECT_ROOT" ]] || FLOW_PROJECT_ROOT="$(pwd -P)"
-if [[ "$FLOW_PROJECT_ROOT" == "$CONFIG_DIR" ]]; then
-  PROJECT_ISSUES_FILE="$ISSUES_FILE"
-  PROJECT_ISSUES_DIR="$CONFIG_DIR"
-  RESOLVED_FILE="$CONFIG_DIR/resolved_issues.md"
-elif [[ -f "$FLOW_PROJECT_ROOT/.codex/known_issues.md" ]]; then
-  PROJECT_ISSUES_FILE="$FLOW_PROJECT_ROOT/.codex/known_issues.md"
-  PROJECT_ISSUES_DIR="$FLOW_PROJECT_ROOT/.codex"
-  RESOLVED_FILE="$PROJECT_ISSUES_DIR/resolved_issues.md"
-elif git rev-parse --git-dir >/dev/null 2>&1; then
-  # Reusable helpers do not require an issue tracker. Never fall back to the
-  # global tracker for a Git project: issue scripts fail on the missing file.
-  PROJECT_ISSUES_DIR="$FLOW_PROJECT_ROOT/.codex"
-  PROJECT_ISSUES_FILE="$PROJECT_ISSUES_DIR/known_issues.md"
+CWD_ABS="$(pwd -P)"
+# Prefer an explicit tracker in CWD (test fixtures / nested workdirs). Do this
+# before walking up to a parent git toplevel — CI often puts TMPDIR under the
+# workspace, which would otherwise steal the fixture's known_issues.md.
+if [[ -f "$CWD_ABS/.codex/known_issues.md" ]]; then
+  FLOW_PROJECT_ROOT="$CWD_ABS"
+  PROJECT_ISSUES_FILE="$CWD_ABS/.codex/known_issues.md"
+  PROJECT_ISSUES_DIR="$CWD_ABS/.codex"
   RESOLVED_FILE="$PROJECT_ISSUES_DIR/resolved_issues.md"
 else
-  PROJECT_ISSUES_FILE="$ISSUES_FILE"
-  PROJECT_ISSUES_DIR="$CONFIG_DIR"
-  RESOLVED_FILE="$CONFIG_DIR/resolved_issues.md"
+  FLOW_PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+  [[ -n "$FLOW_PROJECT_ROOT" ]] || FLOW_PROJECT_ROOT="$CWD_ABS"
+  if [[ "$FLOW_PROJECT_ROOT" == "$CONFIG_DIR" ]]; then
+    PROJECT_ISSUES_FILE="$ISSUES_FILE"
+    PROJECT_ISSUES_DIR="$CONFIG_DIR"
+    RESOLVED_FILE="$CONFIG_DIR/resolved_issues.md"
+  elif [[ -f "$FLOW_PROJECT_ROOT/.codex/known_issues.md" ]]; then
+    PROJECT_ISSUES_FILE="$FLOW_PROJECT_ROOT/.codex/known_issues.md"
+    PROJECT_ISSUES_DIR="$FLOW_PROJECT_ROOT/.codex"
+    RESOLVED_FILE="$PROJECT_ISSUES_DIR/resolved_issues.md"
+  elif git rev-parse --git-dir >/dev/null 2>&1; then
+    # Reusable helpers do not require an issue tracker. Never fall back to the
+    # global tracker for a Git project: issue scripts fail on the missing file.
+    PROJECT_ISSUES_DIR="$FLOW_PROJECT_ROOT/.codex"
+    PROJECT_ISSUES_FILE="$PROJECT_ISSUES_DIR/known_issues.md"
+    RESOLVED_FILE="$PROJECT_ISSUES_DIR/resolved_issues.md"
+  else
+    PROJECT_ISSUES_FILE="$ISSUES_FILE"
+    PROJECT_ISSUES_DIR="$CONFIG_DIR"
+    RESOLVED_FILE="$CONFIG_DIR/resolved_issues.md"
+  fi
 fi
 
 # Reviewer count for branch/PR reviews (default: 1)
