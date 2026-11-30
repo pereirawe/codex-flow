@@ -126,9 +126,16 @@ when both fail. No intermediate notifications. Subagents never notify.
 Any failure (not found, refused status, review not approved, committer gate
 FAIL, MR/merge fails) → STOP the list, send ONE failure notification. Already
 merged issues stay resolved; the failed issue keeps its current status.
-On success or stop, this agent reads
+
+### Loop retrospective (mandatory)
+
+On success **or** stop, this parent agent reads
 `~/.codex/flow/skills/shared/flow-steward/SKILL.md` and runs it once for
-`develop-full`.
+`develop-full`. Cover tokens/cost, skills/agents, permissions, integrations,
+and one best practice. Prefer `flow-steward.sh retro …` so the lenses are
+ledgered under `.local/steward/retros/`. Apply at most one durable fix
+(≤12 lines) or record why nothing changed. Never skip because the run “looked
+fine”.
 
 ### Loop profiles
 
