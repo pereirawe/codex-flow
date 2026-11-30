@@ -54,9 +54,10 @@ auto-created via `create_issue.sh` if missing.
    context for the reviewer). Only then dispatch the reviewers (next step).
 8. **Parallel senior review**: one `Task(development/senior-reviewers/<profile>)`
    per profile, in a single message. All approve; else fix+re-review loop.
-9. **Gate**: `scripts/committer-check.sh <id>` → PASS ⇒ `transition.sh <id>
-   in-publish`. FAIL ⇒ STOP + notify.
-10. **Create MR**: `scripts/create-pr.sh <id>` (sets `- PR: #<n>`).
+9. **Gate**: `scripts/test-runner.sh --run` then `scripts/committer-check.sh <id>`
+   → PASS ⇒ `transition.sh <id> in-publish`. FAIL ⇒ STOP + notify.
+10. **Commit + push + MR**: commit all deliverables, `git push -u origin HEAD`,
+    then `scripts/create-pr.sh <id>` (sets `- PR: #<n>`).
 11. **Report "esperando merge manual"**: do NOT merge/close. Issue stays
     `in-publish`, MR OPEN.
 12. **Return to base**: `git checkout <base>` + `git pull` (base has no change).

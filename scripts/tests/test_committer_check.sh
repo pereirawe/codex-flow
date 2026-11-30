@@ -119,11 +119,12 @@ seed_test_cache "$t1" || { t_fail "t01: seeding test cache"; t_finish; exit 1; }
 
 rc=$(run_check "$t1" 1)
 assert_eq "0" "$rc" "t01: newest APPROVED report supersedes older REQUEST_CHANGES (exit 0)"
-assert_contains "$RUN_OUT" "Security review: report present and approved" "t01: security gate passes"
+assert_contains "$RUN_OUT" "EVIDENCE: profile=security" "t01: security gate passes"
 assert_contains "$RUN_OUT" "security-issue-1-recheck.md" "t01: NEWEST report selected (by mtime, not name)"
 assert_not_contains "$RUN_OUT" "security report refuses approval" "t01: no false refusal of the approved recheck"
 assert_not_contains "$RUN_OUT" "security-issue-1-original.md" "t01: superseded REQUEST_CHANGES report not used"
 assert_contains "$RUN_OUT" "VERDICT: PASS" "t01: overall verdict PASS"
+assert_contains "$RUN_OUT" "EVIDENCE: profile=security" "t01: structured reviewer evidence"
 
 # ===========================================================================
 # t02 — a single blocking report (real vocabulary) MUST fail the gate.
@@ -161,7 +162,7 @@ seed_test_cache "$t3" || { t_fail "t03: seeding test cache"; t_finish; exit 1; }
 
 rc=$(run_check "$t3" 1)
 assert_eq "2" "$rc" "t03: no issue-scoped report -> FAIL (exit 2)"
-assert_contains "$RUN_OUT" "no issue-scoped report found" "t03: no issue-scoped report message"
+assert_contains "$RUN_OUT" "no issue-scoped report" "t03: no issue-scoped report message"
 assert_not_contains "$RUN_OUT" "security-git-cred-cache" "t03: other issue's report NOT used as fallback"
 assert_contains "$RUN_OUT" "VERDICT: FAIL" "t03: overall verdict FAIL"
 
@@ -185,5 +186,79 @@ rc=$(run_check "$t4" 1)
 assert_eq "0" "$rc" "t04: runner-less repo passes the gate (exit 0)"
 assert_contains "$RUN_OUT" "Tests: no test surface (skipped)" "t04: skip line emitted"
 assert_contains "$RUN_OUT" "VERDICT: PASS" "t04: overall verdict PASS"
+
+# ===========================================================================
+# t05 — all reviewer profiles need issue-scoped approved reports (issue #6).
+# ===========================================================================
+t5="$TMP/t5"
+make_issue "$t5"
+{
+  printf '### 1. Bug: multi reviewer gate\n'
+  printf -- '- Status: in-review\n- Type: bug\n- Severity: high\n- Priority: high\n'
+  printf -- '- Base branch: main\n- Reviewers: 2 (security, runtime)\n'
+  printf -- '- Business rules: none\n- Tests:\n  1. c -> o\n'
+} > "$t5/.codex/known_issues.md"
+{
+  printf '# Security\n\n**Verdict: APPROVED**\n\n'
+} > "$t5/.codex/reviews/security-issue-1-a.md"
+{
+  printf '# Runtime\n\n**Verdict: APPROVED**\n\n'
+} > "$t5/.codex/reviews/runtime-issue-1-a.md"
+seed_test_cache "$t5" || { t_fail "t05: seeding"; t_finish; exit 1; }
+
+rc=$(run_check "$t5" 1)
+assert_eq "0" "$rc" "t05: both profiles approved -> PASS"
+assert_contains "$RUN_OUT" "EVIDENCE: profile=security" "t05: security evidence line"
+assert_contains "$RUN_OUT" "EVIDENCE: profile=runtime" "t05: runtime evidence line"
+
+rm -f "$t5/.codex/reviews/runtime-issue-1-a.md"
+rc=$(run_check "$t5" 1)
+assert_eq "2" "$rc" "t06: missing runtime report -> FAIL"
+assert_contains "$RUN_OUT" "reviewer profile 'runtime'" "t06: names missing profile"
+
+# ===========================================================================
+# t07 — feat without business rules fails (issue #6).
+# ===========================================================================
+t7="$TMP/t7"
+mkdir -p "$t7/.codex/reviews"
+printf 'x\n' > "$t7/requirements.txt"
+{
+  printf '### 2. Feat missing BR\n'
+  printf -- '- Status: in-review\n- Type: feat\n- Base branch: main\n'
+  printf -- '- Reviewers: 1 (security)\n- Business rules: -\n'
+} > "$t7/.codex/known_issues.md"
+{
+  printf '# Security\n\n**Verdict: APPROVED**\n\n'
+} > "$t7/.codex/reviews/security-issue-2-a.md"
+seed_test_cache "$t7" || { t_fail "t07: seed"; t_finish; exit 1; }
+rc=$(run_check "$t7" 2)
+assert_eq "2" "$rc" "t07: feat missing business rules -> FAIL"
+assert_contains "$RUN_OUT" "feat without Business rules" "t07: business rules gate"
+
+# ===========================================================================
+# t08 — QA analyst report required when In QA timestamp set.
+# ===========================================================================
+t8="$TMP/t8"
+make_issue "$t8"
+{
+  printf '### 1. Bug with QA phase\n'
+  printf -- '- Status: in-qa\n- Type: bug\n- Severity: high\n- Base branch: main\n'
+  printf -- '- Reviewers: 1 (security)\n- In QA: 2026-11-30\n- Business rules: none\n'
+} > "$t8/.codex/known_issues.md"
+{
+  printf '# Security\n\n**Verdict: APPROVED**\n\n'
+} > "$t8/.codex/reviews/security-issue-1-a.md"
+seed_test_cache "$t8" || { t_fail "t08: seed"; t_finish; exit 1; }
+rc=$(run_check "$t8" 1)
+assert_eq "2" "$rc" "t08: missing QA analyst report -> FAIL"
+assert_contains "$RUN_OUT" "QA phase recorded" "t08: QA evidence required"
+
+{
+  printf '# QA post\n\n**Verdict: APPROVED**\n\n'
+} > "$t8/.codex/reviews/quality-analyst-issue-1-a.md"
+seed_test_cache "$t8" || { t_fail "t08b: re-seed cache"; t_finish; exit 1; }
+rc=$(run_check "$t8" 1)
+assert_eq "0" "$rc" "t08b: QA report present -> PASS"
+assert_contains "$RUN_OUT" "profile=quality-analyst" "t08b: QA evidence line"
 
 t_finish

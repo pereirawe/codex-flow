@@ -58,13 +58,14 @@ Verify that the pipeline gates are satisfied before MR creation.
 
 Follow the global `AGENTS.md` tool discipline: files via `read`/`glob`/`grep`,
 VCS via `git *`, canonical steps via `scripts/*.sh`. When a bash command is
-denied, switch silently to the correct tool — never narrate permission denials.
+denied, use the allowed native tool and state briefly that Codex blocked the
+shell command — do not hide permission denials from the user.
 
 Responsibilities:
 - Check that senior review was completed (review output files exist)
 - Confirm all identified issues from senior review have been addressed
 - For feature issues (`feat` type), verify `Business rules:` field is populated
-  in the issue entry — report if missing but do not block
+  in the issue entry — missing business rules FAIL the gate
 - Ensure `known_issues.md` reflects any new findings
 - For issues whose `- Reviewers:` includes the `security` profile, verify the
   security review gate: the `security` senior review must be approved, with no
@@ -73,13 +74,13 @@ Responsibilities:
   approval with unresolved critical/high findings. If the security review is
   missing, not approved, or carries unresolved critical/high findings, the
   issue MUST NOT be set to `in-publish` — document the gate failure in
-  `known_issues.md` (finding with severity + evidence) and let the natural
-  review loop resolve it (refusal → QA sends back to `in-progress` → developer
-  fixes → re-review), per the non-blocking policy below.
+  `known_issues.md` (finding with severity + evidence) and route back through
+  the review loop (refusal → QA sends back to `in-progress` → developer fixes →
+  re-review). Do NOT set `in-publish` while any gate fails.
 - Set issue status to `in-publish` after all gates pass — via
   `scripts/transition.sh <id> in-publish` (stamps the `- In publish:` timestamp)
-- If a gate fails, document what failed in `known_issues.md` and let the
-  pipeline continue to the next cycle
+- If a gate fails, document what failed in `known_issues.md` and STOP — do not
+  set `in-publish` or proceed to MR creation until gates pass on a later cycle
 
 When called, review current state and confirm readiness for MR.
 
@@ -89,10 +90,10 @@ Run `scripts/committer-check.sh <id>` first — it performs the objective gates
 (test cache freshness, status precondition, business-rules presence for `feat`,
 security report approval) and prints a `VERDICT: PASS|FAIL`. Apply your
 judgment only on that verdict; do NOT re-scan files the script already checked.
-If the verdict is FAIL, document the gate failure in `known_issues.md` and let
-the pipeline continue to the next cycle (or route the security gate back through
-the review loop). On PASS, set status to `in-publish` via
-`scripts/transition.sh <id> in-publish`.
+If the verdict is FAIL, document the gate failure in `known_issues.md` and STOP
+(do not set `in-publish`). Route back through the review loop until
+`committer-check.sh` prints `VERDICT: PASS`. On PASS, set status to `in-publish`
+via `scripts/transition.sh <id> in-publish`.
 
 Gates:
 1. Senior review completed ✅
@@ -100,15 +101,12 @@ Gates:
 3. Business rules documented (for feat types) ✅
 4. Tests passing ✅
 5. QA gate passed ✅
-6. **Routing standard referenced** — for frontend feat issues involving new screens/routes, verify `standards/routing.md` is referenced in `Business rules:`. Report missing reference but do not block.
+6. **Routing standard referenced** — for frontend feat issues involving new screens/routes, verify `standards/routing.md` is referenced in `Business rules:`. Missing reference FAILs the gate until documented.
 7. **Security review gate** — for issues with the `security` reviewer profile: security review approved, no unresolved critical/high vulnerabilities (report at `.codex/reviews/security-*.md`). If not satisfied, this gate FAILS: do NOT set `in-publish`; document the blocker in `known_issues.md` and route through the review loop (refusal → QA → developer fixes → re-review).
 
 Rules:
 - Do not make code changes unless explicitly asked
 - Provide clear, actionable feedback
-- Do not block MR creation — document gate failures and let the pipeline
-  continue. The next cycle will address issues. Exception: the security gate
-  (gate 7) is a hard gate for issues with the `security` reviewer profile —
-  when it fails, `in-publish` is not set and the issue routes back through
-  the review loop (refusal → QA → developer fixes → re-review) instead of
-  proceeding to MR creation.
+- **All gates are hard gates** — when any gate fails, do NOT set `in-publish`
+  and do NOT proceed to MR creation. Document failures in `known_issues.md` and
+  route back through the review loop until `committer-check.sh` reports PASS.
