@@ -54,10 +54,12 @@ context file. Reviewers MUST:
 
 - Read `.codex/preflight/review-<id>-<profile>.md` FIRST — before any
   glob/grep/re-exploration of the codebase.
-- Honor the `TRIVIAL:` marker: when the file contains
-  `TRIVIAL: no files matching profile <profile> in this diff — reviewer may
-  approve without deep read.`, the reviewer MAY approve without extensive
-  glob/grep.
+- Honor the `TRIVIAL:` marker only when a committed diff exists but no paths
+  match this profile. An empty deliverable (no committed diff) fails
+  `review-preflight.sh` — there is no `TRIVIAL` approval path for empty diffs.
+- When the preflight contains
+  `TRIVIAL: no files matching profile <profile> in this diff…`, the reviewer MAY
+  approve without extensive glob/grep **if other profiles cover the change set**.
 - Otherwise focus on the **Files affected (filtered)** list — the subset of
   the diff matching the profile's globs — and MAY read other files only when
   strictly needed to understand context.

@@ -312,9 +312,9 @@ closing issues merged manually after an `$develop` run.
     security gate applies: security review approved with no unresolved
     critical/high vulnerabilities — otherwise `in-publish` is NOT set and the
     issue routes back through the review loop (refusal → QA → developer fixes →
-    re-review). Sets status to `in-publish` on approval. Reports
-    findings without blocking — if a gate fails, document what failed and let
-    the pipeline continue to the next cycle.
+    re-review). Sets status to `in-publish` only when `committer-check.sh`
+    reports PASS. Any gate failure blocks `in-publish` and MR creation until the
+    next review cycle clears the gate.
 11. **Publish Requester** — create merge/pull request after Committer gate passes.
     Does not re-validate gates — trusts Committer signal (`Status: in-publish`).
     Does not ask for confirmation — creates the MR automatically.

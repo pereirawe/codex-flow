@@ -103,7 +103,9 @@ bash ~/.codex/flow/scripts/delivery-route.sh <id>
    `test-runner.sh --run` then `committer-check.sh <id>`. Must PASS before any
    `in-publish` transition (never set in-publish on FAIL). On FAIL → STOP.
    Record `metrics-record.sh --issue <id> --flow develop-full --step committer`.
-10. **Create MR**: `git push -u origin HEAD` first (create-pr does not push),
+10. **Commit + push + MR**: commit every deliverable (implementation, tests,
+    tracker edits) so `HEAD` matches what reviewers approved; then
+    `git push -u origin HEAD` (**required** — `create-pr.sh` does not push),
     then `scripts/create-pr.sh <id>` (sets `- PR: #<n>` only — never a full URL).
 11. **Merge + archive**: commit+push tracker `- PR: #<n>`, then
     `OCF_CLOSE_COMMENT=1 scripts/merge-and-close.sh <id>` with unrestricted
