@@ -155,10 +155,24 @@ if [[ "$STATUS" == "ready" ]]; then
     fi
   fi
 
-  # Read Base branch from field, with fallback
-  if [[ -z "$BASE_BRANCH" ]]; then
-    BASE_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's#refs/remotes/origin/##')
+  # Read Base branch from field, with fallback.
+  # Canonical absent value is "-" (same as Remote/PR); treat it as empty (issue #4 / #17).
+  if [[ -z "$BASE_BRANCH" || "$BASE_BRANCH" == "-" ]]; then
+    # Each probe is fail-soft: missing origin/HEAD must not abort under pipefail (#4/#17).
+    # Note: failed `rev-parse --abbrev-ref origin/HEAD` may still print "origin/HEAD"
+    # on stdout — only keep the value when the command exits 0.
+    BASE_BRANCH=""
+    if ref=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null); then
+      BASE_BRANCH="${ref#refs/remotes/origin/}"
+    fi
+    BASE_BRANCH="${BASE_BRANCH#origin/}"
     if [[ -z "$BASE_BRANCH" ]]; then
+      if ref=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null); then
+        BASE_BRANCH="${ref#origin/}"
+      fi
+    fi
+    if [[ -z "$BASE_BRANCH" || "$BASE_BRANCH" == "HEAD" ]]; then
+      BASE_BRANCH=""
       for candidate in main master; do
         if git show-ref --verify refs/heads/"$candidate" &>/dev/null 2>&1; then
           BASE_BRANCH="$candidate"
@@ -166,47 +180,31 @@ if [[ "$STATUS" == "ready" ]]; then
         fi
       done
     fi
-    if [[ -z "$BASE_BRANCH" ]]; then
+    if [[ -z "$BASE_BRANCH" || "$BASE_BRANCH" == "HEAD" ]]; then
       echo "[promote] ERROR: could not detect base branch and no Base branch field in issue"
       exit 1
     fi
     echo "[promote] Base branch: $BASE_BRANCH (detected)"
   else
+    BASE_BRANCH="${BASE_BRANCH#origin/}"
+    if [[ -z "$BASE_BRANCH" || "$BASE_BRANCH" == "HEAD" ]]; then
+      echo "[promote] ERROR: invalid Base branch field"
+      exit 1
+    fi
     echo "[promote] Base branch: $BASE_BRANCH (from issue field)"
   fi
 
-  # Update status to in-progress (do NOT reset Remote); stamp Started and
-  # backfill Opened set-if-absent (BR 2/BR 3 — documented approximation when
-  # the remote was auto-created during promotion and has no Opened stamp yet)
-  TODAY=$(date +%Y-%m-%dT%H:%M)
-  flow_lock_begin "$PROJECT_ISSUES_DIR/.issues.lock"
-  rewrite_entry "$ISS_FILE" "$ID" "in-progress" "$TODAY" "" "$TODAY" ""
-  if [[ "$MODE" == hybrid ]]; then
-    bash "$SCRIPTS_DIR/issues-reindex.sh" >/dev/null
-  fi
-
-  # Jira Cloud sync (issue #48): reflect ready→in-progress on the card when
-  # Jira is configured and a card exists. Non-blocking (BR 8).
-  if "$SCRIPTS_DIR/sync-jira.sh" config >/dev/null 2>&1; then
-    "$SCRIPTS_DIR/sync-jira.sh" transition "$ISS_FILE" "$ID" \
-      || echo "[jira] Warning: status sync failed for issue $ID (non-blocking)"
-  fi
-
-  echo "[promote] Issue $ID promoted from ready to in-progress"
-  echo "[promote] Title: $TITLE"
-  echo "[promote] Remote: $REMOTE"
-
-  # --- Branch creation ---
+  # --- Branch creation BEFORE status change (issue #4) ---
+  # Failure must leave the issue in ready — never in-progress without a branch.
   if ! command -v git &>/dev/null; then
-    echo "[promote] git not found, skipping branch creation"
-    exit 0
+    echo "[promote] ERROR: git not found — cannot create feature branch"
+    exit 1
   fi
   if ! git rev-parse --git-dir &>/dev/null 2>&1; then
-    echo "[promote] not a git repository, skipping branch creation"
-    exit 0
+    echo "[promote] ERROR: not a git repository — cannot create feature branch"
+    exit 1
   fi
 
-  # Generate slug from title
   SLUG=$(printf '%s\n' "$TITLE" \
     | (command -v iconv &>/dev/null && iconv -t ascii//TRANSLIT || cat) 2>/dev/null \
     | tr '[:upper:]' '[:lower:]' \
@@ -219,23 +217,40 @@ if [[ "$STATUS" == "ready" ]]; then
 
   BRANCH="issue-$ID-$SLUG"
 
-  # Checkout base branch and pull
   git fetch origin "$BASE_BRANCH" 2>/dev/null || git fetch origin 2>/dev/null || true
   if git show-ref --verify refs/heads/"$BASE_BRANCH" &>/dev/null 2>&1; then
-    git checkout "$BASE_BRANCH"
+    git checkout "$BASE_BRANCH" || { echo "[promote] ERROR: checkout $BASE_BRANCH failed"; exit 1; }
   else
-    git checkout -b "$BASE_BRANCH" origin/"$BASE_BRANCH"
+    git checkout -b "$BASE_BRANCH" "origin/$BASE_BRANCH" \
+      || { echo "[promote] ERROR: cannot create local $BASE_BRANCH from origin/$BASE_BRANCH"; exit 1; }
   fi
   git pull origin "$BASE_BRANCH" 2>/dev/null || true
 
-  # Create feature branch
   if git show-ref --verify refs/heads/"$BRANCH" &>/dev/null 2>&1; then
     echo "[promote] Branch '$BRANCH' already exists, checking it out"
-    git checkout "$BRANCH"
+    git checkout "$BRANCH" || { echo "[promote] ERROR: checkout $BRANCH failed"; exit 1; }
   else
-    git checkout -b "$BRANCH"
+    git checkout -b "$BRANCH" || { echo "[promote] ERROR: create branch $BRANCH failed"; exit 1; }
     echo "[promote] Branch '$BRANCH' created from '$BASE_BRANCH'"
   fi
+
+  # Status only after the branch exists
+  TODAY=$(date +%Y-%m-%dT%H:%M)
+  flow_lock_begin "$PROJECT_ISSUES_DIR/.issues.lock"
+  rewrite_entry "$ISS_FILE" "$ID" "in-progress" "$TODAY" "" "$TODAY" ""
+  if [[ "$MODE" == hybrid ]]; then
+    bash "$SCRIPTS_DIR/issues-reindex.sh" >/dev/null
+  fi
+
+  if "$SCRIPTS_DIR/sync-jira.sh" config >/dev/null 2>&1; then
+    "$SCRIPTS_DIR/sync-jira.sh" transition "$ISS_FILE" "$ID" \
+      || echo "[jira] Warning: status sync failed for issue $ID (non-blocking)"
+  fi
+
+  echo "[promote] Issue $ID promoted from ready to in-progress"
+  echo "[promote] Title: $TITLE"
+  echo "[promote] Remote: $REMOTE"
+  echo "[promote] Branch: $BRANCH"
   exit 0
 fi
 
