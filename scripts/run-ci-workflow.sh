@@ -17,7 +17,7 @@ set -euo pipefail
 #                     `\$develop-full` is used so the auto-merge semantics of
 #                     `@aibot:develop` are preserved (issue #211: `\$develop`
 #                     now stops at MR creation with a manual merge).
-#   7. result       — in-publish + PR → success w/ MR link; else cannot-develop (BR 5/6/7)
+#   7. result       — in-publish/archived + PR → success w/ MR link; else cannot-develop (BR 5/6/7)
 #
 # Exactly ONE standardized message per trigger (BR 7), via gh/glab using the
 # templates in standards/aibot-messages.md.
@@ -40,6 +40,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 source "$SCRIPT_DIR/config.sh"
 source "$SCRIPT_DIR/remote.sh"
+source "$SCRIPT_DIR/aibot-tracker.sh"
 
 CONFIG_ROOT="${AIBOT_CONFIG_DIR:-$CONFIG_DIR}"
 AIBOT_REPOS_FILE="${AIBOT_REPOS_FILE:-$CONFIG_ROOT/aibot-repos.json}"
@@ -120,52 +121,6 @@ repo_in_allowlist() {
     jq -e --arg r "$repo" 'has($r)' "$AIBOT_REPOS_FILE" >/dev/null 2>&1 && return 0
   fi
   return 1
-}
-
-# resolve_tracker — prefer workspace .codex tracker with real entries,
-# falling back to workspace root tracker (CWD quirk, issue 39 note 1).
-has_entries() { grep -qE '^### [0-9]+\.' "$1" 2>/dev/null; }
-resolve_tracker() {
-  local local_tracker="$WORKSPACE/.codex/known_issues.md"
-  local root_tracker="$WORKSPACE/known_issues.md"
-  if [[ -f "$local_tracker" ]] && has_entries "$local_tracker"; then
-    printf '%s\n' "$local_tracker"; return 0
-  fi
-  if [[ -f "$root_tracker" ]] && has_entries "$root_tracker"; then
-    printf '%s\n' "$root_tracker"; return 0
-  fi
-  if [[ -f "$local_tracker" ]]; then printf '%s\n' "$local_tracker"; return 0; fi
-  if [[ -f "$root_tracker" ]]; then printf '%s\n' "$root_tracker"; return 0; fi
-  printf '%s\n' ""
-}
-
-# find_tracked_issue <tracker> <remote_id> — local id whose `Remote:` == #<id>
-find_tracked_issue() {
-  local tracker="$1" rid="#$2"
-  [[ -f "$tracker" ]] || { printf '%s\n' ""; return 0; }
-  awk -v rid="$rid" '
-    /^### [0-9]+\./ {
-      if (in_section && remote == rid) { found = 1; print current_id; exit }
-      current_id = $2; sub(/\.$/, "", current_id)
-      remote = ""; in_section = 1
-      next
-    }
-    in_section && /^- Remote:/ {
-      remote = substr($0, index($0, ":")+2)
-      sub(/[[:space:]]+$/, "", remote)
-    }
-    END { if (found != 1 && in_section && remote == rid) print current_id }
-  ' "$tracker"
-}
-
-# get_field <tracker> <local_id> <Field>
-get_field() {
-  local tracker="$1" id="$2" field="$3"
-  awk -v id="$id" -v f="^- $field:" '
-    $0 ~ "^### " id "\\." { found=1; next }
-    found && $0 ~ /^### [0-9]+\./ { exit }
-    found && $0 ~ f { sub(/^[^:]*: /, ""); print; exit }
-  ' "$tracker"
 }
 
 # message_template <key> — the body of the `### <key>` section from
@@ -265,7 +220,7 @@ if ! repo_in_allowlist "$REPO"; then
 fi
 
 # 4. tracker gate (BR 3 / AC 5)
-TRACKER="$(resolve_tracker)"
+TRACKER="$(resolve_tracker "$WORKSPACE")"
 LOCAL_ID="$(find_tracked_issue "$TRACKER" "$ISSUE")"
 if [[ -z "$LOCAL_ID" ]]; then
   log "remote issue #$ISSUE not tracked locally — posting not-tracked"
@@ -293,18 +248,18 @@ esac
 if ! run_develop "$LOCAL_ID"; then
   log "\$develop-full #$LOCAL_ID failed — posting cannot-develop (no MR)"
   post_message "$ISSUE" "cannot-develop"
-  exit 0
+  exit 1
 fi
 
-# 7. result (BR 5/6/7) — re-read status after the pipeline
+# 7. result (BR 5/6/7) — develop-full may archive the active tracker entry
+if develop_delivery_success "$WORKSPACE" "$LOCAL_ID"; then
+  PR_NUM="$(develop_delivery_pr "$WORKSPACE" "$LOCAL_ID")"
+  log "success: develop-full #$LOCAL_ID PR=#$PR_NUM — posting success"
+  post_message "$ISSUE" "success" "$PR_NUM"
+  exit 0
+fi
 NEW_STATUS="$(get_field "$TRACKER" "$LOCAL_ID" "Status")"
 PR_NUM="$(get_field "$TRACKER" "$LOCAL_ID" "PR")"
-PR_NUM="${PR_NUM#\#}"
-if [[ "$NEW_STATUS" == "in-publish" && -n "$PR_NUM" ]]; then
-  log "success: status=$NEW_STATUS PR=#$PR_NUM — posting success"
-  post_message "$ISSUE" "success" "$PR_NUM"
-else
-  log "pipeline ended without MR (status=$NEW_STATUS PR=$PR_NUM) — posting cannot-develop"
-  post_message "$ISSUE" "cannot-develop"
-fi
-exit 0
+log "pipeline ended without MR (status=${NEW_STATUS:-archived} PR=$PR_NUM) — posting cannot-develop"
+post_message "$ISSUE" "cannot-develop"
+exit 1

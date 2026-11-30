@@ -622,19 +622,9 @@ else
   t_fail "\$flow-cv-cover-letter command missing at $CL_CMD"
 fi
 
-# opencode.json registers the command and the skill allow (BR 12 / AC 4)
-OP_CONFIG="$SCRIPT_DIR/../../opencode.json"
-if [[ -f "$OP_CONFIG" ]]; then
-  python3 - "$OP_CONFIG" <<'PYEOF' || t_fail "opencode.json cv-cover-letter registration invalid"
-import json, sys
-cfg = json.load(open(sys.argv[1]))
-assert "\$flow-cv-cover-letter" in cfg.get("command", {}), "command \$flow-cv-cover-letter not registered"
-assert cfg["permission"]["skill"].get("cv-cover-letter") == "allow", "skill cv-cover-letter not allow"
-PYEOF
-  t_ok "opencode.json registers \$flow-cv-cover-letter command + skill allow"
-else
-  t_fail "opencode.json missing at $OP_CONFIG"
-fi
+# catalog registers the command and skill (BR 12 / AC 4)
+assert_catalog_command "ocf:cv-cover-letter" "catalog registers \$flow-cv-cover-letter"
+assert_catalog_skill "cv-cover-letter" "catalog registers cv-cover-letter skill"
 
 # --- cv-linkedin contract (issue #67) ---
 LI_SKILL="$SCRIPT_DIR/../../skills/career/cv-linkedin/SKILL.md"
@@ -693,18 +683,9 @@ else
   t_fail "\$flow-cv-linkedin command missing at $LI_CMD"
 fi
 
-# opencode.json registers the command and the skill allow (BR 11 / AC 4)
-if [[ -f "$OP_CONFIG" ]]; then
-  python3 - "$OP_CONFIG" <<'PYEOF' || t_fail "opencode.json cv-linkedin registration invalid"
-import json, sys
-cfg = json.load(open(sys.argv[1]))
-assert "\$flow-cv-linkedin" in cfg.get("command", {}), "command \$flow-cv-linkedin not registered"
-assert cfg["permission"]["skill"].get("cv-linkedin") == "allow", "skill cv-linkedin not allow"
-PYEOF
-  t_ok "opencode.json registers \$flow-cv-linkedin command + skill allow"
-else
-  t_fail "opencode.json missing at $OP_CONFIG"
-fi
+# catalog registers the command and skill (BR 11 / AC 4)
+assert_catalog_command "ocf:cv-linkedin" "catalog registers \$flow-cv-linkedin"
+assert_catalog_skill "cv-linkedin" "catalog registers cv-linkedin skill"
 
 # --- cv-interview-prep contract (issue #68) ---
 # frontmatter helper: file starts with '---' and has a closing '---' line
@@ -786,18 +767,9 @@ else
   t_fail "\$flow-cv-interview-prep command missing at $IP_CMD"
 fi
 
-# opencode.json registers the command and the skill allow (BR 10 / AC 4)
-if [[ -f "$OP_CONFIG" ]]; then
-  python3 - "$OP_CONFIG" <<'PYEOF' || t_fail "opencode.json cv-interview-prep registration invalid"
-import json, sys
-cfg = json.load(open(sys.argv[1]))
-assert "\$flow-cv-interview-prep" in cfg.get("command", {}), "command \$flow-cv-interview-prep not registered"
-assert cfg["permission"]["skill"].get("cv-interview-prep") == "allow", "skill cv-interview-prep not allow"
-PYEOF
-  t_ok "opencode.json registers \$flow-cv-interview-prep command + skill allow"
-else
-  t_fail "opencode.json missing at $OP_CONFIG"
-fi
+# catalog registers the command and skill (BR 10 / AC 4)
+assert_catalog_command "ocf:cv-interview-prep" "catalog registers \$flow-cv-interview-prep"
+assert_catalog_skill "cv-interview-prep" "catalog registers cv-interview-prep skill"
 
 # --- cv-ats-score contract (issue #69) ---
 ATS_SKILL="$SCRIPT_DIR/../../skills/career/cv-ats-score/SKILL.md"
@@ -893,18 +865,9 @@ else
   t_fail "\$flow-cv-ats-score command missing at $ATS_CMD"
 fi
 
-# opencode.json registers the command and the skill allow (BR 6/7 / AC 4)
-if [[ -f "$OP_CONFIG" ]]; then
-  python3 - "$OP_CONFIG" <<'PYEOF' || t_fail "opencode.json cv-ats-score registration invalid"
-import json, sys
-cfg = json.load(open(sys.argv[1]))
-assert "\$flow-cv-ats-score" in cfg.get("command", {}), "command \$flow-cv-ats-score not registered"
-assert cfg["permission"]["skill"].get("cv-ats-score") == "allow", "skill cv-ats-score not allow"
-PYEOF
-  t_ok "opencode.json registers \$flow-cv-ats-score command + skill allow"
-else
-  t_fail "opencode.json missing at $OP_CONFIG"
-fi
+# catalog registers the command and skill (BR 6/7 / AC 4)
+assert_catalog_command "ocf:cv-ats-score" "catalog registers \$flow-cv-ats-score"
+assert_catalog_skill "cv-ats-score" "catalog registers cv-ats-score skill"
 
 # ats-score.md structure rules (AC 9): exactly one H1, NO metadata header —
 # the fixture mirrors the mandated report shape (H1 title first, then H2s).
@@ -1258,23 +1221,19 @@ else
   t_fail "cv-optimizer agent missing at $OPT_AGENT"
 fi
 
-# 4. opencode.json registers the command (BR 8 / AC 9) and the skill stays allowed
-if [[ -f "$OP_CONFIG" ]]; then
-  python3 - "$OP_CONFIG" <<'PYEOF' || t_fail "opencode.json cv-hub-update registration invalid"
-import json, sys
-cfg = json.load(open(sys.argv[1]))
-assert "\$flow-cv-hub-update" in cfg.get("command", {}), "command \$flow-cv-hub-update not registered"
-assert cfg["permission"]["skill"].get("cv-hub") == "allow", "skill cv-hub not allow"
-assert "career/cv-extractor" in cfg["command"]["\$flow-cv-hub-update"]["template"], \
-    "cv-hub-update template does not invoke the cv-extractor agent"
-assert "validate.py" in cfg["command"]["\$flow-cv-hub-update"]["template"], \
-    "cv-hub-update template does not mandate validate.py"
-assert "update-mode" in cfg["command"]["\$flow-cv-hub-update"]["template"], \
-    "cv-hub-update template does not pass the update-mode instruction"
-PYEOF
-  t_ok "opencode.json registers \$flow-cv-hub-update command + cv-hub skill allow"
+# 4. catalog registers the command (BR 8 / AC 9) and the skill stays registered
+HUB_UPD_CMD="$SCRIPT_DIR/../../command-skills/flow-cv-hub-update/SKILL.md"
+assert_catalog_command "ocf:cv-hub-update" "catalog registers \$flow-cv-hub-update"
+assert_catalog_skill "cv-hub" "catalog registers cv-hub skill"
+if [[ -f "$HUB_UPD_CMD" ]]; then
+  assert_contains "$HUB_UPD_CMD" "career/cv-extractor" \
+    "cv-hub-update command invokes the cv-extractor agent"
+  assert_contains "$HUB_UPD_CMD" "validate.py" \
+    "cv-hub-update command mandates validate.py"
+  assert_contains "$HUB_UPD_CMD" "update-mode" \
+    "cv-hub-update command passes the update-mode instruction"
 else
-  t_fail "opencode.json missing at $OP_CONFIG"
+  t_fail "flow-cv-hub-update command skill missing at $HUB_UPD_CMD"
 fi
 
 # --- cv-tailor gap-analysis metrics contract (issue #71) ---
@@ -1555,16 +1514,12 @@ assert_not_contains "$TAILOR_AGENT" "curl" \
   "cv-tailor agent has no curl/URL-fetching instructions (BR 5)"
 assert_not_contains "$TAILOR_CMD" "curl" \
   "\$flow-cv-tailor command has no curl/URL-fetching instructions (BR 5)"
-if [[ -f "$OP_CONFIG" ]]; then
-  python3 - "$OP_CONFIG" <<'PYEOF' || t_fail "\$flow-cv-tailor template still references curl (BR 5)"
-import json, sys
-cfg = json.load(open(sys.argv[1]))
-template = cfg["command"]["\$flow-cv-tailor"]["template"]
-assert "curl" not in template, "\$flow-cv-tailor template must not mention curl"
-PYEOF
-  t_ok "\$flow-cv-tailor command template has no curl instructions (BR 5)"
+TAILOR_SKILL_CMD="$SCRIPT_DIR/../../command-skills/flow-cv-tailor/SKILL.md"
+if [[ -f "$TAILOR_SKILL_CMD" ]]; then
+  assert_not_contains "$TAILOR_SKILL_CMD" "curl" \
+    "\$flow-cv-tailor command skill has no curl instructions (BR 5)"
 else
-  t_fail "opencode.json missing at $OP_CONFIG"
+  t_fail "flow-cv-tailor command skill missing at $TAILOR_SKILL_CMD"
 fi
 
 # --- issue #203: long sections may break across pages (blank-gap fix) ---

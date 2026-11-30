@@ -17,8 +17,7 @@ GEN="$SCRIPT_DIR/../marketing/carousel-gen.sh"
 SKILL="$SCRIPT_DIR/../../skills/marketing/linkedin-carousel/SKILL.md"
 AGENT="$SCRIPT_DIR/../../agents/marketing/linkedin-carousel.md"
 CMD_DOC="$SCRIPT_DIR/../../commands/ocf:linkedin-carousel.md"
-OPENCODE_JSON="$SCRIPT_DIR/../../opencode.json"
-COMMANDS_README="$SCRIPT_DIR/../../commands/README.md"
+COMMANDS_CATALOG="$SCRIPT_DIR/../../catalog/commands.json"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -486,16 +485,8 @@ else
   t_fail "\$flow-linkedin-carousel command doc missing at $CMD_DOC"
 fi
 
-if [[ -f "$OPENCODE_JSON" ]]; then
-  assert_contains "$OPENCODE_JSON" "\$flow-linkedin-carousel" "opencode.json registers the command"
-  assert_contains "$OPENCODE_JSON" '"linkedin-carousel": "allow"' "opencode.json allows the skill"
-else
-  t_fail "opencode.json missing"
-fi
-if [[ -f "$COMMANDS_README" ]]; then
-  assert_contains "$COMMANDS_README" "\$flow-linkedin-carousel" "commands/README.md indexes the command"
-else
-  t_fail "commands/README.md missing"
-fi
+assert_catalog_command "ocf:linkedin-carousel" "catalog registers \$flow-linkedin-carousel"
+assert_catalog_skill "linkedin-carousel" "catalog registers linkedin-carousel skill"
+assert_contains "$COMMANDS_CATALOG" "flow-linkedin-carousel" "catalog/commands.json indexes flow-linkedin-carousel"
 
 t_finish

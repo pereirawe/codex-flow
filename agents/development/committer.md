@@ -18,6 +18,7 @@ permission:
     "find * -delete*": deny
     "find * -exec*": deny
     "find * -ok*": deny
+    "*scripts/test-runner.sh *": allow
     "*scripts/transition.sh *": allow
     "git push --force*": deny
     "git push -f*": deny
