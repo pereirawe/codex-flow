@@ -13,6 +13,9 @@
 ### Marketing / SEO
 - `cf-seo-optimizer`: first-position attack playbook (GSC → Planner → Trends → AnswerThePublic → Ubersuggest → Screaming Frog → PageSpeed → Rich Results → Yoast → GBP) + battle card
 
+### Grok Bots
+- Dual-home skills: versioned under `grok-bots/skills/` (mirrored with the Grok Bot app); inventory in `grok-bots/skills/README.md`
+
 ## Codex Flow 1.1.0 (2026-11-05)
 
 ### Cross-platform install
