@@ -108,11 +108,27 @@ BASE_BRANCH=${BASE_BRANCH:-main}
 [[ "$BASE_BRANCH" == "-" ]] && BASE_BRANCH="main"
 IN_QA=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- In QA:/ {print $2; exit}')
 
-HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || true)
+# Only treat CWD as the delivery git repo when it *is* the toplevel. Fixtures
+# under TMPDIR inside a parent checkout must not inherit that parent's HEAD/diff
+# (CI often places mktemp dirs under the workspace).
+GIT_TOP=""
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  GIT_TOP=$(git rev-parse --show-toplevel 2>/dev/null || true)
+fi
+CWD_TOP=$(pwd -P)
+OWN_GIT=0
+if [[ -n "$GIT_TOP" && "$GIT_TOP" == "$CWD_TOP" ]]; then
+  OWN_GIT=1
+fi
+
+HEAD_SHA=""
+if [[ "$OWN_GIT" -eq 1 ]]; then
+  HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || true)
+fi
 FINGERPRINT=""
 if [[ -x "$SCRIPTS_DIR/test-runner.sh" ]]; then
   FINGERPRINT=$(bash "$SCRIPTS_DIR/test-runner.sh" --status 2>/dev/null \
-    | awk '/^[[:space:]]+fingerprint:/{print $2; exit}')
+    | awk '/^[[:space:]]+fingerprint:/{print $2; exit}' || true) || true
 fi
 
 echo "=== Committer gate check: #$ID ==="
@@ -127,8 +143,7 @@ if [[ "$STATUS" != "in-review" && "$STATUS" != "in-qa" ]]; then
   FAIL=1
 fi
 
-if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && \
-   git rev-parse --verify "$BASE_BRANCH" >/dev/null 2>&1; then
+if [[ "$OWN_GIT" -eq 1 ]] && git rev-parse --verify "$BASE_BRANCH" >/dev/null 2>&1; then
   if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
     echo "GATE: FAIL — uncommitted changes; commit and push before publish"
     FAIL=1
