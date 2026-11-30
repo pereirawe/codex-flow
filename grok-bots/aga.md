@@ -30,17 +30,17 @@ grupo Codex fora de `career`.
 
 ## Skills
 
-| Skill | O que cobre |
-| --- | --- |
-| `candidaturas-fluxo` | O ciclo inteiro, da coleta ao acompanhamento |
-| coletar vagas | Reúne vagas novas na planilha de controle |
-| avaliar match | Nota de 0 a 100, piso de stack e bloqueio de stack |
-| escolher o currículo | Escolhe e gera o currículo da vaga, com os agentes do repo |
-| aplicar | Prepara a candidatura e só envia com aprovação |
-| acompanhar respostas | Registra retorno, entrevista e próximo passo |
+Dual-home: app Grok Bot **e** [skills/aga/](skills/aga/). Inventário:
+[skills/README.md](skills/README.md).
 
-Essas skills vivem no app Grok Bot. Este repositório guarda o encaixe com os
-agentes, não o texto das skills.
+| Skill | O que cobre | Espelho |
+| --- | --- | --- |
+| `candidaturas-fluxo` | O ciclo inteiro, da coleta ao acompanhamento | [skills/aga/candidaturas-flujo.md](skills/aga/candidaturas-flujo.md) |
+| coletar vagas | Reúne vagas novas na planilha de controle | [skills/aga/coletar-vagas.md](skills/aga/coletar-vagas.md) |
+| avaliar match | Nota de 0 a 100, piso de stack e bloqueio de stack | [skills/aga/avaliar-match.md](skills/aga/avaliar-match.md) |
+| escolher o currículo | Escolhe e gera o currículo da vaga, com os agentes do repo | [skills/aga/escolher-curriculo.md](skills/aga/escolher-curriculo.md) |
+| aplicar | Prepara a candidatura e só envia com aprovação | [skills/aga/aplicar.md](skills/aga/aplicar.md) |
+| acompanhar respostas | Registra retorno, entrevista e próximo passo | [skills/aga/acompanhar-respostas.md](skills/aga/acompanhar-respostas.md) |
 
 ## Rotinas
 
