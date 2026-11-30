@@ -29,10 +29,21 @@ TITLE=$(printf '%s\n' "$SECTION" | sed -n '1s/^### [0-9]*\. //p')
 REMOTE_REF=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Remote:/ {print $2; exit}')
 REMOTE_ID=${REMOTE_REF#\#}
 BASE=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Base branch:/ {print $2; exit}')
-DESC=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Description:/ {print $2; exit}')
-BUS=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Business rules:/ {print $2; exit}')
-ACCEPT=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Acceptance criteria:/ {print $2; exit}')
-TESTS=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Tests:/ {print $2; exit}')
+
+# Multi-line block extraction (same rules as review-preflight.sh): from the field
+# line until the next canonical "- Label:" marker or the next "### " entry.
+extract_block_field() {
+  local label="$1"
+  printf '%s\n' "$SECTION" | awk -v label="$label" '
+    $0 ~ "^- " label "[:]" {found=1; sub(/^- [^:]*:[[:space:]]*/, ""); print; next}
+    found && (/^- [A-Za-z][A-Za-z ]*:/ || /^### /) {exit}
+    found {print}
+  '
+}
+DESC=$(extract_block_field "Description")
+BUS=$(extract_block_field "Business rules")
+ACCEPT=$(extract_block_field "Acceptance criteria")
+TESTS=$(extract_block_field "Tests")
 LOCATION=$(printf '%s\n' "$SECTION" | awk -F': ' '/^- Location:/ {print $2; exit}')
 
 if [[ "$STATUS" != "in-publish" ]]; then

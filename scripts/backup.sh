@@ -70,16 +70,19 @@ echo ""
 
 mkdir -p "$BACKUP_DIR"
 
-rsync -a --delete \
+if ! rsync -a --delete \
   "${RSYNC_EXCLUDES[@]}" \
   --info=progress2 \
-  "$SOURCE_DIR/" "$BACKUP_DIR/" || echo "  (rsync completed with non-zero — continuing)"
+  "$SOURCE_DIR/" "$BACKUP_DIR/"; then
+  echo "Error: rsync failed — backup incomplete at $BACKUP_DIR" >&2
+  exit 1
+fi
 
 echo ""
 echo "Backup completed: $BACKUP_DIR"
 
-# Update latest symlink
-ln -sfn "${BACKUP_NAME}_${TIMESTAMP}" "${SOURCE_DIR}/${BACKUP_NAME}_latest" || echo "  (symlink update skipped — continuing)"
+# Update latest symlink only after a successful rsync
+ln -sfn "${BACKUP_NAME}_${TIMESTAMP}" "${SOURCE_DIR}/${BACKUP_NAME}_latest"
 
 if $CREATE_ZIP; then
   echo "Creating zip archive..."

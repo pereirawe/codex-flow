@@ -78,6 +78,23 @@ class FlowTests(unittest.TestCase):
         flow.migrate_project(project)
         self.assertEqual((project/'.codex/known_issues.md').read_text(),'New Codex tracker')
 
+    def test_metadata_parses_folded_yaml_description(self):
+        text = (
+            '---\n'
+            'name: vendor-motion\n'
+            'description: >-\n'
+            '  Motion design guidance for transitions\n'
+            '  and animation timing.\n'
+            '---\n\n'
+            'Upstream body.\n'
+        )
+        meta, body = flow.metadata(text)
+        self.assertEqual(meta.get('name'), 'vendor-motion')
+        desc = meta.get('description', '')
+        self.assertIn('Motion design', desc)
+        self.assertIn('animation timing', desc)
+        self.assertNotIn(desc.strip(), {'>', '>-'})
+
     def test_vendor_adapter_reads_clone_and_unregistration_cleans_owned_link(self):
         vendor=flow.ROOT/'vendor/example/skill';vendor.mkdir(parents=True)
         (vendor/'SKILL.md').write_text('---\nname: custom\ndescription: Test skill\n---\n\nOriginal upstream instructions.\n')

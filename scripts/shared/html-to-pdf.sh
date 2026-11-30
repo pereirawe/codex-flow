@@ -119,36 +119,26 @@ render_libreoffice() {
     return 1
   fi
 
-  local outdir stem generated
-  outdir="$OUTPUT_DIR"
-  mkdir -p "$outdir"
+  local workdir stem generated
+  workdir="$(mktemp -d)"
   stem="$(basename "$INPUT_ABS")"
   stem="${stem%.*}"
 
-  # LibreOffice converts to PDF into the same dir as the source — convert into
-  # a copy placed in the output dir so the generated PDF lands next to OUTPUT.
-  # Guard the copy/move: when the input already lives in the output dir (the
-  # documented same-dir invocation) or basenames collide, `cp`/`mv` would fail
-  # with "same file".
-  local src_in_outdir=""
-  if [[ "$INPUT_ABS" == "$outdir/$stem.html" ]]; then
-    src_in_outdir=1
-  fi
-  if [[ -z "$src_in_outdir" ]]; then
-    cp "$INPUT_ABS" "$outdir/$stem.html"
+  # LibreOffice converts next to the source HTML — never copy into the user's
+  # output dir (that can clobber or delete pre-existing HTML with the same stem).
+  cp "$INPUT_ABS" "$workdir/$stem.html"
+  if ! "$lo" --headless --convert-to pdf --outdir "$workdir" "$workdir/$stem.html" >/dev/null 2>&1; then
+    rm -rf "$workdir"
+    return 1
   fi
 
-  "$lo" --headless --convert-to pdf --outdir "$outdir" "$outdir/$stem.html" >/dev/null 2>&1
-
-  generated="$outdir/$stem.pdf"
+  generated="$workdir/$stem.pdf"
   if [[ -f "$generated" ]]; then
     if [[ "$generated" != "$OUTPUT_ABS" ]]; then
       mv -f "$generated" "$OUTPUT_ABS"
     fi
   fi
-  if [[ -z "$src_in_outdir" ]]; then
-    rm -f "$outdir/$stem.html"
-  fi
+  rm -rf "$workdir"
   if [[ ! -s "$OUTPUT_ABS" ]]; then
     echo "error: LibreOffice produced an empty PDF" >&2
     return 1
