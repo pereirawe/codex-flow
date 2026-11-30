@@ -91,7 +91,10 @@ bash ~/.codex/flow/scripts/delivery-route.sh <id>
 9. **Gate**: `scripts/test-runner.sh --run` then `scripts/committer-check.sh <id>`
    → PASS ⇒ `transition.sh <id> in-publish`. FAIL ⇒ STOP + notify.
    Record `metrics-record.sh --issue <id> --flow develop --step committer`.
-10. **Create MR**: `scripts/create-pr.sh <id>` (sets `- PR: #<n>`).
+10. **Commit + push + MR**: stage and commit all deliverables (code, tests,
+   tracker updates under `.codex/`) with a semantic message, then
+   `git push -u origin HEAD` (**required** — `create-pr.sh` does not push).
+   Run `scripts/create-pr.sh <id>` (sets `- PR: #<n>` only).
 11. **Report "esperando merge manual"**: do NOT merge/close. Issue stays
     `in-publish`, MR OPEN.
 12. **Return to base**: `git checkout <base>` + `git pull` (base has no change).

@@ -57,7 +57,8 @@ Create and manage merge/pull requests.
 
 Follow the global `AGENTS.md` tool discipline: files via `read`/`glob`/`grep`,
 VCS via `git *`, canonical steps via `scripts/*.sh`. When a bash command is
-denied, switch silently to the correct tool — never narrate permission denials.
+denied, use the allowed native tool and state briefly that Codex blocked the
+shell command — do not hide permission denials from the user.
 
 Preconditions:
 1. Committer gate passed — `Status: in-publish` in `known_issues.md`

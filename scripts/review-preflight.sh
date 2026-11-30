@@ -14,7 +14,7 @@ source "$(dirname "$0")/config.sh"
 # the diff against the issue's Base branch, and filters the changed files by
 # the profile's globs. No judgment, no code — just a scoped head start.
 #
-# Exit codes: 0 success, 2 usage/error.
+# Exit codes: 0 success, 2 usage/error/empty-or-dirty deliverable.
 
 # Profile -> file-globs mapping (business rule 4). Canonical constant.
 declare -A PROFILE_GLOBS=(
@@ -126,12 +126,36 @@ TESTS=$(printf '%s\n' "$SECTION" | awk '
 # Diff against the issue's Base branch (read-only git commands only).
 DIFF_STAT=""
 DIFF_FILES=""
+HEAD_SHA=""
+WORKTREE_DIRTY=0
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && \
    git rev-parse --verify "$BASE_BRANCH" >/dev/null 2>&1; then
+  HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || true)
+  if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+    WORKTREE_DIRTY=1
+  fi
   DIFF_STAT=$(git diff --stat "$BASE_BRANCH...HEAD" 2>/dev/null || true)
   DIFF_FILES=$(git diff --name-only "$BASE_BRANCH...HEAD" 2>/dev/null || true)
 else
   DIFF_STAT="(not a git repo or base branch '$BASE_BRANCH' not found)"
+fi
+
+if [[ $WORKTREE_DIRTY -eq 1 ]]; then
+  echo "Error: working tree has uncommitted changes — commit (and push) before review preflight" >&2
+  exit 2
+fi
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && \
+   git rev-parse --verify "$BASE_BRANCH" >/dev/null 2>&1; then
+  if [[ -z "${DIFF_FILES//$'\n'/}" ]]; then
+    echo "Error: no committed diff against '$BASE_BRANCH' — cannot scope review on an empty deliverable" >&2
+    exit 2
+  fi
+fi
+
+FINGERPRINT=""
+if [[ -x "$SCRIPTS_DIR/test-runner.sh" ]]; then
+  FINGERPRINT=$(bash "$SCRIPTS_DIR/test-runner.sh" --status 2>/dev/null \
+    | awk '/^[[:space:]]+fingerprint:/{print $2; exit}')
 fi
 
 # Filter the diff paths by the profile's globs.
@@ -178,6 +202,8 @@ OUT="$OUT_DIR/review-$ID-$PROFILE.md"
   echo "- Severity: ${SEVERITY:--}"
   echo "- Priority: ${PRIORITY:--}"
   echo "- Profile: $PROFILE"
+  echo "- HEAD: ${HEAD_SHA:-(unknown)}"
+  echo "- Fingerprint: ${FINGERPRINT:-(unavailable)}"
   echo "- Generated: $(date +%Y-%m-%d) (mechanical, no judgment)"
   echo
   echo "## Business rules"
@@ -212,7 +238,7 @@ OUT="$OUT_DIR/review-$ID-$PROFILE.md"
   if [[ ${#MATCHED[@]} -gt 0 ]]; then
     for f in "${MATCHED[@]}"; do echo "- $f"; done
   else
-    echo "TRIVIAL: no files matching profile $PROFILE in this diff — reviewer may approve without deep read."
+  echo "TRIVIAL: no files matching profile $PROFILE in this diff — reviewer may approve without deep read when other profiles cover the change set."
   fi
   echo
   echo "$TEST_CACHE_LINE"
