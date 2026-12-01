@@ -4,14 +4,14 @@
 #   metrics-record.sh --issue ID --flow NAME --step STEP [--profile P] \
 #     [--started ISO] [--ended ISO] [--wall-ms N] \
 #     [--input-tokens N] [--output-tokens N] [--model M] \
-#     [--agents a,b] [--result ok|fail|skip] [--session PATH]
+#     [--agents a,b] [--result ok|fail|skip] [--session PATH] [--batch ID]
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/config.sh"
 
 ISSUE=""; FLOW=""; STEP=""; PROFILE=""
 STARTED=""; ENDED=""; WALL=""
 IN_TOK=""; OUT_TOK=""; MODEL=""
-AGENTS=""; RESULT="ok"; SESSION=""
+AGENTS=""; RESULT="ok"; SESSION=""; BATCH=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -28,6 +28,7 @@ while [[ $# -gt 0 ]]; do
     --agents) AGENTS="$2"; shift 2 ;;
     --result) RESULT="$2"; shift 2 ;;
     --session) SESSION="$2"; shift 2 ;;
+    --batch) BATCH="$2"; shift 2 ;;
     *) echo "Unknown flag: $1" >&2; exit 2 ;;
   esac
 done
@@ -37,6 +38,18 @@ done
   exit 2
 }
 
+# issue 0 only allowed for discovery route (id not yet allocated)
+if [[ "$ISSUE" == "0" ]]; then
+  if [[ "$FLOW" != "discovery" || "$STEP" != "route" ]]; then
+    echo "metrics-record: --issue 0 only allowed for discovery --step route" >&2
+    exit 2
+  fi
+fi
+if [[ "$ISSUE" == "0" && ( "$FLOW" == "develop" || "$FLOW" == "develop-full" ) ]]; then
+  echo "metrics-record: --issue 0 forbidden for $FLOW" >&2
+  exit 2
+fi
+
 METRICS_DIR="$PROJECT_ISSUES_DIR/metrics"
 mkdir -p "$METRICS_DIR"
 LEDGER="$METRICS_DIR/issue-runs.jsonl"
@@ -45,7 +58,7 @@ export MR_ISSUE="$ISSUE" MR_FLOW="$FLOW" MR_STEP="$STEP" MR_PROFILE="$PROFILE"
 export MR_STARTED="$STARTED" MR_ENDED="$ENDED" MR_WALL="$WALL"
 export MR_IN="$IN_TOK" MR_OUT="$OUT_TOK" MR_MODEL="$MODEL"
 export MR_AGENTS="$AGENTS" MR_RESULT="$RESULT" MR_SESSION="$SESSION"
-export MR_LEDGER="$LEDGER"
+export MR_BATCH="$BATCH" MR_LEDGER="$LEDGER"
 
 python3 - <<'PY'
 import json, os
@@ -77,6 +90,7 @@ if not ended:
     ended = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
 
 agents = [a.strip() for a in os.environ.get("MR_AGENTS", "").split(",") if a.strip()]
+batch = (os.environ.get("MR_BATCH") or "").strip() or None
 row = {
     "issue": int(os.environ["MR_ISSUE"]),
     "flow": os.environ["MR_FLOW"],
@@ -91,6 +105,7 @@ row = {
     "agents": agents,
     "result": os.environ.get("MR_RESULT") or "ok",
     "session": os.environ.get("MR_SESSION") or None,
+    "batch": batch,
 }
 path = os.environ["MR_LEDGER"]
 with open(path, "a", encoding="utf-8") as f:

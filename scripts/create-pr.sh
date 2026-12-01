@@ -97,26 +97,19 @@ fi
 
 if [[ -z "$PR" ]]; then echo "create-pr: could not parse PR number"; exit 1; fi
 
-# Upsert - PR: #<n> (issue #16): replace existing line or insert after Remote:
+# Upsert - PR: #<n> (issue #16): replace first - PR: in the section; drop
+# duplicates. Do NOT insert after Remote: (Jira/PR order varies and caused
+# duplicate - PR: lines). Insert once before the next ### heading or at EOF.
 awk -v id="$ID" -v pr="$PR" '
   $0 ~ "^### " id "\\." {f=1; done=0}
   f && $0 ~ /^- PR:/ {
-    print "- PR: #" pr
-    done=1
+    if (!done) { print "- PR: #" pr; done=1 }
     next
   }
-  f && !done && $0 ~ /^- Remote:/ {
-    print
-    print "- PR: #" pr
-    done=1
-    next
-  }
-  f && !done && ($0 ~ /^### [0-9]+\./ && $0 !~ "^### " id "\\.") {
-    print "- PR: #" pr
-    done=1
+  f && $0 ~ /^### / && $0 !~ "^### " id "\\." {
+    if (!done) { print "- PR: #" pr; done=1 }
     f=0
   }
-  f && $0 ~ /^### [0-9]+\./ && $0 !~ "^### " id "\\." {f=0}
   {print}
   END {
     if (f && !done) print "- PR: #" pr

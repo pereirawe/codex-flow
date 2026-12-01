@@ -639,7 +639,13 @@
     "legacy_name": "flow-steward",
     "name": "flow-steward",
     "path": "skills/shared/flow-steward/SKILL.md",
-    "description": "Mandatory loop retrospective after discovery, develop, or develop-full finishes or stops. Evaluates tokens, skills/agents, permissions, and integrations; applies one small durable fix."
+    "description": "Mandatory loop retrospective after discovery, develop, or develop-full finishes or stops. Ledgers under ~/.codex/flow/.local/steward/; does not dump Loop retro into the product chat. Applies at most one durable fix."
+  },
+  {
+    "legacy_name": "flow-metrics",
+    "name": "flow-metrics",
+    "path": "skills/shared/flow-metrics/SKILL.md",
+    "description": "Shared metrics spans for discovery, develop, and develop-full — wall_ms and optional Codex token deltas per issue into .codex/metrics/issue-runs.jsonl. Prefer metrics-span begin/end; never issue 0 on delivery."
   },
   {
     "legacy_name": "telegram-notifier",

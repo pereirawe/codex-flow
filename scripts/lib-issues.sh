@@ -70,10 +70,11 @@ issue_section() {
     return 0
   fi
   path="$(issue_path "$id")" || return 1
+  # End section on ANY next ### heading (supports sibling ids like 39b after 39).
   awk -v id="$id" '
-    $0 ~ "^### " id "\\." {found=1}
+    $0 ~ "^### " id "\\." {found=1; print; next}
     found {
-      if ($0 ~ /^### [0-9]+\./ && $0 !~ "^### " id "\\.") exit
+      if ($0 ~ /^### /) exit
       print
     }
   ' "$path"

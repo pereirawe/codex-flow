@@ -51,14 +51,18 @@ printf '%s' "<proposal or existing issue text>" \
   | bash ~/.codex/flow/scripts/discovery-route.sh --text -
 ```
 
-Record `METRICS_START` and after routing:
+Metrics: read `~/.codex/flow/skills/shared/flow-metrics/SKILL.md`. Set
+`FLOW_METRICS_BATCH` once. `$discovery <id>` → use that id (never 0). New
+proposal → `metrics-span begin/end` with `--issue 0 --step route --batch …`,
+then `refine`/`complete` with the real id + same batch.
 
 ```bash
-bash ~/.codex/flow/scripts/metrics-record.sh \
-  --issue 0 --flow discovery --step route --result ok
+export FLOW_METRICS_BATCH="${FLOW_METRICS_BATCH:-$(date -u +%Y%m%dT%H%M%SZ)-$$}"
+SPAN=$(bash ~/.codex/flow/scripts/metrics-span.sh begin \
+  --flow discovery --issue "${ID:-0}" --step route --batch "$FLOW_METRICS_BATCH")
+# ... discovery-route.sh ...
+bash ~/.codex/flow/scripts/metrics-span.sh end --span "$SPAN" --result ok
 ```
-
-(Use the real id after append; for route-only use `--issue 0` or skip until id exists.)
 
 3. **Follow the JSON**:
    - `agents: []` (`chore` or `feat-lean`): in **this** agent, fill fields from the
@@ -73,21 +77,26 @@ bash ~/.codex/flow/scripts/metrics-record.sh \
      `Task(development/discovery)` when the list is already explicit. Then
      `append-issue.sh` + `issue-lint.sh --strict` (Work plan still required for
      ready feat/bug — warn if missing).
+     `--reviewers` MUST be `<n> (profiles)` e.g. `4 (security, architecture,
+     frontend, performance)` — comma-only lists fail `issue-lint`.
 4. **Verify** lint PASS. On FAIL, report gaps; do not mark ready.
-5. **Notify** once via `~/.codex/flow/scripts/flow-notify.sh` (Telegram).
-6. **Metrics** after append (with real id):
+5. **Notify** once via `flow-notify.sh` (auto-prefixes `🔹 [project]`):
 
 ```bash
-bash ~/.codex/flow/scripts/metrics-record.sh \
-  --issue <id> --flow discovery --step complete \
-  --agents "<comma roles used>" --result ok|fail
+bash ~/.codex/flow/scripts/flow-notify.sh \
+  --flow discovery --issue "<id>" \
+  --title "✅ Discovery ready" \
+  "Issue #<id> ready — <one-line summary; hours; next: develop|develop-full>"
 ```
 
-7. **Loop retrospective (mandatory)**: read
-   `~/.codex/flow/skills/shared/flow-steward/SKILL.md` for `discovery`. Cover
-   tokens, skills/agents, permissions, integrations; **must** call
-   `flow-steward.sh retro …` (not bare `record`). One durable fix that cheapens
-   the next loop, or ledger why none.
+6. **Metrics** after refine/append — span `complete` (or `fail`) with real id +
+   batch; `--agents product-owner,tech-lead` or `parent`. Direct
+   `metrics-record.sh` still valid.
+
+7. **Steward (mandatory, quiet)**: read
+   `~/.codex/flow/skills/shared/flow-steward/SKILL.md`. Always
+   `flow-steward.sh lessons` + `retro` (ledger under `~/.codex/flow/.local/steward/`).
+   **Do not** paste a Loop retro block into the project chat — result only.
 
 ### Quality bar (fail closed)
 
