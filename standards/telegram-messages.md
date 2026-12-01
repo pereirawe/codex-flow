@@ -156,27 +156,37 @@ Example:
 
 ## Script invocation
 
-The script respects the category emoji being part of the `--title`, and the
-project header + body as the message:
+Loops should call `flow-notify.sh` (Telegram then OpenWA). Prefer context flags;
+the script **auto-prefixes** `🔹 [PROJECT] · flow · #ids` when the body lacks a
+project header:
 
 ```bash
-SCRIPT="$HOME/.codex/flow/scripts/telegram-notify.sh"
+NOTIFY="$HOME/.codex/flow/scripts/flow-notify.sh"
 
-# done
-"$SCRIPT" --title "✅ Pipeline completed" "🔹 [my-project]\n\nMR: https://github.com/..."
+# done (multi-repo safe)
+"$NOTIFY" --flow develop-full --issue 115,116 \
+  --title "✅ Develop-full merged" \
+  "Issues #115 #116 merged — PR #201, #202"
 
 # fail
-"$SCRIPT" --title "❌ Tests failed" "🔹 [my-project]\n\n→ Review failures and re-run"
+"$NOTIFY" --flow develop --issue 42 \
+  --title "❌ Develop stopped" \
+  "committer-check FAIL\n\n→ Fix gates and re-run"
 
-# question
-"$SCRIPT" --title "💬 Input needed" "🔹 [my-project]\n\nWhich branch for issue #42?\n\n→ Reply here"
+# discovery
+"$NOTIFY" --flow discovery --issue 88 \
+  --title "✅ Discovery ready" \
+  "Issue #88 ready — next: develop-full"
 ```
+
+Direct `telegram-notify.sh` still works; same `--project` / `--flow` / `--issue`
+flags. Manual header is fine if already present (no double prefix).
 
 For multi-line messages, use stdin:
 
 ```bash
-printf "🔹 [my-project]\n\n✅ Feature implemented\nBranch: issue-42-login\nMR: %s" "$MR_URL" | \
-  "$SCRIPT" --title "✅ Done"
+printf "MR: %s" "$MR_URL" | \
+  "$NOTIFY" --flow develop --issue 42 --title "✅ Done"
 ```
 
 ## Chat ID per project (multi-repo setup)
@@ -191,4 +201,5 @@ specific to each project. The script loads project credentials before global:
 ```
 
 If all projects should notify the same chat, keep only the global file at
-`~/.codex/flow/.codex/telegram.env`.
+`~/.codex/flow/.codex/telegram.env` — the auto project prefix keeps messages
+distinguishable.

@@ -107,6 +107,32 @@ Hybrid parallel tracker (optional):
 bash ~/.codex/flow/scripts/issues-migrate.sh --keep-monolith
 ```
 
+## Project upgrade (opt-in, runtime-agnostic)
+
+Existing projects keep working on the **monolith** tracker
+(`.codex/known_issues.md`). Upgrades are additive and do not require Cursor,
+Codex, or OpenCode specifically — only bash against `~/.codex/flow/scripts/`.
+
+```bash
+# 1) Flow global already installed/symlinked at ~/.codex/flow
+
+# 2) Metrics (always safe)
+mkdir -p .codex/metrics
+# ensure .codex/.gitignore has sessions/ and metrics/ (init adds them)
+
+# 3) Hybrid issues (only when you want one file per issue + index)
+bash ~/.codex/flow/scripts/issues-migrate.sh --keep-monolith
+bash ~/.codex/flow/scripts/issues-reindex.sh
+# smoke: issue-lint / append-issue / issue-path for one id
+
+# 4) Optional later: drop monolith mirror (migrate without --keep-monolith)
+```
+
+`flowctl project` / `init` never create `issues/index.md` by themselves — hybrid
+is always explicit. Delivery metrics use `flow-metrics` / `metrics-span`
+(legacy `metrics-record` still works). Telegram messages auto-prefix the
+project name for multi-repo chats.
+
 ## Preflight reference (`install --check`)
 
 Checks:

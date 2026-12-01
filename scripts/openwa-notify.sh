@@ -16,15 +16,21 @@ BASE_URL=""
 SESSION_ID=""
 API_KEY=""
 CHAT_ID=""
+PROJECT=""
+FLOW=""
+ISSUE=""
 
 usage() {
     cat <<EOF
-Usage: openwa-notify.sh [--title <title>] [message]
+Usage: openwa-notify.sh [--title <title>] [--project NAME] [--flow NAME] [--issue IDS] [message]
 
 Sends a notification to WhatsApp via the OpenWA API.
 
 Options:
   --title <title>       Notification title (prepended to the message)
+  --project <name>      Project label (default: git toplevel basename)
+  --flow <name>         Flow name (discovery|develop|develop-full|…)
+  --issue <ids>         Issue id(s), e.g. 12 or 12,15
   -h, --help            Show this help
 
 The message can be passed as an argument or via stdin.
@@ -43,6 +49,9 @@ while [[ $# -gt 0 ]]; do
             TITLE="$2"
             shift 2
             ;;
+        --project) PROJECT="$2"; shift 2 ;;
+        --flow) FLOW="$2"; shift 2 ;;
+        --issue) ISSUE="$2"; shift 2 ;;
         -h|--help)
             usage
             ;;
@@ -132,6 +141,34 @@ if [[ -z "$MESSAGE" ]]; then
     echo "   Pass it as an argument or via stdin." >&2
     exit 1
 fi
+
+if [[ -z "$PROJECT" ]]; then
+    PROJECT="$(basename "$(git rev-parse --show-toplevel 2>/dev/null || pwd)")"
+fi
+
+export TN_MSG="$MESSAGE" TN_PROJECT="$PROJECT" TN_FLOW="$FLOW" TN_ISSUE="$ISSUE"
+MESSAGE="$(python3 - <<'PY'
+import os, re
+msg = os.environ.get("TN_MSG") or ""
+project = (os.environ.get("TN_PROJECT") or "?").strip() or "?"
+flow = (os.environ.get("TN_FLOW") or "").strip()
+issue = (os.environ.get("TN_ISSUE") or "").strip()
+if re.search(r"(?m)^🔹\s*\[", msg) or re.search(r"(?m)^🔹\s+", msg):
+    print(msg, end="")
+else:
+    header = f"🔹 [{project}]"
+    if flow:
+        header += f" · {flow}"
+    if issue:
+        ids = ",".join(
+            f"#{p.strip()}" if not p.strip().startswith("#") else p.strip()
+            for p in issue.split(",") if p.strip()
+        )
+        if ids:
+            header += f" · {ids}"
+    print(header + "\n" + msg.lstrip("\n"), end="")
+PY
+)"
 
 # --- Build message with optional title ---
 FULL_MESSAGE="$MESSAGE"

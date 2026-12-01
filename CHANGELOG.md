@@ -17,7 +17,10 @@
 - Dual-home skills: versioned under `grok-bots/skills/` (mirrored with the Grok Bot app); inventory in `grok-bots/skills/README.md`
 
 ### Delivery loops
-- Mandatory loop retrospective after every `discovery` / `develop` / `develop-full` outcome: tokens, skills/agents, permissions, integrations, best practice — **must** call `flow-steward.sh retro` (not bare `record`); one durable ≤12-line fix or ledger why none
+- Mandatory steward after every `discovery` / `develop` / `develop-full`: **must** call `flow-steward.sh retro` (not bare `record`); ledger under `.local/steward/` — **no** Loop retro dump in the product project chat
+- Shared `flow-metrics` skill + `metrics-span.sh` / `codex-token-snapshot.sh`; `metrics-record --batch`; delivery rejects `issue: 0`; discovery route `issue: 0` attributable via batch in `flow-issue-cost`
+- Telegram/OpenWA: auto-prefix `🔹 [project] · flow · #ids` (`--flow` / `--issue` / `--project`) for multi-repo chats
+- Project upgrade docs: metrics + optional `issues-migrate.sh` (hybrid) without breaking monolith
 - CI `validate.yml` installs Pillow so `--core` `carousel_gen` does not fail closed on missing PIL
 - `run_all.sh --core` includes `flow_cursor` (steward/retro contract)
 - Local tracker: archived wave issues #5–#19 (GitHub #4–#18) into `resolved_issues.md`

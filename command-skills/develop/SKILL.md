@@ -75,7 +75,8 @@ auto-created via `create_issue.sh` if missing.
 4. **Warm current**: `scripts/preflight.sh <id>`.
 5. **Pick dev agent**: `LANG=$(scripts/detect-lang.sh [location])`.
 6. **Implement**: `Task(<devagent>)` → tests → self-review → `transition.sh <id> in-review`.
-   Record metrics: `metrics-record.sh --issue <id> --flow develop --step implement`.
+   Metrics via `flow-metrics` / `metrics-span` (`--flow develop --issue <id>` —
+   **never** issue 0). Multi-id: one `FLOW_METRICS_BATCH` for the session.
 7. **Route reviewers** (do not invent the list):
 
 ```bash
@@ -90,13 +91,13 @@ bash ~/.codex/flow/scripts/delivery-route.sh <id>
    Fix→re-review at most **`max_rereview_cycles` (2)**; then STOP + notify.
 9. **Gate**: `scripts/test-runner.sh --run` then `scripts/committer-check.sh <id>`
    → PASS ⇒ `transition.sh <id> in-publish`. FAIL ⇒ STOP + notify.
-   Record `metrics-record.sh --issue <id> --flow develop --step committer`.
+   Span `committer` (or `metrics-record` with `--issue <id>`).
 10. **Commit + push + MR**: stage and commit all deliverables (code, tests,
    tracker updates under `.codex/`) with a semantic message, then
    `git push -u origin HEAD` (**required** — `create-pr.sh` does not push).
    Run `scripts/create-pr.sh <id>` (sets `- PR: #<n>` only).
 11. **Report "esperando merge manual"**: do NOT merge/close. Issue stays
-    `in-publish`, MR OPEN.
+    `in-publish`, MR OPEN. Span `complete` for this id.
 12. **Return to base**: `git checkout <base>` + `git pull` (base has no change).
 13. **Repeat** for the next issue.
 
@@ -104,18 +105,18 @@ Closing/archiving after manual merge: `$flow-check-pr <id>` (or Close Requester)
 
 ### Notify, failure, steward
 
-One `~/.codex/flow/scripts/flow-notify.sh` after the LAST issue (Telegram, then
-OpenWA). Credentials live in `.codex/telegram.env` / `.codex/openwa.env`. Non-zero
-exit when both channels fail → STOP the list. Delivered issues stay
-`in-publish` with MR open.
+One `flow-notify.sh` after the LAST issue (Telegram, then OpenWA), with project
+auto-prefix:
 
-### Loop retrospective (mandatory)
+```bash
+bash ~/.codex/flow/scripts/flow-notify.sh \
+  --flow develop --issue "<ids>" \
+  --title "✅ Develop ready for merge" \
+  "Issues #<ids> — MR open; waiting for manual merge"
+```
 
-After success **or** stop — in this parent agent, read
-`~/.codex/flow/skills/shared/flow-steward/SKILL.md` and run the steward once for
-`develop`. Cover tokens/cost, skills/agents, permissions, integrations, and one
-best practice. **Must** call `flow-steward.sh retro …` (not bare `record`) so
-lenses are ledgered under `.local/steward/retros/`. Apply at most one durable
-fix (≤12 lines) that makes the next loop cheaper or clearer — or ledger why
-nothing changed. Never skip because the run “looked fine”.
+Non-zero when both channels fail → STOP. Delivered issues stay `in-publish`.
+
+After success **or** stop: read `flow-steward` — always `lessons` + `retro`
+(ledger only). **No** Loop retro dump in the project chat.
 

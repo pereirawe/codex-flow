@@ -152,7 +152,8 @@ Two reports, two audiences:
   Never include LLM tokens. Brand/PDF extras stay in the project (`cf-progress-report`).
 - Ops rolls up `.codex/metrics/issue-runs.jsonl`, open-issue age, steward lessons.
   Per-issue: `scripts/flow-issue-cost.sh <id>`.
-- Discovery/delivery record metrics via `metrics-record.sh` (fail-soft; tokens nullable).
+- Discovery/delivery metrics via `flow-metrics` / `metrics-span.sh` (or legacy `metrics-record.sh`; fail-soft; tokens nullable; never `issue: 0` on develop*).
+- Telegram `flow-notify` auto-prefixes `🔹 [project]` for multi-repo chats; steward ledgers quietly (no Loop retro dump in product chat).
 
 Routing gates (token-lean, quality floors unchanged):
 

@@ -50,16 +50,31 @@ Codex and Cursor flows send one message with
 
 ## How to send notifications
 
+Prefer `flow-notify.sh` from loops (Telegram → OpenWA). Always pass `--flow`
+and `--issue` when known so multi-repo chats stay readable. The script
+auto-prefixes `🔹 [project]` when missing (see `standards/telegram-messages.md`).
+
+### Loop-style message
+
+```bash
+$HOME/.codex/flow/scripts/flow-notify.sh \
+  --flow develop-full --issue 42 \
+  --title "✅ Develop-full merged" \
+  "Issue #42 merged — MR: https://github.com/..."
+```
+
 ### Simple message (via argument)
 
 ```bash
-$HOME/.codex/flow/scripts/telegram-notify.sh "Development of issue #42 finished. MR: https://github.com/..."
+$HOME/.codex/flow/scripts/telegram-notify.sh --flow develop --issue 42 \
+  "Development finished. MR: https://github.com/..."
 ```
 
 ### Message with a title
 
 ```bash
 $HOME/.codex/flow/scripts/telegram-notify.sh --title "⚠️ Action Needed" \
+  --flow develop --issue 28 \
   "Issue #28 needs business review. The 'max discount' field is not defined."
 ```
 

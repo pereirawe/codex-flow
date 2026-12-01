@@ -85,7 +85,9 @@ Missing data handled gracefully: `Base branch:` → git default; `Reviewers:` �
    even when detect-lang prints python (`src/` is scored as Python).
 6. **Implement**: `Task(<devagent>)` — implement per business rules, write
    tests via `test-runner` skill, self-review, `transition.sh <id> in-review`.
-   No pausing. Record `metrics-record.sh --issue <id> --flow develop-full --step implement`.
+   No pausing. Metrics: `flow-metrics` / `metrics-span` with
+   `--flow develop-full --issue <id>` (**never** issue 0). Multi-id: one
+   `FLOW_METRICS_BATCH` for the whole session.
 7. **Route reviewers**:
 
 ```bash
@@ -99,10 +101,14 @@ bash ~/.codex/flow/scripts/delivery-route.sh <id>
    per `reviewers_to_run` entry in a **single** message. All must approve.
    On issues → `Task(<devagent>)` fixes, then re-review — at most
    **`max_rereview_cycles` (2)**; then STOP + notify.
+   After any post-APPROVE polish commit, re-stamp each required
+   `.codex/reviews/*-issue-<id>-*.md` with a line `HEAD: <short7>` matching
+   current `git rev-parse --short=7 HEAD` before `committer-check` (gate
+   greps that token). Map invalid `Reviewers:` alias `architecture` → `ux-ui`.
 9. **Quality + committer gate**: after the last tracker edit, run
    `test-runner.sh --run` then `committer-check.sh <id>`. Must PASS before any
    `in-publish` transition (never set in-publish on FAIL). On FAIL → STOP.
-   Record `metrics-record.sh --issue <id> --flow develop-full --step committer`.
+   Span `committer` for `<id>`.
 10. **Commit + push + MR**: commit every deliverable (implementation, tests,
     tracker edits) so `HEAD` matches what reviewers approved; then
     `git push -u origin HEAD` (**required** — `create-pr.sh` does not push),
@@ -112,16 +118,24 @@ bash ~/.codex/flow/scripts/delivery-route.sh <id>
     network/`gh` (sandbox GraphQL returns Forbidden). Retry once on
     `Base branch was modified`. Empty `- PR: -` → set `#<n>` and
     `close_issue.sh` on base. After squash, hard-reset local base to origin
-    if diverged, then archive.
+    if diverged, then archive. Span `complete` (or `fail` on stop).
 12. **Warm next**: if there is a next ID, `scripts/preflight.sh <next-id>` now
     (clean base) so the next developer starts warm.
 13. **Repeat** for the next issue.
 
 ### Notify
 
-Exactly ONE `~/.codex/flow/scripts/flow-notify.sh` after the LAST issue:
-per-issue summary (id, PR link, merged). Telegram first, then OpenWA; non-zero
-when both fail. No intermediate notifications. Subagents never notify.
+Exactly ONE `flow-notify.sh` after the LAST issue (Telegram, then OpenWA):
+
+```bash
+bash ~/.codex/flow/scripts/flow-notify.sh \
+  --flow develop-full --issue "<ids>" \
+  --title "✅ Develop-full merged" \
+  "Issues #<ids> merged — <PR links>"
+```
+
+Auto-prefixes `🔹 [project]`. Non-zero when both fail. No intermediate
+notifications. Subagents never notify.
 
 ### Failure Handling
 
@@ -129,15 +143,12 @@ Any failure (not found, refused status, review not approved, committer gate
 FAIL, MR/merge fails) → STOP the list, send ONE failure notification. Already
 merged issues stay resolved; the failed issue keeps its current status.
 
-### Loop retrospective (mandatory)
+### Steward (mandatory, quiet)
 
-On success **or** stop, this parent agent reads
-`~/.codex/flow/skills/shared/flow-steward/SKILL.md` and runs it once for
-`develop-full`. Cover tokens/cost, skills/agents, permissions, integrations,
-and one best practice. **Must** call `flow-steward.sh retro …` (not bare
-`record`) so lenses are ledgered under `.local/steward/retros/`. Apply at most
-one durable fix (≤12 lines) that makes the next loop cheaper or clearer — or
-ledger why nothing changed. Never skip because the run “looked fine”.
+On success **or** stop: read `flow-steward` and run `lessons` + `retro` once
+for `develop-full` (ledger under `~/.codex/flow/.local/steward/`). Apply at most
+one durable fix in the **flow** repo — or ledger why none. **Do not** paste a
+Loop retro block into the product project chat.
 
 ### Loop profiles
 

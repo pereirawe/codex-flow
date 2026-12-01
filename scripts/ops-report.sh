@@ -105,6 +105,7 @@ lines.append("## Cost ledger (window = all rows in metrics)")
 lines.append("")
 if os.path.isfile(ledger):
     by_issue = collections.defaultdict(lambda: {"wall": 0, "in": 0, "out": 0, "steps": 0, "skipped": 0})
+    unattributed_route = 0
     with open(ledger, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -114,7 +115,13 @@ if os.path.isfile(ledger):
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            b = by_issue[row.get("issue")]
+            iid = row.get("issue")
+            # Skip orphan discovery route (issue 0) from delivery ranking
+            if iid == 0:
+                if row.get("flow") == "discovery" and row.get("step") == "route":
+                    unattributed_route += 1
+                continue
+            b = by_issue[iid]
             b["wall"] += row.get("wall_ms") or 0
             b["in"] += row.get("input_tokens") or 0
             b["out"] += row.get("output_tokens") or 0
@@ -123,7 +130,7 @@ if os.path.isfile(ledger):
                 b["skipped"] += 1
     top = sorted(by_issue.items(), key=lambda kv: -kv[1]["wall"])[:15]
     if not top:
-        lines.append("- Ledger exists but has no rows.")
+        lines.append("- Ledger exists but has no attributable issue rows.")
     else:
         lines.append("| Issue | wall_ms | tokens_in | tokens_out | steps |")
         lines.append("|------:|--------:|----------:|-----------:|------:|")
@@ -131,6 +138,11 @@ if os.path.isfile(ledger):
             lines.append(
                 f"| #{iid} | {b['wall']} | {b['in'] or '—'} | {b['out'] or '—'} | {b['steps']} |"
             )
+    if unattributed_route:
+        lines.append("")
+        lines.append(
+            f"- Unattributed discovery `route` rows (issue 0, no batch link in this view): {unattributed_route}"
+        )
 else:
     lines.append("- No `.codex/metrics/issue-runs.jsonl` yet.")
 lines.append("")
