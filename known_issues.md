@@ -119,7 +119,7 @@ Untrusted multiline comment -> cannot authorize its author.
 - Reviewers: 1 (qa)
 - Remote: -
 - Jira: -
-- PR: -
+- PR: #31
 - Location: skills/sales/sales-proposal/SKILL.md
 - Description: Add the generic sales-proposal skill and point deprecated proposal, prospecting, and commercial stubs at it.
 - Impact: Proposal drafts follow one skill. Deprecated files stay in place with a pointer.
