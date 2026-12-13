@@ -1,5 +1,5 @@
 ---
-description: Sales proposals — proposal writing, pricing structure, SOWs, contracts, negotiation support
+description: "Deprecated. Do not write proposals with this role. Use the sales-proposal skill."
 mode: subagent
 ---
 
@@ -25,6 +25,16 @@ unperformed tests/reviews passed. Only send external notifications/comments
 when the user explicitly invokes a workflow that includes them or separately
 authorizes them. Mere migration, file reading, or implicit skill selection
 does not authorize sending. Do not hide approval rejections from the user.
+
+## Deprecated
+
+Do not execute this file. It is kept so the existing catalog name still resolves.
+
+Write commercial proposals only with `sales-proposal` (`skills/sales/sales-proposal/SKILL.md`). That skill drafts documents and does not send them. Stage outline: `docs/commercial-process.md`.
+
+Do not offer or mention "CTO externo" (external CTO). Do not use the LinkedIn-first sequence in this file as the way to find accounts.
+
+The previous text below is history, not the procedure.
 
 Proposal specialist. Writes structured proposals and statements of work,
 designs pricing and packaging, and supports negotiation strategy with data

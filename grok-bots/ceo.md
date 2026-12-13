@@ -24,8 +24,9 @@ prazo ficam com o [Ius](ius.md). Vaga de emprego fica com a [Aga](aga.md).
 
 ## Skills
 
-A documentar. A capacidade conhecida é a leitura de estratégia da
-Codetomika. Não há skill nomeada deste bot versionada no codex-flow.
+Proposta comercial: [`sales-proposal`](../skills/sales/sales-proposal/SKILL.md).
+A skill só produz rascunho e não envia nada ao cliente. Não oferecer
+"CTO externo". O texto canônico está nesse arquivo, não numa segunda cópia.
 
 ## Rotinas
 

@@ -137,7 +137,8 @@ python3 ~/.codex/flow/scripts/commercial/proposal.py 2>&1 | head -3
 python3 ~/.codex/flow/scripts/lib-brand.py placeholders
 ```
 
-Skills: `cf-proposal-writer`, `cf-tech-spec`, `cf-consulta-cnpj`.
+Skills: `sales-proposal` (proposal drafts; `cf-proposal-writer` only redirects), `cf-tech-spec`, `cf-consulta-cnpj`.
+Stage outline: [`docs/commercial-process.md`](docs/commercial-process.md).
 
 ## Product reporting
 

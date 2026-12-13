@@ -104,7 +104,7 @@
     "name": "cf_business_ops_proposal_writer",
     "path": "agents/business-ops/proposal-writer.md",
     "config_file": "codex-agents/cf_business_ops_proposal_writer.toml",
-    "description": "Commercial proposal writer — turns an approved tech spec into a client-ready commercial proposal (scope, deliverables, timeline, investment, terms), invokes C-level experts for pricing and positioning validation, and embeds the company logo. Responds in the project locale.",
+    "description": "Deprecated. Do not author a commercial proposal. Use the sales-proposal skill. This role only redirects and does not send.",
     "source_settings": {
       "mode": "all",
       "temperature": 0.5,
@@ -401,7 +401,7 @@
     "name": "cf_commercial_channel_economics",
     "path": "agents/commercial/channel-economics.md",
     "config_file": "codex-agents/cf_commercial_channel_economics.toml",
-    "description": "Channel economics — partner margins, incentive design, tier programs, channel ROI, partner profitability, rebate structures",
+    "description": "Deprecated as a commercial-process source. Index entry only. Channel economics — partner margins, incentive design, tier programs, channel ROI, partner profitability, rebate structures",
     "source_settings": {
       "mode": "subagent"
     }
@@ -411,7 +411,7 @@
     "name": "cf_commercial_commercial_forecasting",
     "path": "agents/commercial/commercial-forecasting.md",
     "config_file": "codex-agents/cf_commercial_commercial_forecasting.toml",
-    "description": "Commercial forecasting — pipeline-to-revenue models, booking forecasts, scenario planning, board-ready commercial outlook",
+    "description": "Deprecated as a commercial-process source. Index entry only. Commercial forecasting — pipeline-to-revenue models, booking forecasts, scenario planning, board-ready commercial outlook",
     "source_settings": {
       "mode": "subagent"
     }
@@ -421,7 +421,7 @@
     "name": "cf_commercial_deal_desk",
     "path": "agents/commercial/deal-desk.md",
     "config_file": "codex-agents/cf_commercial_deal_desk.toml",
-    "description": "Deal desk — deal structuring, approval workflows, discount governance, non-standard terms, executive deal review",
+    "description": "Deprecated. Do not apply this role to a custom-software proposal. Use sales-proposal for proposal terms.",
     "source_settings": {
       "mode": "subagent"
     }
@@ -431,7 +431,7 @@
     "name": "cf_commercial_partnerships_architect",
     "path": "agents/commercial/partnerships-architect.md",
     "config_file": "codex-agents/cf_commercial_partnerships_architect.toml",
-    "description": "Partnerships — channel partnerships, strategic alliances, ecosystem development, co-selling, joint GTM, partner programs",
+    "description": "Deprecated as a commercial-process source. Index entry only. Partnerships — channel partnerships, strategic alliances, ecosystem development, co-selling, joint GTM, partner programs",
     "source_settings": {
       "mode": "subagent"
     }
@@ -441,7 +441,7 @@
     "name": "cf_commercial_pricing_strategist",
     "path": "agents/commercial/pricing-strategist.md",
     "config_file": "codex-agents/cf_commercial_pricing_strategist.toml",
-    "description": "Pricing strategy — value-based pricing, packaging, monetization models, price differentiation, discounting strategy",
+    "description": "Deprecated. Do not use this role for a custom-software proposal. Use sales-proposal for proposal terms.",
     "source_settings": {
       "mode": "subagent"
     }
@@ -451,7 +451,7 @@
     "name": "cf_commercial_rfp_responder",
     "path": "agents/commercial/rfp-responder.md",
     "config_file": "codex-agents/cf_commercial_rfp_responder.toml",
-    "description": "RFP response — structured proposal responses, compliance matrices, win themes, competitive positioning in RFPs",
+    "description": "Deprecated as a commercial-process source. Index entry only. RFP response — structured proposal responses, compliance matrices, win themes, competitive positioning in RFPs",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1614,7 +1614,7 @@
     "name": "cf_marketing_cold_email",
     "path": "agents/marketing/cold-email.md",
     "config_file": "codex-agents/cf_marketing_cold_email.toml",
-    "description": "Cold email specialist — B2B outreach, sequences, offer crafting, deliverability, reply rate optimization",
+    "description": "Deprecated. Do not use this role for new outreach. See docs/commercial-process.md.",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1910,7 +1910,7 @@
     "name": "cf_sales_account_management",
     "path": "agents/sales/account-management.md",
     "config_file": "codex-agents/cf_sales_account_management.toml",
-    "description": "Account management — expansion, retention, upsell, QBRs, health scoring, customer success handoff",
+    "description": "Deprecated as a commercial-process source. Index entry only. Account management — expansion, retention, upsell, QBRs, health scoring, customer success handoff",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1920,7 +1920,7 @@
     "name": "cf_sales_closing",
     "path": "agents/sales/closing.md",
     "config_file": "codex-agents/cf_sales_closing.toml",
-    "description": "Sales closing — buying signals, trial closes, assumptive closes, urgency creation, decision-framing, next-step commitment",
+    "description": "Deprecated as a commercial-process source. Index entry only. Sales closing — buying signals, trial closes, assumptive closes, urgency creation, decision-framing, next-step commitment",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1930,7 +1930,7 @@
     "name": "cf_sales_customer_success",
     "path": "agents/sales/customer-success.md",
     "config_file": "codex-agents/cf_sales_customer_success.toml",
-    "description": "Customer Success — onboarding, retention, health scoring, QBRs, expansion, and churn prevention",
+    "description": "Deprecated as a commercial-process source. Retained as an index entry. See docs/commercial-process.md.",
     "source_settings": {
       "mode": "subagent",
       "temperature": 0.2,
@@ -1951,7 +1951,7 @@
     "name": "cf_sales_deal_docs",
     "path": "agents/sales/deal-docs.md",
     "config_file": "codex-agents/cf_sales_deal_docs.toml",
-    "description": "Deal documentation — CRM hygiene, MEDDIC notes, deal reviews, win/loss analysis, pipeline audits, forecast adjustments",
+    "description": "Deprecated as a commercial-process source. Index entry only. Deal documentation — CRM hygiene, MEDDIC notes, deal reviews, win/loss analysis, pipeline audits, forecast adjustments",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1961,7 +1961,7 @@
     "name": "cf_sales_discovery",
     "path": "agents/sales/discovery.md",
     "config_file": "codex-agents/cf_sales_discovery.toml",
-    "description": "Sales discovery — needs assessment, qualification frameworks (BANT, MEDDIC, SPICED, SPIN, Gap, Challenger), pain mapping, multi-threading",
+    "description": "Deprecated as a commercial-process source. Index entry only. Sales discovery — needs assessment, qualification frameworks (BANT, MEDDIC, SPICED, SPIN, Gap, Challenger), pain mapping, multi-threading",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1971,7 +1971,7 @@
     "name": "cf_sales_negotiation",
     "path": "agents/sales/negotiation.md",
     "config_file": "codex-agents/cf_sales_negotiation.toml",
-    "description": "Sales negotiation — value-based negotiation, concession strategy, anchoring, trade-offs, mutual outcomes, deal construction",
+    "description": "Deprecated as a commercial-process source. Index entry only. Sales negotiation — value-based negotiation, concession strategy, anchoring, trade-offs, mutual outcomes, deal construction",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1981,7 +1981,7 @@
     "name": "cf_sales_proposals",
     "path": "agents/sales/proposals.md",
     "config_file": "codex-agents/cf_sales_proposals.toml",
-    "description": "Sales proposals — proposal writing, pricing structure, SOWs, contracts, negotiation support",
+    "description": "Deprecated. Do not write proposals with this role. Use the sales-proposal skill.",
     "source_settings": {
       "mode": "subagent"
     }
@@ -1991,7 +1991,7 @@
     "name": "cf_sales_prospecting",
     "path": "agents/sales/prospecting.md",
     "config_file": "codex-agents/cf_sales_prospecting.toml",
-    "description": "Sales prospecting — lead generation, account research, ICP targeting, intent signals, outbound lists",
+    "description": "Deprecated. Do not build a LinkedIn-first outbound list. See docs/commercial-process.md. Retained as an index entry.",
     "source_settings": {
       "mode": "subagent"
     }
@@ -2001,7 +2001,7 @@
     "name": "cf_sales_sales_enablement",
     "path": "agents/sales/sales-enablement.md",
     "config_file": "codex-agents/cf_sales_sales_enablement.toml",
-    "description": "Sales enablement — collateral, pitch decks, objection handling, demo scripts, competitive battle cards",
+    "description": "Deprecated as a commercial-process source. Index entry only. Sales enablement — collateral, pitch decks, objection handling, demo scripts, competitive battle cards",
     "source_settings": {
       "mode": "subagent"
     }
@@ -2011,7 +2011,7 @@
     "name": "cf_sales_sales_pipeline",
     "path": "agents/sales/sales-pipeline.md",
     "config_file": "codex-agents/cf_sales_sales_pipeline.toml",
-    "description": "Sales pipeline management — CRM ops, pipeline stages, forecasting, velocity analysis, deal inspection",
+    "description": "Deprecated as a commercial-process source. Index entry only. Sales pipeline management — CRM ops, pipeline stages, forecasting, velocity analysis, deal inspection",
     "source_settings": {
       "mode": "subagent"
     }
@@ -2021,7 +2021,7 @@
     "name": "cf_sales_sales_psychology",
     "path": "agents/sales/sales-psychology.md",
     "config_file": "codex-agents/cf_sales_sales_psychology.toml",
-    "description": "Sales psychology — buyer behavior, cognitive biases, decision-making, rapport, empathy, social dynamics in B2B sales",
+    "description": "Deprecated as a commercial-process source. Index entry only. Sales psychology — buyer behavior, cognitive biases, decision-making, rapport, empathy, social dynamics in B2B sales",
     "source_settings": {
       "mode": "subagent"
     }

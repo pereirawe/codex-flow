@@ -1,7 +1,7 @@
 ---
 name: cf-cold-email
-description: B2B cold email outreach — sequence architecture, offer crafting, deliverability,
-  reply rate optimization, Hormozi frameworks.
+description: "Deprecated copy. Do not use for new outreach sequences. See docs/commercial-process.md. Retained as history."
+
 ---
 
 ## Codex runtime contract
@@ -26,6 +26,16 @@ unperformed tests/reviews passed. Only send external notifications/comments
 when the user explicitly invokes a workflow that includes them or separately
 authorizes them. Mere migration, file reading, or implicit skill selection
 does not authorize sending. Do not hide approval rejections from the user.
+
+## Deprecated
+
+Do not execute this file. It is kept so the existing catalog name still resolves.
+
+Write commercial proposals only with `sales-proposal` (`skills/sales/sales-proposal/SKILL.md`). That skill drafts documents and does not send them. Stage outline: `docs/commercial-process.md`.
+
+Do not offer or mention "CTO externo" (external CTO). Do not use the LinkedIn-first sequence in this file as the way to find accounts.
+
+The previous text below is history, not the procedure.
 
 # Cold Email Skill
 
