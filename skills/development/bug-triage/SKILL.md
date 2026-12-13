@@ -125,7 +125,7 @@ lean`):
 - Severity: high
 - Priority: high
 - Flow: lean
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 3 (frontend, qa, runtime)
 - Remote: #120

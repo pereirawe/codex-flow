@@ -116,7 +116,7 @@ Ou usar o script automatizado:
 ./scripts/setup-web.sh
 
 # Install/update (non-interactive)
-sudo ./scripts/setup-web.sh --user william_pereira --bin /home/william_pereira/.codex/bin/opencode
+sudo ./scripts/setup-web.sh --user OWNER_NAME --bin /home/OWNER_NAME/.codex/bin/opencode
 
 # Remove service
 ./scripts/setup-web.sh --uninstall
@@ -164,8 +164,8 @@ proxy** that exposes the opencode web service through `https://opencode.local`:
 
 ```bash
 # Full setup: service + nginx
-sudo ./scripts/setup-web.sh --user william_pereira \
-  --bin /home/william_pereira/.codex/bin/opencode \
+sudo ./scripts/setup-web.sh --user OWNER_NAME \
+  --bin /home/OWNER_NAME/.codex/bin/opencode \
   --with-nginx
 
 # Custom hostname
@@ -283,7 +283,7 @@ opencode web server. It runs as a systemd timer every 2 minutes.
 Install (requires the opencode web service to be running):
 
 ```bash
-./scripts/setup-aibot-watcher.sh --user william_pereira --bin /home/william_pereira/.codex/bin/opencode
+./scripts/setup-aibot-watcher.sh --user OWNER_NAME --bin /home/OWNER_NAME/.codex/bin/opencode
 ```
 
 - Allowlist: `~/.codex/flow/aibot-repos.json` (only repos listed there

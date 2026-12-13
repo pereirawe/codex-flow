@@ -86,7 +86,7 @@ assert_contains "$tmp/ledger.jsonl" '"integrations":' "retro ledger stores integ
 python3 - <<'PY' >"$tmp/prefixed.txt"
 import os, re
 msg = "Issues #1 merged"
-project = "revanca"
+project = "example-project"
 flow = "develop-full"
 issue = "1,2"
 if re.search(r"(?m)^🔹\s*\[", msg):
@@ -103,6 +103,6 @@ else:
     out = header + "\n" + msg
 print(out)
 PY
-assert_contains "$tmp/prefixed.txt" "🔹 [revanca] · develop-full · #1,#2" "notify prefix shape"
+assert_contains "$tmp/prefixed.txt" "🔹 [example-project] · develop-full · #1,#2" "notify prefix shape"
 
 t_finish

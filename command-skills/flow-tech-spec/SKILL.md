@@ -44,7 +44,7 @@ $flow-tech-spec <slug> [initial scope description]
 Examples:
 
 ```
-$flow-tech-spec dia-educacao-2026
+$flow-tech-spec example-project
 $flow-tech-spec loyalty-program "B2C loyalty program with points and tiers"
 ```
 

@@ -609,7 +609,7 @@
     "legacy_name": "jira",
     "name": "cf-jira",
     "path": "skills/shared/jira/SKILL.md",
-    "description": "Global Jira Cloud integration — Codetomika portfolio map, Atlassian MCP, jira.json setup, and known_issues sync"
+    "description": "Global Jira Cloud integration — local portfolio map, Atlassian MCP, jira.json setup, and known_issues sync"
   },
   {
     "legacy_name": "locale-loader",

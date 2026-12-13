@@ -1,6 +1,6 @@
 > **Archived.** Active routing and agents: see [`README.md`](README.md) in this folder and `standards/design-pipeline.md`.
 
-CHAT COMPARTILHADO NO LINK - https://claude.ai/share/f806879e-e891-40a5-bd90-da36d2630f8f
+CHAT COMPARTILHADO NO LINK - <redacted>
 
 ## ISSUES QUE EU IDENTIFIQUEI
 
@@ -15,8 +15,8 @@ CHAT COMPARTILHADO NO LINK - https://claude.ai/share/f806879e-e891-40a5-bd90-da3
 ---
 
 Melhorando qualidade de frontend com agentes e skills
-Compartilhado por William
-Esta é uma cópia de um chat entre Claude e William. O conteúdo pode incluir material não verificado ou inseguro que não representa as posições da Anthropic. O instantâneo compartilhado pode conter anexos e dados não exibidos aqui.
+Compartilhado por OWNER_NAME
+Esta é uma cópia de um chat entre Claude e OWNER_NAME. O conteúdo pode incluir material não verificado ou inseguro que não representa as posições da Anthropic. O instantâneo compartilhado pode conter anexos e dados não exibidos aqui.
 
 Sou o criador deste repositório
 https://github.com/pereirawe/codex-flow (ONDE NOS ESTAMOS AGORA)

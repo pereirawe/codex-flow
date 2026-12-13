@@ -1,6 +1,6 @@
-# Codetomika delivery board workflow (canonical)
+# Delivery board workflow (canonical)
 
-English status names for every product Jira space (REV, KAN, VIZ, …).
+English status names for every product Jira space.
 Use this when creating or reconfiguring a board. Spanish/Portuguese UI labels
 are OK for humans; **status names in Jira must stay English** so agents,
 `statusMap`, and automation stay portable.
@@ -65,15 +65,15 @@ mapped** to any board column (team-managed).
 
 ## Sprints
 
-- **Default length: 2 weeks** for all Codetomika product projects.
-- Override only when the project owner (William) says so for that project/period.
+- **Default length: 2 weeks** for portfolio product projects.
+- Override only when the project owner says so for that project/period.
 - Naming: `YYYY-MM-DD` start date or `Sprint N — YYYY-MM-DD` (start Monday preferred).
 - Pull cards **Backlog → To Do** when planning the sprint; do not leave uncommitted
   work in To Do.
 
 ## Team-managed (TMP) setup checklist
 
-REV and most new product spaces are team-managed (`board type: simple`).
+Most new product spaces are team-managed (`board type: simple`).
 Statuses/columns are edited in the UI (REST cannot reliably create TMP columns).
 
 **Sprints:** a TMP board stays without sprints until board features
@@ -118,7 +118,7 @@ Do **not** create a second board on a TMP project (1:1 board↔project).
 - Prefer moving to **Published** only after production deploy evidence.
 - New portfolio keys (registry) inherit this workflow unless the owner documents
   an exception in the project `jira.json`.
-- Same rule for **every** Codetomika product key (REV, KAN, VIZ, ISY, HSK, MKT, …).
+- Same rule for **every** portfolio product key.
 
 ## Related
 

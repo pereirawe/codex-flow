@@ -17,7 +17,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=0h review=- qa=- publish=0h total=14h
 - Severity: high
 - Type: bug
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #189
 - Summary: O `scripts$flow-init.sh` (linhas 14-19) inicializa projetos com `cp -r "$CONFIG_DIR/.codex/." "$TARGET/.codex/"` + `cp -r "$CONFIG_DIR/standards" "$TARGET/.codex/standards"` — cópia cega de TODO o template, sem whitelist/blocklist nem critério. Vão para o projeto — Trocar o `cp -r` cego ($flow-init.sh:17-19) por cópia de whitelist explícita arquivo-a-arquivo + blocklist de segurança (`*.env` real, `node_modules/`) como rede; documentar o critério nas Responsibilities de `commands$flow-$flow-init.md`. Esforço ~1-2h.
@@ -137,7 +137,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=0h review=0h qa=0h publish=0h total=16h
 - Severity: high
 - Type: bug
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #166
 - Summary: O gate de segurança do committer tem dois defeitos — Delivered in this batch (commit fix + registro).
@@ -147,7 +147,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=0h review=0h qa=0h publish=0h total=15h
 - Severity: medium
 - Type: bug
-- Report: discovery agent (issue 72, revanca)
+- Report: discovery agent (issue 72, example-project)
 - Reviewers: 1
 - Remote: #164
 - Summary: val() ejecuta — -
@@ -157,7 +157,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=0h review=0h qa=0h publish=0h total=15h
 - Severity: low
 - Type: chore
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #162
 - Summary: Ao rodar $discovery e $develop, os subagentes do pipeline (especialmente o orquestrador discovery com bash "*" — -
@@ -167,7 +167,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=1h review=0h qa=0h publish=0h total=14h
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #160
 - Summary: Pedido do usuário — -
@@ -177,7 +177,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=0h review=0h qa=1h publish=0h total=13h
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #158
 - Summary: Pedido do usuário — -
@@ -187,7 +187,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=10h review=0h qa=0h publish=0h total=12h
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #156
 - Summary: Pedido do usuário — -
@@ -197,7 +197,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: low
 - Type: chore
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #139
 - Summary: Issue #216 added the "Áreas de Atuação" section to the resume template, the cv-tailor skill/agent and the cv-design/cv-analysis standards, but the cv-ats-score skill's §3.2 optional-standard-sections enumeration (used for section detection / section_completeness) was not updated to include it. Registered by the docs senior reviewer of #216 — zero scoring impact today (unknown sections are tolerated and never penalized), but the enumeration should stay in sync with the standard section set of cv-design.md §1.2 for future completeness scoring. — Add "Áreas de Atuação" to the §3.2 optional-section enumeration in cv-ats-score/SKILL.md and one assert_contains in scripts/tests/test_cv.sh; run `make test-scripts`. Effort ~30min.
@@ -207,7 +207,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #137
 - Summary: As a candidate, I want the cv-optimizer to score my profile against criteria that fit MY area, so that missing a GitHub or project link never penalizes a profile for which it is not a requirement (e.g. lawyer, HR, marketing, commercial). Today the scoring criteria table (§3) is profile-agnostic — e.g. "links | at least LinkedIn + GitHub/site" and "projects | link = bonus" apply uniformly to every profile. The fix — Extend cv-optimizer/SKILL.md §2-§3 with domain detection + a per-domain priority reference table (engineering, technology/IT, commercial, HR, legal, marketing, design) and the extensibility rule; tier the `links`/`projects` criteria by priority; document domain-relative scoring in standards/cv-analysis.md §4.2; require the detected domain + applied priorities in profile-analysis.md; add regression assertions in scripts/tests/test_cv.sh; run `make test-scripts`. Effort ~3-4h.
@@ -227,7 +227,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: low
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #135
 - Summary: As a candidate, I want the cv-optimizer report (profile-analysis.html/pdf) to share the same visual style, patterns and components as the resume generated by cv-tailor, so the sector's deliverables look coherent. Today the report template uses ad-hoc typography (no tokenized scale), no header lockup, no .entry-head meta-line, no tabular numerals and no page-2 footer. Align the template to the resume's design language (the Swiss-Measure tokens and components of cv-design.md) while keeping the canonical analysis tables (allowed for reports). This rework also supersedes the print-CSS fix of issue #204 (the blanket `section { break-inside — Rework the `<style>` of profile-analysis.html to mirror resume.html's tokens and components (header lockup, inline-list, tabular-nums, print rules incl. the #204 fix, page-footer); keep the canonical tables in the body; update cv-analysis.md §6, the cv-optimizer skill/agent/command references; add regression assertions in scripts/tests/test_cv.sh; run `make test-scripts`; archive issue #204. Effort ~2-3h.
@@ -237,7 +237,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #133
 - Summary: As a candidate, I want a compact "Áreas de Atuação" section in my tailored resume so the recruiter immediately sees the domains I work in. The section lists 3–6 short domain areas plus a brief 1–2 line summary of the professional focus. Content is derived from the hub (experience titles, skill categories, project technologies, summary) — never invented — in the job's language, and omitted when nothing can be derived. — Add the section markup to `skills/career/cv-pdf/templates/resume.html` (after Summary); extend cv-tailor SKILL.md + agent with the derivation rules; add the section to cv-design.md §1.2 and cv-analysis.md §4.7; add regression assertions in scripts/tests/test_cv.sh; run `make test-scripts`. Effort ~2-3h.
@@ -247,7 +247,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: medium
 - Type: bug
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #131
 - Summary: As a candidate, I want the optimizer's global score (qualificação total) to reflect a real weighted average, so that a strong profile is never reported as 0. Today the scoring protocol is ambiguous — Refine cv-optimizer/SKILL.md §3 (Profile score) — Global = weighted average over present/non-empty sections only (experience 1.5x, skills 1.5x, others 1x), the 0-global guard (only when every section is empty), and a worked example; document the exclusion rule in standards/cv-analysis.md §4.2; add regression assertions in scripts/tests/test_cv.sh; run `make test-scripts`. Effort ~2-3h.
@@ -257,7 +257,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=0d qa=0d publish=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #129
 - Summary: Implementar la dirección de diseño "Swiss Measure" del art-director (design_spec.json) en el template del currículo — (1) en resume.html
@@ -267,7 +267,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=0d qa=0d publish=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #127
 - Summary: Refinar el template de referencia del currículo (resume.html) y el estándar cv-design.md con un patrón single-column tipográfico refinado que respeta todas las reglas ATS — (1) refinar `skills/career/cv-pdf/templates/resume.html` (header lockup, `.entry-head` flex con fechas a la derecha, ritmo de espaciado, nota de `<strong>` para métricas) preservando las reglas de impresión; (2) actualizar `standards/cv-design.md` (§3 jerarquía + `.entry-head` + `<strong>`, §5 checklist); (3) añadir la instrucción de `<strong>` para métricas en cv-tailor skill y agent; (4) extender `scripts/tests/test_cv.sh` y correr `make test-scripts`. Esfuerzo ~3-5h. Origen
@@ -277,7 +277,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=0d qa=0d publish=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #125
 - Summary: Mejorar el sector career del pipeline con tres cambios coordinados — (1) extender `schema.json` + `validate.py` (sección `preferences` + validación 0–100 y tipos); (2) documentar la sección en `cv-hub/SKILL.md`; (3) añadir el gate de aplicación y la priorización de logros cuantificados en `cv-tailor` y `cv-cover-letter` (skills, agents, commands); (4) documentar §3.5 + protocolo del gate en `standards/cv-analysis.md`; (5) extender `scripts/tests/test_cv.sh` y correr `make test-scripts`. Esfuerzo ~4-6h. Origen
@@ -285,7 +285,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 83. Design sector documentation (READMEs, agent-skill mapping, standards)
 - Resolved: 2026-08-21
 - Type: doc
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #123
 - Severity: medium
@@ -296,7 +296,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #121
 - Summary: Implement model fallback in the design pipeline. Instead of hardcoding `model — Remove any `model:` from agent frontmatter (should be done during #81 creation). Add model preference documentation to prompts. Independent of other issues but best done as part of #81.
@@ -306,7 +306,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #119
 - Summary: Create 2 orchestration commands and define output file conventions. `$flow-build-ui` orchestrates the 4-pass greenfield pipeline; `$flow-audit-ui` orchestrates audit+refactor. Output conventions define deterministic file paths for pipeline artifacts, enabling resumption and multi-model flows. — Create the 2 commands and `standards/design-pipeline.md`. Register in opencode.json. Update workflow.md. Depends on #81 and #82 (agents must exist before commands can invoke them).
@@ -316,7 +316,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #117
 - Summary: Create 2 agents for existing codebase refactoring — Create the 2 agents under `agents/design/` based on the drafts in `.codex/adorable-proposal/` but rewritten in English, with no hardcoded model. Depends on #80 (skills) for token/component references that the planner consumes.
@@ -326,7 +326,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #115
 - Summary: Create the core 4-pass Adorable pipeline — Create the 4 agents under `agents/design/` based on the drafts in `.codex/adorable-proposal/` but rewritten in English, with no hardcoded model. Registration is file-based
@@ -336,7 +336,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d review=- qa=- publish=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #113
 - Summary: Create 4 skills under `skills/design/` that encode concrete, testable UI patterns for the Adorable pipeline. These skills are the foundation consumed by all 6 design agents — without them, agents produce generic UI. — Create the 4 skills under `skills/design/` with concrete patterns (not philosophy), English frontmatter, bilingual trigger keywords, and register in opencode.json. Reference vendor taste-skill/minimalist-ui for pattern examples but create original content.
@@ -346,7 +346,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=2d dev=0d review=- qa=- publish=0d total=2d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #106
 - Summary: Como agente del pipeline de opencode, quiero un caché de credenciales git por proyecto (`.codex/cache/git/`) gestionado por un único script seguro, para autenticarme y crear commits en operaciones automáticas (`--auto`) sin prompts interactivos ni exposición de secretos en salidas, logs o fingerprints. — implementar `scripts/git-cred-cache.sh` como punto único de acceso (subcomandos `--$flow-init`/`--set`/`--get`/`--erase`/`--identity`/`--status`) con permisos 0700/0600 en cada escritura, redacción centralizada vía `redact_secret()` en `config.sh`, deny de read/edit sobre `.codex/cache/**` con orden findLast para `--auto`, auto-import idempotente e integración git vía `credential.helper store` + `credential.interactive never`; ajustar permisos por agente (developer/committer/publish-requester), EXCLUDE_RE del test-runner y ADR en `standards/decisions.md`. Esfuerzo ~9-11h. Origem
@@ -356,7 +356,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=0d review=- qa=- publish=0d total=2d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #105
 - Summary: As a Product Owner, I want a differentiated discovery flow for `bug` issues — a lean triage track (PO triage → QA pre-development → PM promotion, ≤3 agent invocations) with a documented prioritization score and a clear escalation path to the full 6-phase flow — so that bug issues reach development faster, are prioritized by business impact instead of insertion order, and consume at least 50% fewer discovery tokens than the full flow while remaining refined. — Effort ~9–10h across 9 tasks (T1–T9), branch `issue-208-bug-discovery-lean` off `main`:
@@ -366,7 +366,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=2d dev=0d review=- qa=- publish=0d total=2d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #107
 - Summary: Como desarrollador y QA del pipeline de opencode, quiero un entorno de pruebas versionado y verificado (`.nvmrc`, `.node-version` y `.codex/env-manifest.md`), para ejecutar la suite siempre contra versiones conocidas de Node/Python/test-runner y recibir advertencias no bloqueantes cuando haya discrepancias. — extender test-runner.sh con TEST_RUNNER_VERSION, detección de versiones, parser estricto del manifest y comparación de rangos, emitiendo advertencias accionables en `--status`/`--run` (nunca `--check`), metadatos de versión en `.result` y exclusión de `.nvmrc`/`.node-version`/env-manifest del fingerprint; crear `.nvmrc`, `.node-version` y `.codex/env-manifest.md`, documentar el protocolo en `standards/test-env.md` (localizado pt/es/en) y en el SKILL del test-runner, y crear placeholders condicionales en $flow-init.sh. Esfuerzo ~8-9h. Origem
@@ -469,7 +469,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2 (docs, qa)
 - Remote: -
 - Summary: Rewrite ALL remaining Portuguese-language artifacts to English. Add canonical response-language rule to AGENTS.md. Ship scripts/tests/test_language.sh as language-conformance gate. Standards keep pt/es translations. PR #93 merged.
@@ -479,7 +479,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1 (docs, runtime)
 - Remote: -
 - Summary: Create Discovery and Delivery orchestrator agents. Register $discovery and ocf:delivery commands. Update READMEs and workflow.md. PR #93 merged.
@@ -499,7 +499,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=2d total=2d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #87
 - Summary: Enhance the cv-tailor gap analysis to include — Enhance cv-tailor skill/agent with keyword density and match percentage logic; update gap-analysis.md format in standards/cv-analysis.md. Execute after #64 and #65. Origem
@@ -529,7 +529,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=1d total=1d
 - Severity: medium
 - Type: chore
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #89
 - Summary: Bundle of technical corrections — Refactor validate.py to use schema.json; add format/cross-field validation; create agents/career/README.md; define README.md template; remove curl -L from cv-tailor. Execute after #64 (English schema). Origem
@@ -539,7 +539,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #85
 - Summary: Create command `$flow-cv-hub-update <candidate-dir>`, enhancing the existing cv-hub flow to support incremental edits. The user provides new information (pasted text, new PDF, new file) and the agent updates the existing hub.json with the new entries (new experience, skill, certification, project) without recreating the entire hub. Alternatively, accept manual edits to hub.json and validate + regenerate README.md. Command can also be `$flow-cv-hub <dir> --update`. — Extend cv-hub skill/agent with update mode; create command (separate or --update flag); register in opencode.json with hub.json edit permission. Execute after #64 (English schema). Origem
@@ -549,7 +549,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #83
 - Summary: Create command `$flow-cv-ats-score <candidate-dir> <job-slug>`, agent `career/cv-ats-score`, skill `cv-ats-score`. Given a generated resume PDF (from cv-tailor) and the original job description, extract text from the PDF (pdftotext), analyze keyword density vs the job's requirements, detect ATS red flags (tables, images, multi-column, missing standard sections), and produce a score (0-100) + actionable recommendations. Output as `ats-score.md` in the job's slug directory. — Create agent, skill, command; register in opencode.json; use pdftotext for text extraction; compute score and recommendations. Execute after #64, #62, and #65. Origem
@@ -559,7 +559,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #81
 - Summary: Create command `$flow-cv-interview-prep <candidate-dir> <job>`, agent `career/cv-interview-prep`, and skill `cv-interview-prep`. Given the candidate hub and a job description, generate — Create agent, skill, command; register in opencode.json. Execute after #64 and #65. Origem
@@ -569,7 +569,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #79
 - Summary: Create command `$flow-cv-linkedin <candidate-dir> [<job>]`, agent `career/cv-linkedin`, and skill `cv-linkedin`. Given the candidate hub and optionally a target job, generate LinkedIn profile optimization suggestions — Create agent, skill, command; register in opencode.json. Execute after #64 and #65. Origem
@@ -579,7 +579,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #77
 - Summary: Create command `$flow-cv-cover-letter <candidate-dir> <job>`, agent `career/cv-cover-letter`, and skill `cv-cover-letter`. Given the candidate hub and a job description (same input as cv-tailor — pasted text, file, URL), generate a tailored cover letter in PDF (HTML→PDF via cv-pdf) in the job's language. Reuse the gap analysis from cv-tailor if available, or generate inline. Never fabricate content — only rephrase and highlight what exists in the hub. The cover letter follows the same design standard (standards/cv-design.md from #63) and analysis standard (standards/cv-analysis.md from #65). — Create agent, skill, command; register in opencode.json; reuse cv-pdf for PDF generation; follow cv-design.md and cv-analysis.md standards. Execute after #64 and #65. Origem
@@ -589,7 +589,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: high
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #75
 - Summary: Create `standards/cv-analysis.md` defining the canonical structure for ALL career sector report files — Create `standards/cv-analysis.md`; update cv-optimizer and cv-tailor skills/agents/commands to reference it; create HTML template for analise-perfil.html. Execute after #64. Origem
@@ -599,7 +599,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: critical
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #71
 - Summary: Rewrite ALL career sector prompts (agents, skills, commands, schema descriptions, validator messages) in English. Migrate hub.json keys and ENUM values from Portuguese to English. Add locale rule — Rewrite all career prompts in English; migrate schema.json keys/enums to English and update validate.py accordingly; update test_cv.sh fixtures; provide a migration helper (scripts/cv/migrate-schema.py or documented manual steps); verify opencode.json consistency. Coordinate merge order
@@ -609,7 +609,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=0d waiting=0d dev=0d total=0d
 - Severity: medium
 - Type: chore
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #73
 - Summary: Issue #64 standardized the career sector prompts/schema to English but the candidate directory root is still referenced as `~/carreira/<candidate-name>/` (Portuguese). Rename the directory root to `~/career/<candidate-name>/` across all career agents, skills, commands, opencode.json templates and permission rules, workflow.md, and test_cv.sh. — sed/string-replace `~/carreira/` → `~/career/` across the listed in-scope files; update opencode.json permission rules; update test_cv.sh fixture path; verify with grep + make test-scripts. Note
@@ -639,7 +639,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #65
 - Summary: Add timestamp fields (Opened, Ready, Started) to the known_issues.md entry format, stamp them on script status transitions (promote.sh, create_issue.sh), stamp Resolved at close time, and compute stage durations (Durations) into the resolved archive so per-stage cycle time can be measured. — Add `Opened`/`Ready`/`Started` to the known_issues.md entry format and stamping logic in promote.sh (Ready on backlog→ready, Started on ready→in-progress, backfill `Opened` set-if-absent) and create_issue.sh (`Opened` on remote success); extend close_issue.sh to stamp `Resolved` and compute `Durations` using `TZ=UTC date -d "$d" +%s` with per-component guards/floors and the dup guard preserved; update standards/issues.md (en+pt+es) and standards/resolved-issue.md (en); add scripts/tests/test_timestamps.sh (t01–t25). Rebase onto #56 after it lands (shared standards/issues.md + workflow.md).
@@ -647,7 +647,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 56. Mandatory `Tests:` field captured during discovery (test standards pre-development)
 - Resolved: 2026-08-14
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #63
 - Severity: medium
@@ -656,7 +656,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 63. Padrão de design de currículo ATS-friendly — standards/cv-design.md + template HTML/CSS de referência
 - Resolved: 2026-08-14
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #61
 - Severity: high
@@ -665,7 +665,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 62. `[INFERIDO]` vaza para o HTML/PDF final do currículo gerado pelo cv-tailor (gate + fluxo de decisão humana)
 - Resolved: 2026-08-14
 - Type: bug
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #59
 - Severity: critical
@@ -674,7 +674,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 42. Agente designer + skills de design-taste para UI de frontend
 - Resolved: 2026-08-14
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #33
 - Severity: medium
@@ -683,7 +683,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 61. Agente de otimização do perfil — análise, plano de ações, mercado salarial e vagas-alvo ($flow-cv-optimize)
 - Resolved: 2026-08-13
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #56
 - Severity: high
@@ -692,7 +692,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 60. Hub de currículo + geração de currículo direcionado a vaga ($flow-cv-hub / $flow-cv-tailor)
 - Resolved: 2026-08-13
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #54
 - Severity: high
@@ -701,7 +701,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 58. develop-router bloqueado: allow patterns bash usam paths relativos que não casam com invocação real
 - Resolved: 2026-08-11
 - Type: bug
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #50
 - Severity: critical
@@ -710,7 +710,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 59. Test runner único com cache de resultados (fingerprint) para agentes de development
 - Resolved: 2026-08-11
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #52
 - Severity: high
@@ -737,7 +737,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 47. Reset de sessões e gestão completa do serviço opencode web (stop/reset)
 - Resolved: 2026-08-06
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #42
 - Severity: medium
@@ -746,7 +746,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 45. Remover modelos definidos dos agentes e deletar o agente Anderson
 - Resolved: 2026-08-05
 - Type: chore
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #39
 - Severity: medium
@@ -755,7 +755,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 44. Revisar e importar novo lote de skills externas (design/dev/marketing) via vendor
 - Resolved: 2026-08-05
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 1
 - Remote: #36
 - Severity: medium
@@ -764,7 +764,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 43. Skills externas via clone + `skills.paths` (vendor dir), sem copia
 - Resolved: 2026-08-05
 - Type: feat
-- Report: william_pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #35
 - Severity: medium
@@ -798,7 +798,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Summary: Mover decisões de branch base, perfis de revisores e criação de issue remota do PM promotion para o discovery pipeline. PM promotion vira puramente executória (sem perguntas ao usuário). — Seguir ordem
 - Resolved: 2026-06-09
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: #12
 - PR: #13
@@ -807,7 +807,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 7. Melhorar $flow-$flow-init com detecção de linguagens, sugestão de LSPs e configuração automática do editor
 - Resolved: 2026-06-09
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: #14
 - PR: #15
@@ -816,7 +816,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 2. Adicionar etapa de definição da branch base no pipeline de promoção
 - Resolved: 2026-06-09
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: -
 - Summary: Implementada em workflow.md, project-manager.md, developer.md, branching.md, promote.sh e Makefile. PM pergunta base branch, faz checkout+pull, cria branch issue-<id>-<slug>.
@@ -824,7 +824,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 1. Resolved issue archive goes to global instead of project `.codex/`
 - Resolved: 2026-06-09
 - Type: bug
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: -
 - Severity: high
@@ -833,7 +833,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 7. Workflow de revisão externa de branches/MRs ($flow-review-external)
 - Resolved: 2026-06-01
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: #9
 - PR: #10
@@ -844,7 +844,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 4. Pergunta sobre quantidade de revisores seniors não está documentada no pipeline
 - Resolved: 2026-06-01
 - Type: bug
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: -
 - Summary: Documentada pergunta ao usuário sobre quantidade de revisores seniors (default 1) no workflow.md, project-manager.md, commands$flow-promote.md, commands$flow-review-branch.md, opencode.json, e agents/publish-requester.md. Armazenamento em `- Reviewers:` no issue. Leitura do campo na issue, não do opencode.json.
@@ -852,7 +852,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 5. Criar issue remota obrigatória durante promoção
 - Resolved: 2026-06-01
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: #2
 - Summary: Tornado obrigatório criar issue remota durante promoção com pergunta "Criar agora? (s/N)". Adicionadas validações em pre_commit.sh e maintain.sh para issues open sem remote.
@@ -860,7 +860,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 3. Workflow Issue Lifecycle não reflete o pipeline completo
 - Resolved: 2026-06-01
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: #1
 - Summary: Issue Lifecycle realinhado com Agent Pipeline de 11 passos. Adicionados status in-qa e in-publish. Committer gate explícito. QA pre e post separados.
@@ -868,7 +868,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 8. Adicionar comando $develop e padronizar definição de comandos
 - Resolved: 2026-06-01
 - Type: feat
-- Report: william.pereira@digitalup.intranet
+- Report: <redacted>
 - Reviewers: 1
 - Remote: #4
 - Summary: Adicionado comando `$develop` que gerencia inicio de desenvolvimento com auto-promote e validacao. Sincronizado commands/*.md com templates do opencode.json e documentada regra de que JSON e a fonte da verdade.
@@ -883,7 +883,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 8. Move locale from opencode.json to .codex/locale file
 - Resolved: 2026-05-25
 - Type: bug
-- Reported by: william.pereira@digitalup.intranet
+- Reported by: <redacted>
 - Remote: -
 - Severity: critical
 - Summary: `"locale": "pt"` in opencode.json caused ConfigInvalidError. Moved locale to `.codex/locale` file. Created `standards/locale.md` documentation. Updated `roc:$flow-init` to ask for locale and pass it to $flow-init script. Added reviewer count question to `roc:review-branch` and `roc:promote` (interactive, not from opencode.json). Updated locale-loader skill description and Makefile bootstrap target.
@@ -891,7 +891,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 9. Multi-locale standards system
 - Resolved: 2026-05-25
 - Type: feat
-- Reported by: william.pereira@digitalup.intranet
+- Reported by: <redacted>
 - Remote: -
 - Severity: medium
 - Summary: Created standards/pt/ and standards/es/ with Portuguese and Spanish translations, locale-loader skill for locale resolution, locale file with pt, documented in conventions.md and architecture.md
@@ -899,7 +899,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 11. Distinguish bugs from missing business rules in reviews
 - Resolved: 2026-05-25
 - Type: feat
-- Reported by: william.pereira@digitalup.intranet
+- Reported by: <redacted>
 - Remote: -
 - Severity: high
 - Summary: Added `Business rules:` field to issue format (required for feat), type classification guide in issues.md, bug vs incomplete-spec distinction in code-review.md, mandatory discovery rule in workflow.md, and updated all agents to enforce business rule documentation before promotion
@@ -907,7 +907,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 10. Discovery flow with typed issue creation and QA gate
 - Resolved: 2026-05-25
 - Type: feat
-- Reported by: william.pereira@digitalup.intranet
+- Reported by: <redacted>
 - Remote: -
 - Severity: medium
 - Summary: Created agents/tech-lead.md, standards/prioritization.md, updated workflow.md pipeline with TL and QA-after-review steps, marked wip/ as obsolete, updated opencode.json
@@ -915,7 +915,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 ### 7. Align global config with latest OpenCode documentation
 - Resolved: 2026-05-25
 - Type: chore
-- Reported by: william.pereira@digitalup.intranet
+- Reported by: <redacted>
 - Remote: -
 - Summary: Fixed instruction paths, added $schema, normalized agent frontmatter, updated locale-loader skill, added senior reviewer locale-awareness via locale-loader, added reviewer count question to roc:review-branch and roc:promote, updated roc:$flow-init with locale prompt, cleaned up .gitignore and stale artifacts
 

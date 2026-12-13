@@ -188,7 +188,7 @@ here. Namespaced adapters read it and resolve resources from the clone.
 
 ```bash
 python3 scripts/flowctl.py export-history ~/.local/share/opencode/opencode.db
-python3 scripts/flowctl.py history --project revanca --query authentication
+python3 scripts/flowctl.py history --project example-project --query authentication
 ```
 
 $flow-history consults .local/history: an index, readable transcripts and raw

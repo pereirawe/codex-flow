@@ -12,7 +12,7 @@ from `templates/commercial/`, and runs `scripts/spec-init.sh` for
 
 ## Slug
 
-Lowercase, hyphenated (e.g. `dia-educacao-2026`).
+Lowercase, hyphenated (e.g. `example-project`).
 
 ## Brand
 
