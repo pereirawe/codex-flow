@@ -8,4 +8,4 @@ Skill: `cf-tech-spec`.
 - Template starter: `templates/commercial/tech-spec/tech-spec.md`
 
 Identity: `docs/specs/<slug>/proposal-data.json` when present (see
-`cf-proposal-writer`). Logo via `.codex/brand/` or `docs/assets/`.
+`sales-proposal`). Logo via `.codex/brand/` or `docs/assets/`.

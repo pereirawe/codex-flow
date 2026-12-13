@@ -112,10 +112,10 @@ when the domain demands it.
    - Output the file path.
    - If the user provided client + issuer identities during discovery and
      no `proposal-data.json` exists yet, offer to write it
-     (`docs/specs/<slug>/proposal-data.json` — schema in the
-     `proposal-writer` skill) so `$flow-proposal` reuses the same identities.
-   - Suggest next step: `$flow-proposal <slug>` to draft the commercial
-     proposal from this spec.
+     (`docs/specs/<slug>/proposal-data.json` — identity source; see
+     `sales-proposal`). `$flow-proposal` only redirects to that skill.
+   - Suggest next step: follow `sales-proposal` to draft the commercial
+     proposal from this spec. Do not send it.
    - Send Telegram notification per global policy.
 
 ## Rigor Standards (non-negotiable)

@@ -96,6 +96,6 @@ These catalog entries are intentionally short — load the router, then the **de
 |--------|-------------|
 | Client delivery hours / progress PDF | `progress-report`, `$flow-progress-report` |
 | Internal delivery cost / ledger | `ops-report` |
-| Commercial proposal / SOW | `proposal-writer`, `skills/commercial/*` |
+| Commercial proposal / SOW | `sales-proposal` |
 | Product analytics / warehouse | `skills/bi/*` (`data-analysis`, `dashboard-design`, …) |
 | Company financial model / board pack | `finance-hub` → `skills/finance/*` |

@@ -18,7 +18,7 @@
     "legacy_name": "ocf:promote",
     "name": "flow-promote",
     "path": "command-skills/flow-promote/SKILL.md",
-    "description": "Promote an issue \u2014 backlog\u2192ready or ready\u2192in-progress with branch"
+    "description": "Promote an issue — backlog→ready or ready→in-progress with branch"
   },
   {
     "legacy_name": "ocf:review-branch",
@@ -30,7 +30,7 @@
     "legacy_name": "ocf:develop",
     "name": "develop",
     "path": "command-skills/develop/SKILL.md",
-    "description": "Run the full task lifecycle up to MR creation for one or more issues: promote, develop, review, QA, MR \u2014 then wait for a manual merge (no auto-merge, no archive)"
+    "description": "Run the full task lifecycle up to MR creation for one or more issues: promote, develop, review, QA, MR — then wait for a manual merge (no auto-merge, no archive)"
   },
   {
     "legacy_name": "ocf:scan-issues",
@@ -126,7 +126,7 @@
     "legacy_name": "ocf:cv-banner",
     "name": "flow-cv-banner",
     "path": "command-skills/flow-cv-banner/SKILL.md",
-    "description": "Generate a LinkedIn profile banner (4:1) from the candidate hub \u2014 art-director direction + each::sense image generation with phone/email/socials and a short phrase, respecting the profile-photo safe zone; outputs under ~/career/<candidate>/linkedin/banner/ (never fabricates, never publishes)"
+    "description": "Generate a LinkedIn profile banner (4:1) from the candidate hub — art-director direction + each::sense image generation with phone/email/socials and a short phrase, respecting the profile-photo safe zone; outputs under ~/career/<candidate>/linkedin/banner/ (never fabricates, never publishes)"
   },
   {
     "legacy_name": "ocf:linkedin-carousel",
@@ -192,13 +192,13 @@
     "legacy_name": "ocf:build-ui",
     "name": "flow-build-ui",
     "path": "command-skills/flow-build-ui/SKILL.md",
-    "description": "Orchestrate the 4-pass greenfield design pipeline (art-director \u2192 ui-architect \u2192 ui-implementer \u2192 ui-critic) with deterministic output files"
+    "description": "Orchestrate the 4-pass greenfield design pipeline (art-director → ui-architect → ui-implementer → ui-critic) with deterministic output files"
   },
   {
     "legacy_name": "ocf:audit-ui",
     "name": "flow-audit-ui",
     "path": "command-skills/flow-audit-ui/SKILL.md",
-    "description": "Orchestrate the audit/refactor pipeline for existing codebases (ui-auditor \u2192 ui-refactor-planner, optionally \u2192 build pipeline)"
+    "description": "Orchestrate the audit/refactor pipeline for existing codebases (ui-auditor → ui-refactor-planner, optionally → build pipeline)"
   },
   {
     "legacy_name": "ocf:tech-spec",
@@ -210,7 +210,7 @@
     "legacy_name": "ocf:proposal",
     "name": "flow-proposal",
     "path": "command-skills/flow-proposal/SKILL.md",
-    "description": "ocf:proposal"
+    "description": "Deprecated. Use the sales-proposal skill. This command only redirects."
   },
   {
     "legacy_name": "history",

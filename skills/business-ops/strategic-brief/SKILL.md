@@ -3,12 +3,12 @@ name: cf-strategic-brief
 description: Author senior-grade strategic consolidation briefs (GO/NO-GO) that merge
   fragmented business docs into one robust decision base with branding, competitors,
   sector tasks, investment, opex, EBITDA/break-even/ROI, market scenarios and synthetic-data
-  simulation plans. Complements tech-spec and proposal-writer. Use when the user asks
+  simulation plans. Complements tech-spec and sales-proposal. Use when the user asks
   for a strategic document, consolidated business case, GO/NO-GO decision base, "documento
   estrategico", "consolidado estrategico", or investment/financial planning before
   a spec, business case, viability study, or go/no-go decision. Do not use to write
   technical specifications or commercial proposals themselves — route those to tech-spec
-  and proposal-writer.
+  and sales-proposal.
 ---
 
 ## Codex runtime contract
@@ -45,7 +45,7 @@ here, before engineering burns cash.
 ## Position in the Pipeline
 
 ```
-strategic-brief → tech-spec → proposal-writer
+strategic-brief → tech-spec → sales-proposal
 ```
 
 - **Input:** 1+ fragmented docs (business model, validation memos,
@@ -54,12 +54,12 @@ strategic-brief → tech-spec → proposal-writer
 - **Output:** one robust `00-CONSOLIDADO-ESTRATEGICO-<Slug>.md` (or
   `docs/strategy/<slug>.md`) that becomes the normative business input
   for `tech-spec` (§1 Context, §4 Business Rules, §9 Roadmap, §10 Risks)
-  and later `proposal-writer` (§2 Need, §7 Investment, §10 Risks).
+  and later `sales-proposal` (§2 Need, §7 Investment, §10 Risks).
 - **Standalone:** the brief runs independently (GO/NO-GO only). When the
   downstream skills exist, it feeds them — it never replaces them.
 - **Non-goals:** no API schemas, no endpoint/field detail, no proposal
   pricing tables or commercial terms — link or defer to `tech-spec`
-  and `proposal-writer`.
+  and `sales-proposal`.
 - **Minimum inputs to start:** ≥1 source doc, a named decision-maker,
   and a decision date. Thin evidence is allowed, but every number gets
   an evidence grade (see Numbers Rigor) and a validation action in §16
@@ -380,7 +380,7 @@ money/data handoff event.
 - `tech-spec` — consumes §1 Context, §3 Product, §4 Brand rules,
   §7 Technical, §10 Cost constraints, §13 Risks, §16 Roadmap
   as normative input.
-- `proposal-writer` — consumes §1 Need, §9 Investment, §11 Financials,
+- `sales-proposal` — consumes §1 Need, §9 Investment, §11 Financials,
   §13 Risks via the approved spec.
 - `financial-modeling` — deep projections behind §11–§12.
 - `cfo-advisory` — fundraising/board reading of §§11–§12.
