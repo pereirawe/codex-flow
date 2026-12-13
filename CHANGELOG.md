@@ -13,9 +13,6 @@
 ### Marketing / SEO
 - `cf-seo-optimizer`: first-position attack playbook (GSC → Planner → Trends → AnswerThePublic → Ubersuggest → Screaming Frog → PageSpeed → Rich Results → Yoast → GBP) + battle card
 
-### Grok Bots
-- Dual-home skills: versioned under `grok-bots/skills/` (mirrored with the Grok Bot app); inventory in `grok-bots/skills/README.md`
-
 ### Delivery loops
 - Mandatory steward after every `discovery` / `develop` / `develop-full`: **must** call `flow-steward.sh retro` (not bare `record`); ledger under `.local/steward/` — **no** Loop retro dump in the product project chat
 - Shared `flow-metrics` skill + `metrics-span.sh` / `codex-token-snapshot.sh`; `metrics-record --batch`; delivery rejects `issue: 0`; discovery route `issue: 0` attributable via batch in `flow-issue-cost`
