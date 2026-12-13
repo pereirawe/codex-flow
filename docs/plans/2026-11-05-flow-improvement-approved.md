@@ -41,12 +41,12 @@ flowchart LR
 - No archive: `- Durations: backlog=… dev=… review=… total=…` ([`close_issue.sh`](scripts/close_issue.sh), testes em [`test_timestamps.sh`](scripts/tests/test_timestamps.sh)).
 - **Gap:** sem tokens; timestamps incompletos em muitas issues; sem rolling metrics enquanto abertas; sem join issue↔sessão Codex.
 
-### Relatório de avanço (cliente) — Dia da Educação
-- Projeto: [`~/dev/example-project`](https://example.com).
+### Relatório de avanço (cliente) — example project
+- Projeto: `~/dev/example-project` (checkout local; não publicar o caminho absoluto).
 - Script local: `.codex/scripts/progress-report.sh` → `docs/progress/<date>-progress-report.{md,pdf,html}` + Gantt.
 - Spec global: skill [`cf-progress-report`](skills/business-ops/progress-report/SKILL.md) (daily/retro), mas **o gerador não está no repo flow** — só no projeto.
 - Usa status/horas da proposta; **não** lê `Durations:` nem custo LLM.
-- App do Dia da Educação tem “Relatórios” admin (check-in/evento) — **outro domínio**, não confundir com Flow.
+- O app do projeto cliente tem “Relatórios” admin (check-in/evento) — **outro domínio**, não confundir com Flow.
 
 ### Steward / history
 - Steward ledger = correções de fluxo (não KPI de entrega).
@@ -85,7 +85,7 @@ Separar claramente:
 | **Ops (interno)** | Você / time | issues + Durations + `issue-runs.jsonl` + reviewers skipped | `.codex/reports/ops-<date>.md` (não cliente) |
 
 ### Ações
-1. **Promover** o gerador do Dia da Educação para `~/.codex/flow/scripts/progress-report.sh` (parametrizado: proposal hours file / unmapped TSV paths no projeto). Projetos passam a chamar o script global; o de `example-project` vira thin wrapper ou some.
+1. **Promover** o gerador do projeto cliente para `~/.codex/flow/scripts/progress-report.sh` (parametrizado: proposal hours file / unmapped TSV paths no projeto). Projetos passam a chamar o script global; o wrapper local vira thin wrapper ou some.
 2. Estender o cliente report com seção opcional **ciclo de vida** (médias `Durations:` das resolvidas na janela) — sem expor tokens ao cliente.
 3. Novo `scripts/ops-report.sh` + skill/`$flow-ops-report`:
    - issues abertas por status/idade (gargalo: tempo em `in-review` / `in-qa`);
@@ -122,7 +122,7 @@ Separar claramente:
 - **Compat:** `scripts/issue-path.sh <id>` resolve ficheiro; wrappers temporários aceitam monolito antigo se `issues/` não existir (um ciclo de migração).
 - **resolved:** mover ficheiro para `issues/resolved/` + linha no índice `resolved` ou `resolved_issues` index; Durations no corpo.
 
-Por que agora: massa de sessões + Work plan + ledger pedem edições paralelas e menos tokens — o monolito (~200–400+ linhas já no Dia da Educação / flow) escala mal.
+Por que agora: massa de sessões + Work plan + ledger pedem edições paralelas e menos tokens — o monolito (~200–400+ linhas já num projeto cliente / flow) escala mal.
 
 ### Paralelo: o que destravar (além do híbrido)
 
@@ -264,14 +264,14 @@ bash scripts/init.sh /path/to/project <locale>
 
 ## Parte D — Skills comerciais do landing (generalizar sem marca)
 
-Fonte: [`~/dev/example-project`](https://example.com) hub `company/admin/` ([Map example-project landing skills](example-project)).
+Fonte: landing do produto, hub `company/admin/`.
 
-Hoje o Flow tem `cf-proposal-writer` / `cf-tech-spec` / `cf-progress-report` / `cf-strategic-brief` **como texto**, mas o toolchain rico (`proposal.py`, `render_docx.py`, `novo-cliente.sh`, `spec-init.sh`, `consulta-cnpj.sh`, templates A/B/C) está **só no landing**, com overrides locais e REDACTED_RATE / logos hardcoded.
+Hoje o Flow tem `sales-proposal` / `cf-tech-spec` / `cf-progress-report` / `cf-strategic-brief`. O toolchain rico (`proposal.py`, `render_docx.py`, `novo-cliente.sh`, `spec-init.sh`, `consulta-cnpj.sh`, templates A/B/C) nasceu no landing, com overrides locais e logos hardcoded. Propostas comerciais usam `sales-proposal`.
 
 ### Trazer para `~/.codex/flow` (neutro)
 - Scripts: proposal render trio + `novo-cliente.sh` + `spec-init.sh` + `consulta-cnpj.sh` + `shared/convert-*` (se ainda não unificados).
 - Templates/standards: discovery, tech-spec (12 dimensões), proposta A/B/C, acompanhamento — placeholders `{{company}}`, `{{logo_path}}`, `{{hourly_rate}}`.
-- Skills/comandos: endurecer `cf-proposal-writer`, `cf-tech-spec`, discovery comercial, `cf-consulta-cnpj` (novo se faltar), `flow-proposal` / `flow-tech-spec` apontando aos scripts globais.
+- Skills/comandos: endurecer `sales-proposal`, `cf-tech-spec`, discovery comercial, `cf-consulta-cnpj` (novo se faltar), `flow-proposal` / `flow-tech-spec` apontando aos scripts globais.
 
 ### Ficar no projeto (personalização)
 Contrato local sob `.codex/brand/` ou `company/admin/docs/empresa/`:
@@ -288,12 +288,12 @@ contract.masters/    # se houver
 Precedência: skill/projeto local **vence** o `cf-*` (já documentado no landing) — o install/global não remove esse hook.
 
 ### Não trazer como “global genérico”
-- `example-project-vagas`, emails/HTML com marca, `docs/DESIGN.md` do site (#BBCE00), contratos nominais, artefatos de clientes (`company/projects/*`).
+- páginas de vagas com marca, emails/HTML com marca, `docs/DESIGN.md` do site (cores de marca), contratos nominais, artefatos de clientes (`company/projects/*`).
 - Blog/social image pipeline: opcionalmente depois, com logo via brand profile — **fora do núcleo deste ciclo** salvo thin adapter.
 
 ## Parte E — Adorable flow (revisão)
 
-Hoje ([Review Adorable and sector skills](example-project)): `$flow-build-ui` = art-director → ui-architect → ui-implementer → ui-critic (≤3 loops); `$flow-audit-ui` = auditor → refactor-planner → opcional build. Agentes ~3.6k linhas e re-embedem as 4 skills de design.
+Hoje: `$flow-build-ui` = art-director → ui-architect → ui-implementer → ui-critic (≤3 loops); `$flow-audit-ui` = auditor → refactor-planner → opcional build. Agentes ~3.6k linhas e re-embedem as 4 skills de design.
 
 ### Revisões (qualidade =, tokens ↓)
 1. Agentes só com papel + schema JSON + “ler skill X seção Y”; conteúdo canônico nas skills `design-tokens` / `reference-library` / `component-patterns` / `visual-hierarchy`.
@@ -327,7 +327,7 @@ Fatorar o “Codex runtime contract” repetido (~28 linhas × N skills) para um
 ### Fase 10 — VERSION 1.1.0 + README/CHANGELOG
 
 ## Fora de escopo
-- Dashboard web in-app do Dia da Educação (check-in).
+- Dashboard web in-app de um projeto cliente (check-in).
 - Publicar `company/` do landing no site.
 - Reescrever as 26 skills de marketing do zero.
 - Preço $/token de API (só wall + tokens brutos; $/1k opcional depois).

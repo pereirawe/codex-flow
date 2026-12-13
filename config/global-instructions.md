@@ -12,4 +12,4 @@ only when relevant; do not inject the whole library into every conversation.
 For historical context use flow-history and the private `.local/history/index.json`.
 Read `~/.codex/flow/docs/runtime.md` for tool and permission adaptation.
 For Jira across products, use skill `cf-jira`, `standards/jira.md`, and
-`config/jira/registry.json` (scripts: `sync-jira.sh`, `jira-init.sh`).
+`config/jira/registry.local.json` (scripts: `sync-jira.sh`, `jira-init.sh`; example: `registry.example.json`).

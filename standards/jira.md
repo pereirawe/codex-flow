@@ -10,7 +10,7 @@ Read this when configuring sync, creating spaces/boards, or using the Atlassian 
 | Interactive agent | Atlassian Rovo MCP (`plugin-atlassian-atlassian`) | Search, create/edit issues, comments, boards |
 | Pipeline sync | `scripts/sync-jira.sh` + `$flow-sync-jira` | Mirror `known_issues.md` → cards/transitions |
 | Skill | `cf-jira` (`skills/shared/jira/`) | Portfolio map, setup, MCP + sync usage |
-| Product registry | `config/jira/registry.json` | Keys, names, local repo folders |
+| Product registry | `config/jira/registry.local.json` | Keys, names, local repo folders (gitignored; copy from `registry.example.json`) |
 | Site defaults | `config/jira/defaults.json` | `baseUrl` + `email` (local; copy from `.example`) |
 | Per project | `.codex/jira.json` | Must set `projectKey`; may override defaults |
 
@@ -46,7 +46,7 @@ Sync is enabled only when `baseUrl`, `projectKey`, `email`, and `JIRA_API_TOKEN`
 }
 ```
 
-Bootstrap with `scripts/jira-init.sh` (looks up the CWD repo in `config/jira/registry.json`).
+Bootstrap with `scripts/jira-init.sh` (looks up the CWD repo in `config/jira/registry.local.json`, then a legacy `registry.json`, then `registry.example.json`).
 
 Keep `jira.json` out of git (add to `.codex/.gitignore`).
 
@@ -119,5 +119,5 @@ Team-managed Kanban template (REST):
 - Skill: `cf-jira`
 - Command: `$flow-sync-jira`
 - Scripts: `sync-jira.sh`, `jira-init.sh`
-- Registry: `config/jira/registry.json`
+- Registry: `config/jira/registry.local.json` (example: `config/jira/registry.example.json`)
 - Broader MCP notes: `standards/mcp-registry.md`
