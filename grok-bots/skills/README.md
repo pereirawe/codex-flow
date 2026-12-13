@@ -31,6 +31,7 @@ Status:
 | Oni | rotinas LCR / Igreja | missing | exportar do app → `oni/` |
 | Oto | Obsidian / dia a dia | missing | exportar do app → `oto/` |
 | CEO | estratégia Codetomika | missing | exportar do app → `ceo/` |
+| CEO | `sales-proposal` | mirrored | texto canônico em [skills/sales/sales-proposal/SKILL.md](../../skills/sales/sales-proposal/SKILL.md) (sem segunda cópia) |
 | HoMI | mercado / builders X | missing | exportar do app → `homi/` |
 | Ema | saúde | missing | exportar do app → `ema/` |
 | Ius | jurídico | missing | exportar do app → `ius/` |

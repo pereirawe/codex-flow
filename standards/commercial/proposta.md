@@ -1,19 +1,19 @@
 # Standard: proposta comercial
 
-Skill: `cf-proposal-writer` · Command: `$flow-proposal <slug>`.
+Skill: `sales-proposal`. Command `$flow-proposal` only redirects to that skill.
 
 ## Pricing
 
 Read `.codex/brand/pricing.md` and `brand.profile.json` — **never** hardcode
 rates in global Flow files. Use `{{hourly_rate_formatted}}` in templates.
 
-## Templates (A / B / C)
+## Templates
 
-| Padrão | File | Use |
-|--------|------|-----|
-| A | `templates/commercial/proposta/proposta.md` | Custom software |
-| B | `templates/commercial/proposta/proposta-cto-externo.md` | CTO externo / retainer |
-| C | `templates/commercial/proposta/proposta-diagnostico.md` | Discovery / diagnóstico |
+| File | Use |
+|------|-----|
+| `templates/commercial/proposta/proposta.md` | Custom software |
+| `templates/commercial/proposta/proposta-diagnostico.md` | Discovery |
+| `templates/commercial/proposta/proposta-cto-externo.md` | Deprecated. Do not use. Do not offer or mention "CTO externo" (external CTO) |
 
 ## Toolchain
 
@@ -26,6 +26,7 @@ bash ~/.codex/flow/scripts/shared/convert-md.sh …
 ```
 
 JSON manifest schema: same as `proposal.py` (`schema_version: 1`).
+Proposal content rules: `sales-proposal`.
 
 ## Output
 
