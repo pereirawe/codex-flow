@@ -28,7 +28,7 @@ when the user explicitly invokes a workflow that includes them or separately
 authorizes them. Mere migration, file reading, or implicit skill selection
 does not authorize sending. Do not hide approval rejections from the user.
 
-Global context: `standards/jira.md`, `config/jira/registry.json`, skill `cf-jira`,
+Global context: `standards/jira.md`, `config/jira/registry.local.json`, skill `cf-jira`,
 and `scripts/jira-init.sh` (bootstrap `.codex/jira.json` from the portfolio map).
 Config resolution: env > project `.codex/jira.json` > `config/jira/defaults.json`
 (baseUrl/email only) + `JIRA_API_TOKEN` (env only).

@@ -90,8 +90,8 @@ def org_match(a, b):
     """Organization/school names match when their normalized token sets are
     equal OR the smaller token set (>= 3 tokens) is fully contained in the
     larger one. The containment rule absorbs qualifiers/prefixes such as
-    "North Campus - Example State University" vs "Universidad Rafael Belloso
-    Chacín". Short names (>= 3 tokens required) never alias unrelated
+    "North Campus - Example State University" vs "Example State University".
+    Short names (>= 3 tokens required) never alias unrelated
     organizations."""
     ta = set(org_key(a))
     tb = set(org_key(b))

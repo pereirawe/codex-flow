@@ -32,13 +32,13 @@ hub = {
         {"company": "Acme", "title": "Developer", "start_date": "2019-01", "end_date": "2021-12"},
         {"company": "Beta Corp", "title": "Manager", "start_date": "2018-06", "end_date": "2020-05"},
         {"company": "Delta Ltd", "title": "Director", "start_date": "2015-01", "end_date": "2018-12"},
-        {"company": "Codetomika", "title": "CEO", "start_date": "2020-01", "end_date": "atual", "current": True},
+        {"company": "Example Co", "title": "Engineer", "start_date": "2020-01", "end_date": "atual", "current": True},
     ],
     "education": [
         {"institution": "North Campus - Example State University",
-         "course": "Engineering", "start_date": "2008", "end_date": "2012"},
+         "course": "Engineering", "start_date": "2010", "end_date": "2014"},
         {"institution": "South Institute", "course": "Computing",
-         "start_date": "2012", "end_date": "2017"},
+         "start_date": "2014", "end_date": "2018"},
     ],
     "skills": [
         {"name": "Python", "category": "language", "importance": "primary"},
@@ -82,13 +82,13 @@ wcsv("Positions.csv",
      [["Acme", "Developer", "Built things", "Remote", "2019-01", "2021-12"],
       ["Beta Corp", "Manager", "", "NYC", "2018-03", "2020-05"],
       ["Gamma Inc", "Analyst", "", "Chicago", "2022-01", ""],
-      ["Codetomika", "CEO", "", "Remote", "2020-01", ""]])
+      ["Example Co", "Engineer", "", "Remote", "2020-01", ""]])
 wcsv("Skills.csv", ["Name"],
      [["Python"], ["Docker"], ["Laravel"], ["Microsoft Excel"], ["Ingles"]])
 wcsv("Education.csv",
      ["School Name", "Start Date", "End Date", "Notes", "Degree Name", "Activities"],
-     [["Example State University", "1999", "2004", "", "", ""],
-      ["West College", "1998", "2004", "", "", ""]])
+     [["Example State University", "2001", "2005", "", "", ""],
+      ["West College", "2011", "2015", "", "", ""]])
 wcsv("Languages.csv", ["Name", "Proficiency"],
      [["Espanhol", "Native or bilingual proficiency"],
       ["Ingles", "Professional working proficiency"],
@@ -155,7 +155,7 @@ assert exp["counts"] == {"consistent": 2, "divergent": 1, "linkedin_only": 1, "h
 # Tests: 1 — positions classify correctly
 con = [(e["company"], e["title"]) for e in exp["consistent"]]
 assert ("Acme", "Developer") in con, con
-assert ("Codetomika", "CEO") in con, con
+assert ("Example Co", "Engineer") in con, con
 assert len(exp["divergent"]) == 1 and exp["divergent"][0]["company"] == "Beta Corp", exp["divergent"]
 assert "start_date" in exp["divergent"][0]["differences"], exp["divergent"][0]["differences"]
 assert exp["divergent"][0]["hub"]["start_date"] == "2018-06"

@@ -25,6 +25,10 @@ roster.json
 # Operator Jira site defaults (email); commit defaults.example.json only.
 config/jira/defaults.json
 
+# Real Jira portfolio (client names, account ids). Commit registry.example.json only.
+config/jira/registry.local.json
+config/jira/registry.json
+
 # Serialize local tracker mutations without publishing runtime locks.
 .issues.lock
 .codex/.issues.lock
