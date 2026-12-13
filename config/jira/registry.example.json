@@ -1,0 +1,16 @@
+{
+  "site": {
+    "baseUrl": "https://example.atlassian.net",
+    "cloudId": "00000000-0000-0000-0000-000000000000",
+    "leadAccountId": "ACCOUNT_ID",
+    "leadDisplayName": "OWNER_NAME"
+  },
+  "projects": [
+    {
+      "key": "EX",
+      "name": "example-project",
+      "purpose": "product",
+      "repos": ["example-project"]
+    }
+  ]
+}

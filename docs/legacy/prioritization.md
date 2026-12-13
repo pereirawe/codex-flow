@@ -257,7 +257,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   11. TODA informação gerada que não exista no hub DEVE ser marcada como placeholder/inferência (`[INFERIDO]`) para revisão humana — nunca silenciosa.
   12. Nenhum dado pessoal sensível (telefone, e-mail, endereço) DEVE vazar para arquivos além do escopo do candidato; o currículo direcionado DEVE incluir contato apenas se presente no hub.
   13. Os comandos DEVEM ser registrados em `opencode.json` como `$flow-cv-hub` e `$flow-cv-tailor`, apoiados por agentes/skills dedicados sob `agents/career/` e `skills/career/`.
-- Stakeholders: Candidatos (uso pessoal do william_pereira), Recrutadores (lado consumidor do PDF), PO
+- Stakeholders: Candidatos (uso pessoal do OWNER_NAME), Recrutadores (lado consumidor do PDF), PO
 - Rationale: Processo manual de adaptação de currículo por vaga é lento e inconsistente; um hub estruturado permite geração rápida, rastreável e alinhada a ATS/keywords.
 - Dependencies: Chrome headless já instalado (151); LibreOffice (26.2) como fallback; PDF.js/`pdftotext` para extração de PDF (verificar disponibilidade); schema JSON próprio.
 - Proposed issue type: feat
@@ -279,7 +279,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   10. NENHUM dado inventado: toda inferência/estimativa (salário, vagas, impacto) DEVE ser marcada `[INFERIDO]`; nada de dados pessoais sensíveis.
   11. O agente NÃO DEVE modificar o `hub.json` — apenas reportar; a edição é feita pelo usuário (ou num ciclo futuro de enriquecimento do hub).
   12. Comando/agente/skill DEVEM seguir o padrão do setor career (agents/career/, skills/career/, commands/ocf:cv-*.md, permission edit apenas ~/carreira/**).
-- Stakeholders: Candidato (william_pereira), Recrutadores (lado consumidor), PO
+- Stakeholders: Candidato (OWNER_NAME), Recrutadores (lado consumidor), PO
 - Rationale: O fluxo atual tem "criar hub" e "gerar currículo para vaga", mas falta a etapa estratégica de APRIMORAR o perfil — saber o que melhorar, qual vaga mirar e quanto pedir. É o elo que transforma dados em ação.
 - Dependencies: Issue #60 (merged — fluxo cv-hub/cv-tailor, schema hub.json, validate.py, pdf.sh); Chrome/LibreOffice não necessários nesta etapa (sem PDF).
 - Proposed issue type: feat
@@ -297,7 +297,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   5. Fluxo de validação humana: o agente DEVE listar todas as inferências e pedir decisão do candidato sobre cada uma (reformular/omitir, ou promover a facto apenas com confirmação de dado real) ANTES de gerar o HTML/PDF final.
   6. As instruções que pedem "marcar [INFERIDO] no HTML/PDF" DEVEM ser removidas de: skill cv-tailor, agente career/cv-tailor, comando $flow-cv-tailor, template do comando em opencode.json e workflow.md.
   7. cv-hub (hub.json) e cv-optimizer (profile-analysis.md/pdf, gap-analysis) MANTÊM `[INFERIDO]` nos artefactos internos — sem alteração de comportamento.
-- Stakeholders: Candidato (william_pereira), Recrutadores (lado consumidor do PDF), PO
+- Stakeholders: Candidato (OWNER_NAME), Recrutadores (lado consumidor do PDF), PO
 - Rationale: A etiqueta no output final quebra a partilha e a qualidade percebida; é uma decisão de spec errada herdada da issue #60 (BR 11 interpretada como "marcar no PDF"). Correção pequena e de alto valor — antes do padrão de design.
 - Dependencies: Issues #60/#61 (fluxo career, resolvidas). Arquivos partilhados com a proposta 2026-08-14-2 (cv-tailor/cv-pdf) — executar em sequência (#62 → #63) para evitar conflitos de merge.
 - Proposed issue type: bug
@@ -317,7 +317,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   7. O template DEVE incluir `@page { size: A4; margin: 12-15mm }`, print CSS, e ser locale-aware (pt/en/es conforme hub/resumo_i18n).
   8. Os prompts de cv-tailor (skill+agente+comando) e cv-pdf (skill) DEVEM mandatar o padrão: carregar `standards/cv-design.md` e usar o template.
   9. O agente cv-tailor DEVE verificar conformidade com o padrão (checklist ATS/print/páginas) antes de gerar o PDF.
-- Stakeholders: Candidato (william_pereira), Recrutadores/ATS (lado consumidor), Designer, PO
+- Stakeholders: Candidato (OWNER_NAME), Recrutadores/ATS (lado consumidor), Designer, PO
 - Rationale: Hoje o design do currículo é ad-hoc (regras mínimas no cv-pdf/cv-tailor, sem template, sem padrão documentado). Um padrão único com template elimina variação e garante ATS/print/estética de forma verificável.
 - Dependencies: Executar APÓS a proposta 2026-08-14-1 (arquivos partilhados cv-tailor/cv-pdf; #63 incorpora o estado consolidado do INFERIDO).
 - Proposed issue type: feat
@@ -342,7 +342,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   12. README.md generated from hub MUST follow the hub's language.
   13. [INFERIDO] rules (from issue #62) MUST be preserved — the label stays in Portuguese as a domain constant (it's a protocol token, not a language choice); internal analysis files keep it, final resume PDFs never.
   14.承接 issues #62 and #63 content MUST be consistent with the new English key names when they reference hub.json structure.
-- Stakeholders: william_pereira, PO, designer, developer
+- Stakeholders: OWNER_NAME, PO, designer, developer
 - Rationale: The career sector is the only sector with Portuguese prompts and schema keys. This creates inconsistency, limits portability, and makes the hub harder to consume programmatically. English prompts match the rest of the config. English schema keys make the hub a proper canonical structure. User-locale outputs respect the end-user experience.
 - Dependencies: Issue #62 (INFERIDO gate — share cv-tailor files), Issue #63 (design standard — share cv-pdf/cv-tailor files). Coordinate branch merge order: #62 → #64 → #63 (or #64 first if #62 hasn't started).
 - Proposed issue type: feat
@@ -363,7 +363,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. Action plan tables MUST use: id | action | impact | effort | priority | target_profile.
   9. No metadata headers ("Gerado em:", "Fonte:", "Ferramenta:", "Nota:") — start directly with content (existing rule, preserved).
   10. The standard MUST be referenced by cv-optimizer and cv-tailor skills/agents/commands.
-- Stakeholders: william_pereira, PO, QA
+- Stakeholders: OWNER_NAME, PO, QA
 - Rationale: Without a shared standard, each report is structurally different, making it hard to compare runs or build tooling on top. A single standard makes reports predictable, comparable, and professional.
 - Dependencies: Issue #64 (English + locale rule), Issue #62 ([INFERIDO] rules), Issue #63 (cv-design.md for HTML template design language). Execute after #64.
 - Proposed issue type: feat
@@ -386,7 +386,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   10. The cover letter MUST reference specific achievements from the hub that match the job's key requirements.
   11. The agent MUST be registered in opencode.json (permission, skill allow) with `temperature: 0.2` and edit restricted to `~/carreira/**`.
   12. The skill MUST be registered in `permission.skill` in opencode.json.
-- Stakeholders: william_pereira, PO, designer
+- Stakeholders: OWNER_NAME, PO, designer
 - Rationale: The career sector only generates the resume. A cover letter is the natural complement and is expected in most application workflows. Same data, same infrastructure — high value, low effort.
 - Dependencies: Issue #64 (English schema + locale), Issue #63 (design standard). Execute after #64.
 - Proposed issue type: feat
@@ -409,7 +409,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   10. The agent MUST be registered in opencode.json (permission, skill allow) with `temperature: 0.2` and edit restricted to `~/carreira/**`.
   11. The skill MUST be registered in `permission.skill` in opencode.json.
   12. The report MUST follow standards/cv-analysis.md (#65) structure.
-- Stakeholders: william_pereira, PO
+- Stakeholders: OWNER_NAME, PO
 - Rationale: LinkedIn is the primary channel for recruiter discoverability. Optimizing the profile for target roles is the highest-leverage action a candidate can take — and the hub already contains all the data needed.
 - Dependencies: Issue #64 (English schema + locale), Issue #65 (analysis standard). Execute after #64.
 - Proposed issue type: feat
@@ -431,7 +431,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   9. The agent MUST be registered in opencode.json (permission, skill allow) with `temperature: 0.2` and edit restricted to `~/carreira/**`.
   10. The skill MUST be registered in `permission.skill` in opencode.json.
   11. The report MUST follow standards/cv-analysis.md (#65) structure.
-- Stakeholders: william_pereira, PO
+- Stakeholders: OWNER_NAME, PO
 - Rationale: A great resume gets the interview; interview prep wins the job. The hub already contains the raw material for STAR answers. This is the highest-impact complement to the existing CV generation flow.
 - Dependencies: Issue #64 (English schema + locale), Issue #65 (analysis standard). Execute after #64.
 - Proposed issue type: feat
@@ -452,7 +452,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. The agent MUST NOT modify any files (read-only + report) — edit restricted to `~/carreira/**`.
   9. Recommendations MUST be actionable and specific (e.g., "Add 'Kubernetes' to the skills section — it appears 5x in the job but 0x in your resume").
   10. The report MUST follow standards/cv-analysis.md (#65) structure.
-- Stakeholders: william_pereira, PO, QA
+- Stakeholders: OWNER_NAME, PO, QA
 - Rationale: The ATS score closes the loop — generate, measure, optimize. Without it, the candidate has no feedback on whether the tailored resume actually matches the job's ATS keywords.
 - Dependencies: Issue #64 (English + locale), Issue #62 (INFERIDO gate — the ATS score is on the final resume), Issue #65 (analysis standard). Execute after #64.
 - Proposed issue type: feat
@@ -473,7 +473,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. The agent MUST be registered in opencode.json with edit allow for `~/carreira/**` including `hub.json` (unlike cv-optimizer which denies hub.json edits).
   9. The skill MUST extend (not replace) the existing cv-hub skill with update-mode instructions.
   10. A diff/summary of changes MUST be reported to the user after the update.
-- Stakeholders: william_pereira, PO
+- Stakeholders: OWNER_NAME, PO
 - Rationale: Candidates evolve — new jobs, new certifications, new skills. Requiring a full hub rebuild every time is friction. Incremental updates keep the hub current with minimal effort.
 - Dependencies: Issue #64 (English schema — the update flow uses the new English keys). Execute after #64.
 - Proposed issue type: feat
@@ -492,7 +492,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   6. The gap analysis report MUST follow standards/cv-analysis.md (#65) table format.
   7. The metrics MUST be computed in the cv-tailor skill/agent, not as a separate command (enhance existing, not new agent).
   8. No new agent or command — this is an enhancement to cv-tailor.
-- Stakeholders: william_pereira, PO
+- Stakeholders: OWNER_NAME, PO
 - Rationale: A qualitative atendido/parcial/not_met classification is useful but not actionable enough. Quantifying the match gives the candidate a clear metric to optimize and compare across jobs.
 - Dependencies: Issue #64 (English schema), Issue #65 (analysis standard). Execute after #64.
 - Proposed issue type: feat
@@ -510,7 +510,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   5. curl -L MUST be removed from cv-tailor agent permissions and skill instructions — replace with "ask user to paste job description text" (LinkedIn always blocks; other portals may have file:// redirects or SSRF vectors). The `curl -L*` bash permission in cv-tailor.md and the curl instructions in cv-tailor SKILL.md and command MUST be removed.
   6. No existing functionality MUST break — all changes must pass `make test-scripts`.
   7. test_cv.sh MUST be updated for any validation behavior changes.
-- Stakeholders: william_pereira, developer, QA
+- Stakeholders: OWNER_NAME, developer, QA
 - Rationale: These are latent bugs and structural gaps found during the career sector audit. Bundling them avoids 5 separate small issues while making meaningful progress on sector health.
 - Dependencies: Issue #64 (English schema — validate.py changes must use English keys). Execute after #64.
 - Proposed issue type: chore
@@ -531,7 +531,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. Historical content is NOT retroactively rewritten where it has no operational value: `resolved_issues.md` archive entries, git history, and closed proposals. New/edited entries in `known_issues.md` and new proposals in `prioritization.md` MUST be authored in English; existing mixed-language entries may be migrated opportunistically when touched, without a dedicated rewrite pass.
   9. `vendor/**` external skills are out of scope — third-party content remains exactly as upstream provides it (established convention per ADR 2026-08-05 / issue #50).
   10. Scripts' user-facing static messages (usage, errors, help) MUST be in English (operational tooling). Interactive prompts that directly ask the user a question MAY follow the project locale, but MUST default to English.
-- Stakeholders: william_pereira (author/consumer of the config), all agents that read these prompts, Developer, QA, PO
+- Stakeholders: OWNER_NAME (author/consumer of the config), all agents that read these prompts, Developer, QA, PO
 - Rationale: The config is the codex-flow product itself. English operational language keeps it consistent, portable and maintainable, and the user explicitly requires it. Issue #64 proved the pattern on the career sector; this generalizes it. The locale mechanism already exists — this issue only standardizes the authored language while keeping outputs localized for the user.
 - Dependencies: Issue #64 (career sector standardization, backlog — MUST land first to avoid duplicate diffs on career files). locale-loader skill and `.codex/locale` mechanism (already exist — foundation, not changed). Career bundle #62/#63/#65–#72 share files with this proposal (skills/career, agents/career, commands/ocf:cv-*) — coordinate merge order so this issue does not conflict with the career bundle. Issue #56 (test-runner) unaffected.
 - Proposed issue type: feat
@@ -555,7 +555,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   11. Idempotency: re-running a session for the same issue MUST NOT duplicate branches, MRs, tracker entries, or remote comments (same requirement as #40 acceptance criteria).
   12. Spike success criteria: N parallel sessions (default 3, one host) complete with zero conflicts, no lost tracker updates, no duplicate MRs, wall-clock time materially below N× serial, identical end state to serial execution, and resource peaks within configured limits.
   13. Fallback: if the spike FAILS (conflicts not eliminable, resource constraints, or opencode headless limitations inside containers), the issue MUST report the findings and recommend a fallback — e.g. `git worktree`-based per-branch isolation on the host, or keeping #39's flock serialization — and NO production implementation proceeds without a passing spike or explicit user approval of the fallback.
-- Stakeholders: william_pereira, Developer, PM, QA, Committer, Publish Requester, PO
+- Stakeholders: OWNER_NAME, Developer, PM, QA, Committer, Publish Requester, PO
 - Rationale: Delivery is the pipeline's bottleneck — tasks queue behind a single working tree even though their branches are independent. Issue #40 already proved headless `$develop` runs work in the packaged image; this proposal extends the same pattern to LOCAL parallel delivery, unlocking the throughput the pipeline was designed for.
 - Dependencies: Issue #40 (AIBot in CI, in-progress — supplies the Docker image, headless `--auto` validation, deny rules, `aibot-repos.json` allowlist, `standards/aibot-messages.md` templates; this proposal reuses all of them). Issue #39 (aibot-watcher local, resolved — per-issue serialization gate and no-merge-polling boundary reused). Issue #56 (test-runner cache — each container gets its own cache copy; no cross-session cache sharing). Docker with the #40 image built and pullable.
 - Proposed issue type: feat
@@ -574,7 +574,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   6. All skills MUST follow `standards/cv-analysis.md` §2 general structure rules (one H1, H2 for sections, no metadata header).
   7. Skills MUST be registered in `opencode.json` under `permission.skill`.
   8. Skills MUST NOT contain code — they are pattern references consumed by agents as system prompt context.
-- Stakeholders: william_pereira, Designer, Developer, PO
+- Stakeholders: OWNER_NAME, Designer, Developer, PO
 - Rationale: The proposal identified "Falta referência mais específica entre agentes e skills" and "Podem estar faltando skills" as key gaps. The 4 skills are the foundation that makes the difference between generic AI UI and Lovable-quality output. Without concrete patterns, agents invent. With them, agents execute.
 - Dependencies: Issue #73 (language standardization, resolved — skills must be in English). Vendor taste-skill/minimalist-ui (reference patterns exist but are instruction-based, not pattern-based).
 - Proposed issue type: feat
@@ -600,7 +600,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   13. The ui-implementer MUST implement every state defined in the contract — "I won't need an empty state" does not exist.
   14. The ui-critic MUST block delivery when any checklist item fails — no partial approvals.
   15. Agents MUST be registered in `opencode.json` with appropriate permissions.
-- Stakeholders: william_pereira, Designer, Developer, PO, QA
+- Stakeholders: OWNER_NAME, Designer, Developer, PO, QA
 - Rationale: The existing `designer.md` agent collapses brief→design→code into a single pass. The Adorable pipeline separates concerns so each agent has a clean context. The proposal proved this works — the draft agents show superior output quality vs single-pass. Issue #80 (skills) provides the pattern library these agents consume.
 - Dependencies: Issue #80 (design sector skills — agents reference skills for patterns/tokens). Issue #73 (language standardization — agents in English). Existing `designer.md` (replaced by this pipeline, or coexists as a simpler alternative).
 - Proposed issue type: feat
@@ -625,7 +625,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   12. Both agents MUST output pure JSON — no text before/after.
   13. Both agents MUST include the locale rule.
   14. Both agents MUST be registered in `opencode.json`.
-- Stakeholders: william_pereira, Developer, PO
+- Stakeholders: OWNER_NAME, Developer, PO
 - Rationale: The proposal identified the need for audit+refactor when "before de criar o ui implementer eu quero que já te do um projeto com o frontend ruim implementado eu possa auditar, revisar e planejar o refatoramento". This extends the pipeline from greenfield-only to any existing codebase. Depends on Issue #80 (skills) for the design_spec that the planner consumes.
 - Dependencies: Issue #80 (design skills — planner references token/component patterns). Issue #81 (greenfield agents — ui-implementer is reused for the actual code writing after planning).
 - Proposed issue type: feat
@@ -648,7 +648,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   10. The commands MUST detect and use the user's configured model — no hardcoded model in the command template.
   11. The commands MUST follow the response-language rule: respond in the user's input language.
   12. Output file conventions MUST be documented in a standard file (e.g., `standards/design-pipeline.md`).
-- Stakeholders: william_pereira, Developer, PO
+- Stakeholders: OWNER_NAME, Developer, PO
 - Rationale: The proposal identified "a referência dos arquivos resultantes entre skills me parece não está bem definida" and "o nome de cada arquivo na final está sem definição". The command + conventions solve both: a clear entry point and deterministic output paths. Session-based output enables multi-model flows (art-director with Opus, implementer with Sonnet) and resumability.
 - Dependencies: Issue #81 (greenfield agents — command invokes them). Issue #82 (audit agents — audit command invokes them). Issue #80 (skills — agents reference them).
 - Proposed issue type: feat
@@ -665,7 +665,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   4. The art-director (creativity-heavy) SHOULD document: "temperature: 0.7 recommended for creative output."
   5. The ui-implementer (precision-heavy) SHOULD document: "temperature: 0.1 recommended for precise implementation."
   6. The model preference documentation MUST NOT be a hard requirement — the pipeline must work with any model.
-- Stakeholders: william_pereira, Developer
+- Stakeholders: OWNER_NAME, Developer
 - Rationale: The proposal identified "Definição HardCoded do modelo, deveria ser apenas uma sugestão. Ou ter fallback para o modelo definido pelo usuário." This is a medium-priority fix that prevents silent failures when the preferred model is unavailable.
 - Dependencies: None (independent of other issues).
 - Proposed issue type: feat
@@ -684,7 +684,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   6. `workflow.md` MUST be updated to document the design pipeline as an entry point: `$flow-build-ui` (greenfield) and `$flow-audit-ui` (existing codebase).
   7. `opencode.json` MUST be updated to register the new commands and agents.
   8. All documentation MUST be in English (per #73).
-- Stakeholders: william_pereira, Developer, PO
+- Stakeholders: OWNER_NAME, Developer, PO
 - Rationale: The proposal identified "Falta atualização dos Readme.md para acrescentar e integrar com o fluxo atual ou funcionalidades existentes" and "Falta referência mais específica entre agentes e skills". Documentation is the glue that makes the sector maintainable.
 - Dependencies: Issues #80–#84 (all design sector issues — documentation references the final state).
 - Proposed issue type: doc
@@ -705,7 +705,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. If the literal §2.4 wording needs refinement to distinguish short vs long sections, the refinement MUST be documented in `standards/cv-design.md` and its conformity checklist — never a silent CSS-only divergence from the standard.
   9. The fix MUST be validated against a representative resume with a long Experiência section: page 1 filled with content after RESUMO, no blank gap, no orphaned heading at the page boundary.
   10. The fix MUST pass `make test-scripts` (regression) and any existing template/conformity checks.
-- Stakeholders: william_pereira (candidate/user of $flow-cv-tailor), recruiters/ATS (consumers of the PDF), PO, QA
+- Stakeholders: OWNER_NAME (candidate/user of $flow-cv-tailor), recruiters/ATS (consumers of the PDF), PO, QA
 - Rationale: The bug affects every resume generated by the career sector — the template is the mandatory base for cv-tailor, so the defect is systematic, not an edge case. The resume is the sector's core shareable deliverable; a large blank gap degrades perceived quality, wastes page space, and can violate the page-count standard. The fix is small, CSS-only, and high-leverage.
 - Dependencies: None blocking. Related: `standards/cv-design.md` (§2.4 wording may need refinement per BR 8); issue #63 (design standard this fix must respect); career bundle #62/#64/#65 — coordinate merge order to avoid conflicts on shared cv files.
 - Proposed issue type: bug
@@ -724,7 +724,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   6. Escalation to full discovery (6 phases) is triggered when: no clear root cause or missing repro steps, multi-layer or cross-cutting fix, business-rule ambiguity, security implications, or the fix touches architecture/standards. Escalated bugs MUST run the same pipeline as feats.
   7. `- Base branch:` and `- Reviewers:` MUST still be defined during bug discovery — PM promotion stays non-interactive (consistent with issue #9 resolution).
   8. Progressive prioritization: bugs with severity critical/high MUST rank above all non-critical feats in the backlog regardless of creation order.
-- Stakeholders: william_pereira (reporter and consumer), PO, QA, PM, Developer, CTO, Tech Lead
+- Stakeholders: OWNER_NAME (reporter and consumer), PO, QA, PM, Developer, CTO, Tech Lead
 - Rationale: The current mandatory rule covers only `feat` ("Every new feature MUST go through the full discovery pipeline"), but `bug` issues inherit the same full cost without the benefit — features need architectural alignment; most bugs do not. Bugs dominate the issue stream and suffer most from a feature-oriented discovery. A differentiated flow with bug-specific prioritization and escalation is the direct answer to the request: "faster, improved prioritization, token-efficient, but still refined".
 - Dependencies: Issue #56 (test-runner — `Tests:` capture unchanged); issue #73 (language — new prompts authored in English, resolved); issue #37 (develop-router — delivery side unchanged); `standards/issues.md` (bug fields already exist: Severity, Report, Impact, Location). Touches `workflow.md` + discovery/orchestrator agents — no conflict with in-flight issues.
 - Proposed issue type: feat
@@ -747,7 +747,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   10. El flujo DEBE respetar las fronteras de seguridad existentes: la global bash deny list y los permisos por agente siguen rigiendo; el manejo de credenciales NUNCA DEBE debilitarlos (ni en sesiones normales ni en `--auto`).
   11. DEBE existir un entrypoint único (script, ej. `scripts/git-cred-cache.sh` con subcomandos `--$flow-init`, `--set`, `--get`, `--status`) para inicializar, leer y verificar el caché — sin comandos git ad hoc por parte de los agentes.
   12. La identidad de commit en caché DEBE usarse en los commits del pipeline para que `developer`/`committer` nunca tengan que preguntar `user.name`/`user.email`.
-- Stakeholders: william_pereira (consumidor del pipeline), Developer, Committer, Publish Requester, PM, QA
+- Stakeholders: OWNER_NAME (consumidor del pipeline), Developer, Committer, Publish Requester, PM, QA
 - Rationale: Hoy cada ciclo de issue sufre interacciones git lentas y prompts de permiso repetidos cuando las credenciales no están en la config local del repo — el problema más visible en developer y committer, y también en publish-requester (push). La decisión del usuario fue máxima seguridad + automatización total (auto-import sin re-preguntar + credential helper). El cambio es pequeño (script + reglas de permisos + gitignore) y elimina fricción en CADA ciclo del pipeline, reduciendo tokens y latencia de forma permanente.
 - Dependencies: Sin dependencias bloqueantes. Relacionado: la global bash deny list y los permisos por agente ya existentes (los agentes del pipeline DEBEN actualizarse para autorizar el script/helper y restringir el acceso al caché); `.codex/test-cache/` como precedente de gitignore; la propuesta 2026-08-19-3 (issue #210, entorno de pruebas) es independiente — se ejecuta como issue separada.
 - Proposed issue type: feat
@@ -768,7 +768,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. `skills/development/test-runner/SKILL.md` DEBE documentar el protocolo de entorno: ubicación del manifest, cómo interpretar los warnings y cómo reportar la versión usada.
   9. Cuando el entorno detectado difiera del manifest, los agentes (developer/reviewers/QA) DEBEN registrar la versión realmente usada en el reporte de tests para que las etapas siguientes no re-pregunten ni reconfiguren.
   10. La extensión del runner DEBE ser compatible con los modos `--check`/`--run`/`--status` existentes y con el caché por fingerprint de `.codex/test-cache/` (sin cambios de contrato).
-- Stakeholders: william_pereira, Developer, Senior Reviewers, QA, Committer, PO
+- Stakeholders: OWNER_NAME, Developer, Senior Reviewers, QA, Committer, PO
 - Rationale: La causa raíz del "hasta 5x más lento en review/QA" es que el entorno no es un contrato conocido: cada sesión descubre o reconfigura la versión de Node. El fix es barato (manifest + `.nvmrc`/`.node-version` + reporte de versiones en el runner ya existente) y de efecto permanente: el entorno queda documentado, versionado y autodiagnosticado con warning — sin añadir fricción al pipeline (nunca bloquea).
 - Dependencies: Issue #56 (test-runner, resuelta — el runner ya existe y esta propuesta lo extiende sin cambiar su contrato); `package.json` en la raíz (Node) y Python3 en scripts (`sync-jira.sh`, cv) ya presentes; Makefile disponible. Sin dependencia con la issue #209 (propuesta 2026-08-19-2) — se ejecuta como issue separada.
 - Proposed issue type: feat
@@ -793,7 +793,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   8. El reporte `feedback.md` DEBE seguir la estructura canónica de `standards/cv-analysis.md` (nuevo §3.5) y escribirse en el idioma del usuario.
   9. Los logros cuantificados (contienen dígitos/%) DEBEN priorizarse primero dentro de cada rol en el currículo y anclarse en la carta; NUNCA se inventan cifras.
   10. La regla `[INFERIDO]` y el gate `check-inference.sh` siguen aplicando solo a los artefactos finales compartibles (index.html/PDF), no a `feedback.md`/`gap-analysis.md`.
-- Stakeholders: william_pereira (candidato), cv-tailor, cv-cover-letter, cv-hub, QA
+- Stakeholders: OWNER_NAME (candidato), cv-tailor, cv-cover-letter, cv-hub, QA
 - Rationale: Hoy el pipeline genera currículos y cartas para cualquier oferta sin advertir cuándo el match es bajo o la oferta viola preferencias declaradas — tiempo y costo perdidos. El porcentaje de match ya se calcula en el gap analysis; solo falta convertirlo en un gate con default configurable. Los logros con números son el diferencial más valorado en selección y ya existen en el hub — falta priorizarlos en la adaptación de contenido.
 - Dependencies: Issues #66–#72 (bundle career, resueltas) — la infraestructura de skills/agentes/commands/standards ya está consolidada; este cambio extiende el contrato existente sin romper hubs previos (preferences opcional). Relacionado: issue #77 (curl -L en cv-cover-letter, backlog) es independiente — este cambio no toca la carga de URL.
 - Proposed issue type: feat
@@ -815,7 +815,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   5. El estándar `standards/cv-design.md` DEBE documentar el patrón refinado (jerarquía 17–20pt/11pt/10.5–11pt/9.5–10.5pt, `.entry-head`, `<strong>` para métricas) y su checklist §5 DEBE incluir las nuevas aserciones.
   6. La instrucción de cv-tailor (skill y agent) DEBE indicar envolver las métricas de los logros cuantificados en `<strong>`.
   7. El cambio DEBE mantener el page-count estándar (§4: 1 página junior/pleno, máx. 2 senior+).
-- Stakeholders: william_pereira (candidato), cv-tailor, cv-pdf
+- Stakeholders: OWNER_NAME (candidato), cv-tailor, cv-pdf
 - Rationale: El formato actual cumple la técnica pero no aprovecha la jerarquía tipográfica dentro de lo permitido por ATS. El refinamiento es de bajo riesgo (template + estándar + instrucción), con impacto directo en la calidad percibida del entregable principal del sector.
 - Dependencies: Issue #203 (blank-gap CSS, resuelta — el template ya usa break-inside:auto en secciones largas); #212 (gate de aplicación, in-publish — este cambio convive con él y se implementa después). El template sigue siendo la base obligatoria de cv-tailor.
 - Proposed issue type: feat
@@ -842,7 +842,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   7. La verificación de cv-tailor DEBE incluir un diff `pdftotext` del PDF contra el HTML fuente tras la generación — los dígitos deben coincidir.
   8. Todas las reglas ATS/print existentes DEBEN preservarse: @page A4 12mm 15mm, Helvetica/Arial, single-column (sin multicol/tablas), break-inside/after, sin Google Fonts/emoji, WCAG AA.
   9. El template DEBE seguir siendo la base obligatoria de cv-tailor (adaptar contenido, nunca reescribir CSS desde cero).
-- Stakeholders: william_pereira (candidato), cv-tailor, cv-pdf
+- Stakeholders: OWNER_NAME (candidato), cv-tailor, cv-pdf
 - Rationale: El art-director revisó el estándar y el template actuales y produjo un design_spec con dirección seleccionada y plan de 8 pasos (Proposal 2026-08-24-3). El cambio es de bajo riesgo: son refinamientos CSS/tipográficos puramente visuales dentro de los límites ATS ya establecidos, con verificación mecanizada de que los dígitos se conservan.
 - Dependencies: Issue #213 (refinamiento single-column, MR #128 abierto — este cambio se implementa sobre main y convive sin conflicto); #212 (gate, MR #126). El template sigue siendo la base obligatoria.
 - Proposed issue type: feat
@@ -859,7 +859,7 @@ at proposal time. Unknown rules will be captured during discovery refinement.
   5. **#226** cv-optimize: `profile-analysis.md` ganha seção "Melhorias no LinkedIn" (banner/headline/sobre/experiência/skills) integrada ao plano de ações priorizado e consistente com o cv-linkedin.
   Base branch: main para todas. Ordem de implementação sugerida: 222 → 225 → 223 → 226 (224 paralela/independente), com coordenação de merge nos arquivos compartilhados (skills/career/*, standards/cv-analysis.md).
 - Business rules: (registradas por issue no known_issues.md — 222–226). Regras transversais: nada é inventado (dados vêm do hub/export); LinkedIn nunca é raspado nem modificado (o usuário cola manualmente); objetivo do perfil vem do hub ou é perguntado/declarado explicitamente — nunca assumir founder/CEO para quem procura emprego; relatórios no idioma do usuário; output final do cv-linkedin sem `[INFERIDO]`; dados sensíveis fora; skills do LinkedIn só via export oficial ou lista fornecida.
-- Stakeholders: william_pereira (candidato, autor do treinamento de LinkedIn), cv-linkedin, cv-optimize, cv-hub, design (art-director), devops/runtime (key do provedor de imagem)
+- Stakeholders: OWNER_NAME (candidato, autor do treinamento de LinkedIn), cv-linkedin, cv-optimize, cv-hub, design (art-director), devops/runtime (key do provedor de imagem)
 - Rationale: Pedido direto do usuário após treinamento de LinkedIn, com exemplo concreto de estrutura de "Sobre" de alto desempenho. A queixa central: falta objetivo do perfil, headline genérica, sobre/experiência sem estrutura de logros, sem revisão de skills vs LinkedIn e sem banner — e a análise não traz as melhorias de LinkedIn junto. Decisões de discovery tomadas com o usuário: várias issues por tema; sync via export oficial (offline); geração de imagem via modelo de IA externo existente no setor de design (each::sense, skill vendor poster-design-generation); objetivo guardado como campo novo no hub; skills = comparar LinkedIn vs hub; melhorias de LinkedIn integradas ao profile-analysis.md; escopo LinkedIn-only (cv-tailor não muda).
 - Dependencies: Issue #64/#73 (idioma/setor career em inglês — respeitar padrão); skill vendor poster-design-generation (eachlabs, já importada — reutilizada no #224); agentes de design (art-director — reuso no #224); issue #222 é pré-requisito de 223/226; #225 alimenta 223/226. Coordenar merge-order com issues em aberto que tocam skills/career e standards/cv-analysis.md.
 - Proposed issue type: feat

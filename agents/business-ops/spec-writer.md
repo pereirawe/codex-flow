@@ -60,7 +60,7 @@ when the domain demands it.
      company logo into `assets/logo.*` (see § Assets).
    - If `docs/specs/<slug>/proposal-data.json` exists, read it: the spec's
      Owner, sign-off names, and any branding should use the JSON `issuer`
-     block (e.g. "Marjô") rather than a hard-coded company. When absent,
+     block (e.g. "Acme") rather than a hard-coded company. When absent,
      fall back to the current issuer.
    - Load `skills/business-ops/tech-spec` for the canonical spec structure
      and quality checklist.

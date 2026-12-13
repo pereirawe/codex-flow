@@ -289,7 +289,7 @@ issues only. See `standards/issues.md` for the full contract.
 - Status: ready
 - Type: feat
 - Severity: high
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 2 (devops, security)
 - Remote: -
@@ -425,7 +425,7 @@ issues only. See `standards/issues.md` for the full contract.
 - Started: 2026-08-17
 - Type: bug
 - Severity: high
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 2 (frontend, docs)
 - Remote: #97
@@ -479,7 +479,7 @@ issues only. See `standards/issues.md` for the full contract.
 - In publish: 2026-08-19
 - Type: feat
 - Severity: high
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 2 (runtime, devops)
 - Remote: #108
@@ -520,7 +520,7 @@ issues only. See `standards/issues.md` for the full contract.
 - Opened: 2026-08-28
 - Type: feat
 - Severity: medium
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 2 (runtime, devops)
 - Remote: -
@@ -555,7 +555,7 @@ issues only. See `standards/issues.md` for the full contract.
 - Opened: 2026-08-28
 - Type: feat
 - Severity: medium
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 2 (runtime, devops)
 - Remote: -
@@ -591,7 +591,7 @@ issues only. See `standards/issues.md` for the full contract.
 - Type: feat
 - Severity: medium
 - Priority: medium
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 1 (runtime)
 - Remote: -
