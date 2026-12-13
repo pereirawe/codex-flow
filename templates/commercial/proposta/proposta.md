@@ -1,6 +1,7 @@
 <!--
-Template: Padrão A — Software sob medida (standards/commercial/proposta.md).
-Padrão C: proposta-diagnostico.md · Padrão B: proposta-cto-externo.md
+Template: custom software (standards/commercial/proposta.md).
+Discovery: proposta-diagnostico.md.
+proposta-cto-externo.md is deprecated. Do not use it. Do not offer or mention "CTO externo".
 -->
 
 <div align="center">

@@ -81,13 +81,13 @@
     "legacy_name": "proposal-writer",
     "name": "cf-proposal-writer",
     "path": "skills/business-ops/proposal-writer/SKILL.md",
-    "description": "Turn an approved tech spec into a client-ready commercial proposal (scope, deliverables, timeline, investment, terms) with C-level validation on pricing and positioning. Use when the user asks to create, refine, or review a commercial proposal, SOW, quote, or client-facing project document derived from a spec. \"proposal\", \"commercial proposal\", \"SOW\", \"proposta comercial\", \"proposta técnica\" also trigger this skill."
+    "description": "Deprecated alias. Do not use. For a commercial proposal, SOW, quote, or proposta comercial, use sales-proposal instead. This file only redirects."
   },
   {
     "legacy_name": "strategic-brief",
     "name": "cf-strategic-brief",
     "path": "skills/business-ops/strategic-brief/SKILL.md",
-    "description": "Author senior-grade strategic consolidation briefs (GO/NO-GO) that merge fragmented business docs into one robust decision base with branding, competitors, sector tasks, investment, opex, EBITDA/break-even/ROI, market scenarios and synthetic-data simulation plans. Complements tech-spec and proposal-writer. Use when the user asks for a strategic document, consolidated business case, GO/NO-GO decision base, \"documento estrategico\", \"consolidado estrategico\", or investment/financial planning before a spec, business case, viability study, or go/no-go decision. Do not use to write technical specifications or commercial proposals themselves — route those to tech-spec and proposal-writer."
+    "description": "Author senior-grade strategic consolidation briefs (GO/NO-GO) that merge fragmented business docs into one robust decision base with branding, competitors, sector tasks, investment, opex, EBITDA/break-even/ROI, market scenarios and synthetic-data simulation plans. Complements tech-spec and sales-proposal. Use when the user asks for a strategic document, consolidated business case, GO/NO-GO decision base, \"documento estrategico\", \"consolidado estrategico\", or investment/financial planning before a spec, business case, viability study, or go/no-go decision. Do not use to write technical specifications or commercial proposals themselves — route those to tech-spec and sales-proposal."
   },
   {
     "legacy_name": "tech-spec",
@@ -177,7 +177,7 @@
     "legacy_name": "deal-desk",
     "name": "cf-deal-desk",
     "path": "skills/commercial/deal-desk/SKILL.md",
-    "description": "Deal desk and deal structuring — non-standard terms, discount approval, executive review, margin protection, deal governance."
+    "description": "Deprecated. Do not use these deal-desk thresholds for a custom-software proposal. Commercial terms are in sales-proposal. Retained as history."
   },
   {
     "legacy_name": "partnerships-architect",
@@ -189,7 +189,7 @@
     "legacy_name": "pricing-strategist",
     "name": "cf-pricing-strategist",
     "path": "skills/commercial/pricing-strategist/SKILL.md",
-    "description": "Pricing strategy and optimization — value-based pricing, packaging design, monetization models, discounting governance, price elasticity."
+    "description": "Deprecated. Do not use these packaging or discount rules for a custom-software proposal. Commercial terms are in sales-proposal. Retained as history."
   },
   {
     "legacy_name": "rfp-responder",
@@ -399,7 +399,7 @@
     "legacy_name": "cold-email",
     "name": "cf-cold-email",
     "path": "skills/marketing/cold-email/SKILL.md",
-    "description": "B2B cold email outreach — sequence architecture, offer crafting, deliverability, reply rate optimization, Hormozi frameworks."
+    "description": "Deprecated copy. Do not use for new outreach sequences. See docs/commercial-process.md. Retained as history."
   },
   {
     "legacy_name": "competitor-intelligence",
@@ -555,13 +555,19 @@
     "legacy_name": "proposals",
     "name": "cf-proposals",
     "path": "skills/sales/proposals/SKILL.md",
-    "description": "Sales proposals and contract writing — proposal structure, SOWs, pricing tables, negotiation strategy, value articulation, close planning."
+    "description": "Deprecated. Do not use for proposal structure, SOWs, or pricing tables. Use sales-proposal. Retained as history."
+  },
+  {
+    "legacy_name": "sales-proposal",
+    "name": "sales-proposal",
+    "path": "skills/sales/sales-proposal/SKILL.md",
+    "description": "Use when creating, reviewing, or correcting a commercial proposal (HTML/MD) from an approved sales-tech-spec or a validated requirements interview, with an upfront payment as a percentage of the total, payments tied to approved delivery gates, default R$ pricing paid by PIX or boleto with NFS-e, client relationship tiers, and a pre-send QA; produces drafts only and never sends."
   },
   {
     "legacy_name": "prospecting",
     "name": "cf-prospecting",
     "path": "skills/sales/prospecting/SKILL.md",
-    "description": "Sales prospecting and lead generation — ICP scoring, account research, intent signals, multi-channel outreach sequences, social selling on LinkedIn."
+    "description": "Deprecated. Do not use this LinkedIn-first prospecting sequence. See docs/commercial-process.md. Retained as history."
   },
   {
     "legacy_name": "sales-enablement",

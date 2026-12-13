@@ -103,3 +103,30 @@ Untrusted multiline comment -> cannot authorize its author.
 - Tests: -
 - Suggested fix: -
 
+### 23. Make sales-proposal the commercial proposal skill
+
+- Status: in-progress
+- Opened: 2026-12-13
+- Ready: 2026-12-13
+- Started: 2026-12-13
+- In review: -
+- In QA: -
+- In publish: -
+- Type: feat
+- Severity: medium
+- Report: Codex
+- Base branch: main
+- Reviewers: 1 (qa)
+- Remote: -
+- Jira: -
+- PR: #31
+- Location: skills/sales/sales-proposal/SKILL.md
+- Description: Add the generic sales-proposal skill and point deprecated proposal, prospecting, and commercial stubs at it.
+- Impact: Proposal drafts follow one skill. Deprecated files stay in place with a pointer.
+- Business rules: The skill text is the supplied English skill and is not rewritten. Do not offer external CTO. Do not commit client names, deal prices, account lists, or document IDs. Deprecated files are marked, not deleted.
+- Acceptance criteria: The catalog name matches the skill frontmatter. validate.py passes. Deprecated proposal writers redirect to sales-proposal. The external-CTO template no longer describes that offer.
+- Tests:
+  python3 scripts/validate.py → exit 0, and the sales-proposal manifest is included.
+  skills/sales/sales-proposal/SKILL.md frontmatter name is sales-proposal and matches catalog/skills.json.
+- Suggested fix: -
+

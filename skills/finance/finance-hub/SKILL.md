@@ -58,10 +58,10 @@ Rule: if the work starts in the **warehouse/schema**, use BI; if it starts in **
 
 | Question | Finance pack | Commercial pack |
 |----------|--------------|-------------------|
-| Pricing strategy, packaging, discount policy | Input to model | `pricing-strategist`, `deal-desk` |
+| Pricing strategy, packaging, discount policy | Input to model | `pricing-strategist` and `deal-desk` are deprecated; proposal terms are in `sales-proposal` |
 | Pipeline-weighted revenue forecast for sales | Overlap | Prefer `commercial-forecasting` for **sales pipeline**; finance model for **P&L/cash** |
 | Channel/partner economics | Overlap | `channel-economics` for GTM design; finance for consolidated statements |
-| RFP / proposal pricing section | No | `rfp-responder`, `proposal-writer` |
+| RFP / proposal pricing section | No | `rfp-responder`, `sales-proposal` |
 
 Rule: **commercial** skills decide how to sell and price; **finance** skills decide whether the business works and how to report it.
 
