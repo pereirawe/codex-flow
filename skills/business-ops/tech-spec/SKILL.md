@@ -68,10 +68,10 @@ apply.
 
 ## Issuer and Client Identity (`proposal-data.json`)
 
-If `docs/specs/<slug>/proposal-data.json` exists (schema in the
-`proposal-writer` skill), its `issuer` block is the **company that owns the
+If `docs/specs/<slug>/proposal-data.json` exists (identity source; see
+`sales-proposal`), its `issuer` block is the **company that owns the
 spec** — use it for the `Owner:` header and every `Sign-off` name (e.g.
-"CTO Marjô"), and its `client` block for the client name. When the file is
+"CTO Acme"), and its `client` block for the client name. When the file is
 absent, use the current company. The logo referenced by the JSON
 (`issuer.logo`) is the one embedded at the top; the spec-writer copies it
 via `scripts/spec-init.sh` into `assets/logo.<ext>`.

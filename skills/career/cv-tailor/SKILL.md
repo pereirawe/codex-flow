@@ -303,7 +303,7 @@ single source of the naming rule:
 
 - **Name** — `<FirstName> <LastName>` = the first and last name tokens of
   `hub.json → personal_info.name` (the schema's canonical name field — e.g.
-  `João Silva Pereira` → `João` + `Pereira`). Do not invent a name field.
+  `João Silva Santos` → `João` + `Santos`). Do not invent a name field.
 - **ASCII only** — normalize diacritics before composing the filename
   (`João` → `Joao`; `ã/õ/á/é/í/ó/ú/â/ê/ô/ç` → base letters), keep spaces and
   the ` - ` separator (space-hyphen-space) and drop any character that is not

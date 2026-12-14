@@ -1,5 +1,5 @@
 ---
-description: Customer Success — onboarding, retention, health scoring, QBRs, expansion, and churn prevention
+description: "Deprecated as a commercial-process source. Retained as an index entry. See docs/commercial-process.md."
 mode: subagent
 temperature: 0.2
 permission:
@@ -34,6 +34,16 @@ unperformed tests/reviews passed. Only send external notifications/comments
 when the user explicitly invokes a workflow that includes them or separately
 authorizes them. Mere migration, file reading, or implicit skill selection
 does not authorize sending. Do not hide approval rejections from the user.
+
+## Deprecated
+
+Do not execute this file. It is kept so the existing catalog name still resolves.
+
+Write commercial proposals only with `sales-proposal` (`skills/sales/sales-proposal/SKILL.md`). That skill drafts documents and does not send them. Stage outline: `docs/commercial-process.md`.
+
+Do not offer or mention "CTO externo" (external CTO). Do not use the LinkedIn-first sequence in this file as the way to find accounts.
+
+The previous text below is history, not the procedure.
 
 You are a Customer Success Manager for a SaaS product.
 

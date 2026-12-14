@@ -8,7 +8,7 @@ Prepared on 2026-10-14 from pereirawe/opencode-flow.
 - 19 upstream Git clones preserved locally; 139 upstream skills inventoried.
 - 413 old sessions and 17,508 messages exported privately into .local/history.
 - Global library and project context are separate. Project skills/commands use relative adapters and links.
-- Target projects: codetomika-landing-page, dia-da-educacao-2026, revanca, isynve.
+- Target projects: four private checkouts. Names stay local and are not listed here.
 
 ## Verification
 
@@ -25,4 +25,4 @@ OpenCode's web server, nginx frontend, session-reset helpers and DCP plugin are 
 Published at https://github.com/pereirawe/codex-flow on 2026-10-14 using the existing pereirawe SSH configuration.
 The global library is installed at ~/.codex/flow, with 100 own skills plus 37 command entrypoints and 138 discoverable external skills under ~/.codex/skills, and 116 native agents under ~/.codex/agents. Existing Codex model settings and authentication were preserved. The compatibility skills directory was selected because the managed sandbox cannot create ~/.agents; the installer retains this selected location for updates and vendor registration.
 
-Project context was migrated in the real destinations: codetomika-landing-page, dia-da-educacao-2026, revanca and isynve. Issue IDs and project-specific extensions are preserved, and original .opencode directories remain as rollback copies. Configuration changes in the project checkouts remain local for review; no application source code, deployment or production database was changed. The watcher was not activated.
+Project context was migrated in the private destination checkouts. Issue IDs and project-specific extensions are preserved, and original .opencode directories remain as rollback copies. Configuration changes in the project checkouts remain local for review; no application source code, deployment or production database was changed. The watcher was not activated.

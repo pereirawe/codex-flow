@@ -127,7 +127,8 @@ python3 ~/.codex/flow/scripts/commercial/proposal.py 2>&1 | head -3
 python3 ~/.codex/flow/scripts/lib-brand.py placeholders
 ```
 
-Skills: `cf-proposal-writer`, `cf-tech-spec`, `cf-consulta-cnpj`.
+Skills: `sales-proposal` (proposal drafts; `cf-proposal-writer` only redirects), `cf-tech-spec`, `cf-consulta-cnpj`.
+Stage outline: [`docs/commercial-process.md`](docs/commercial-process.md).
 
 ## Product reporting
 
@@ -177,7 +178,7 @@ here. Namespaced adapters read it and resolve resources from the clone.
 
 ```bash
 python3 scripts/flowctl.py export-history ~/.local/share/opencode/opencode.db
-python3 scripts/flowctl.py history --project revanca --query authentication
+python3 scripts/flowctl.py history --project example-project --query authentication
 ```
 
 $flow-history consults .local/history: an index, readable transcripts and raw

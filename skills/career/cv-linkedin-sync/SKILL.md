@@ -106,8 +106,8 @@ rejected as "not a Download My Data export directory".
    year; open-ended equals open-ended.
 6. **Organization/school matching** (`org_match`): normalized token sets
    equal OR the smaller set (≥ 3 tokens) fully contained in the larger one —
-   absorbs qualifiers such as "URBE - Universidad Rafael Belloso Chacín" vs
-   "Universidad Rafael Belloso Chacín".
+   absorbs qualifiers such as "North Campus - Example State University" vs
+   "Example State University".
 7. **Skill matching** (`skill_match`): normalized token sets equal OR one
    contained in the other when the larger side has ≥ 2 tokens ("MySQL & SQL"
    covers a LinkedIn-only "SQL"; "Git" never aliases "GitHub").

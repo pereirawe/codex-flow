@@ -104,9 +104,9 @@ assert_eq "$ws/.codex/known_issues.md" "$(resolve_tracker "$ws")" "final fallbac
 AIBOT_AUTHORS="alice,carol"
 assert_cmd_ok   "author *[bot] is aibot"        is_aibot_author "github-actions[bot]"
 assert_cmd_ok   "author in AIBOT_AUTHORS list"  is_aibot_author "carol"
-assert_cmd_ok   "author = local identity"       is_aibot_author "william" "william"
-assert_cmd_fail "common author is not aibot"    is_aibot_author "bob" "william"
-assert_cmd_fail "empty author"                  is_aibot_author "" "william"
+assert_cmd_ok   "author = local identity"       is_aibot_author "owner" "owner"
+assert_cmd_fail "common author is not aibot"    is_aibot_author "bob" "owner"
+assert_cmd_fail "empty author"                  is_aibot_author "" "owner"
 
 # --- slug / cursor state (BR 15) ---
 assert_eq "test_repo" "$(slug "test/repo")"   "slug converts / and : to _"

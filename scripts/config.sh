@@ -62,8 +62,9 @@ REVIEWER_COUNT="${REVIEWER_COUNT:-1}"
 #     statusMap?, authMode?}
 #   - `config/jira/defaults.json` (flow global) — baseUrl/email/statusMap/
 #     authMode only (never a portfolio-wide projectKey)
-# Product key map: `config/jira/registry.json` (see `scripts/jira-init.sh`,
-# `standards/jira.md`, skill `cf-jira`).
+# Product key map: gitignored `config/jira/registry.local.json`
+# (fallback `registry.json`, then committed `registry.example.json`).
+# See `scripts/jira-init.sh`, `standards/jira.md`, skill `cf-jira`.
 #
 # Default status map (statusMap in jira.json overrides, else these —
 # standards/jira-delivery-workflow.md):

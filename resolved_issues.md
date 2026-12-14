@@ -7,7 +7,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #4
 - Summary: Fixed and landed via PR #24; GitHub issue #4 closed. Local tracker archived after wave closeout.
@@ -17,7 +17,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #5
 - Summary: Fixed and landed via PR #25; GitHub issue #5 closed. Local tracker archived after wave closeout.
@@ -27,7 +27,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #6
 - Summary: Fixed and landed via PR #25; GitHub issue #6 closed. Local tracker archived after wave closeout.
@@ -37,7 +37,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #7
 - Summary: Fixed and landed via PR #24; GitHub issue #7 closed. Local tracker archived after wave closeout.
@@ -47,7 +47,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #8
 - Summary: Fixed and landed via PR #26; GitHub issue #8 closed. Local tracker archived after wave closeout.
@@ -57,7 +57,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #9
 - Summary: Fixed and landed via PR #26; GitHub issue #9 closed. Local tracker archived after wave closeout.
@@ -67,7 +67,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #10
 - Summary: Fixed and landed via PR #26; GitHub issue #10 closed. Local tracker archived after wave closeout.
@@ -77,7 +77,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #11
 - Summary: Fixed and landed via PR #26; GitHub issue #11 closed. Local tracker archived after wave closeout.
@@ -87,7 +87,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #12
 - Summary: Fixed and landed via PR #27; GitHub issue #12 closed. Local tracker archived after wave closeout.
@@ -97,7 +97,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #13
 - Summary: Fixed and landed via PR #27; GitHub issue #13 closed. Local tracker archived after wave closeout.
@@ -107,7 +107,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #14
 - Summary: Fixed and landed via PR #27; GitHub issue #14 closed. Local tracker archived after wave closeout.
@@ -117,7 +117,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: medium
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #15
 - Summary: Fixed and landed via PR #25; GitHub issue #15 closed. Local tracker archived after wave closeout.
@@ -127,7 +127,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: low
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #16
 - Summary: Fixed and landed via PR #24; GitHub issue #16 closed. Local tracker archived after wave closeout.
@@ -137,7 +137,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: low
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #17
 - Summary: Fixed and landed via PR #24; GitHub issue #17 closed. Local tracker archived after wave closeout.
@@ -147,7 +147,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: -
 - Severity: low
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #18
 - Summary: Fixed and landed via PR #24; GitHub issue #18 closed. Local tracker archived after wave closeout.
@@ -157,7 +157,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=- review=- qa=- publish=0h total=22h
 - Severity: low
 - Type: chore
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 2
 - Remote: #20
 - Summary: Comandos Git rotineiros e operações de rede repetem solicitações de autorização. Disponibilizar configuração explícita de desenvolvimento com approval_policy on-request, sandbox workspace-write e network_access true; aplicar apenas por opt-in autorizado, preservando configurações pessoais existentes. — -
@@ -167,7 +167,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=- review=- qa=- publish=0h total=-
 - Severity: high
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #3
 - Summary: O próximo ID usa o último ID ativo, sem calcular o máximo e sem consultar resolved_issues.md. Ordem diferente e concorrência também podem gerar duplicatas. — -
@@ -177,7 +177,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=- review=- qa=- publish=0h total=-
 - Severity: high
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #2
 - Summary: Os quatro loops prescrevem issue-lint.sh --strict <id>; scripts/issue-lint.sh:20 aceita apenas <id> --strict. A incompatibilidade também está nos agentes TOML. — -
@@ -187,7 +187,7 @@ Issues resolved from `known_issues.md`. See `standards/resolved-issue.md` for fo
 - Durations: backlog=- waiting=- dev=- review=- qa=- publish=0h total=-
 - Severity: high
 - Type: bug
-- Report: William Pereira
+- Report: OWNER_NAME
 - Reviewers: 3
 - Remote: #1
 - Summary: PR OPEN/UNKNOWN apenas desliga o fechamento remoto; Jira terminal, arquivamento e remoção do tracker continuam. GitLab não verifica merge e ausência de PR não impede fechamento. — -

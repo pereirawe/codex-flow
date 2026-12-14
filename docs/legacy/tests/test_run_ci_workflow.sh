@@ -175,8 +175,8 @@ assert_eq "0" "$(is_aibot_author "aibot[bot]"; echo $?)" \
   "is_aibot_author: [bot] suffix detected"
 
 # Test: real user is NOT the aibot
-setup_env "$TMP/ws2" "william_pereira"
-assert_eq "1" "$(is_aibot_author "william_pereira"; echo $?)" \
+setup_env "$TMP/ws2" "OWNER_NAME"
+assert_eq "1" "$(is_aibot_author "OWNER_NAME"; echo $?)" \
   "is_aibot_author: real user rejected"
 
 # Test: empty author is NOT the aibot

@@ -35,7 +35,7 @@ Use `$HOME/.codex/flow/known_issues.md` for opencode config-level issues.
 - Severity: low
 - Priority: medium
 
-- Report: william_pereira
+- Report: OWNER_NAME
 - Base branch: main
 - Reviewers: 1 (runtime)
 - Remote: #205

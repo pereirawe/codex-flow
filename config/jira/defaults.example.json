@@ -1,5 +1,5 @@
 {
-  "baseUrl": "https://codetomika.atlassian.net",
+  "baseUrl": "https://example.atlassian.net",
   "email": "you@example.com",
   "sprintDefaultWeeks": 2,
   "statusMap": {

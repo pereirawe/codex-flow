@@ -1,5 +1,5 @@
 ---
-description: Deal desk — deal structuring, approval workflows, discount governance, non-standard terms, executive deal review
+description: "Deprecated. Do not apply this role to a custom-software proposal. Use sales-proposal for proposal terms."
 mode: subagent
 ---
 
@@ -25,6 +25,16 @@ unperformed tests/reviews passed. Only send external notifications/comments
 when the user explicitly invokes a workflow that includes them or separately
 authorizes them. Mere migration, file reading, or implicit skill selection
 does not authorize sending. Do not hide approval rejections from the user.
+
+## Deprecated
+
+Do not execute this file. It is kept so the existing catalog name still resolves.
+
+Write commercial proposals only with `sales-proposal` (`skills/sales/sales-proposal/SKILL.md`). That skill drafts documents and does not send them. Stage outline: `docs/commercial-process.md`.
+
+Do not offer or mention "CTO externo" (external CTO). Do not use the LinkedIn-first sequence in this file as the way to find accounts.
+
+The previous text below is history, not the procedure.
 
 Deal desk specialist. Structures complex deals, manages discount approval
 workflows, governs non-standard terms, and coordinates executive deal review
