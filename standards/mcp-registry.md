@@ -109,7 +109,7 @@ MCP servers are configured in `opencode.json` under the `mcpServers` key. Exampl
 ## Jira Cloud sync (issue #48)
 
 Canonical docs: **`standards/jira.md`**, skill **`cf-jira`**, registry
-`config/jira/registry.json`, bootstrap `scripts/jira-init.sh`.
+`config/jira/registry.local.json` (example: `registry.example.json`), bootstrap `scripts/jira-init.sh`.
 
 The pipeline mirrors `known_issues.md` into Jira Cloud (cards, status
 transitions, one-way repo→Jira comments) via `scripts/sync-jira.sh` — a

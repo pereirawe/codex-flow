@@ -58,7 +58,7 @@ The generated report is written as Markdown and rendered to **HTML + PDF**:
 
 The PDF must be produced with the same pipeline as the proposal/spec
 (`~/.codex/flow/scripts/shared/convert-md.sh`), which inlines the
-Codetomika logo and the Gantt SVG as data URIs — so the PDF is self-contained.
+project logo and the Gantt SVG as data URIs — so the PDF is self-contained.
 
 ## Required report sections (client standard)
 
@@ -72,9 +72,9 @@ Order is deliberate — the client reads value first, then details.
 3. **Cálculo de % concluído (por horas)** — table mapping proposal modules →
    hours → status → estimated % delivered. The % must come from **hours**, not
    from issue count (issue count is an internal metric). Show the running total
-   (X h / 474 h contratadas) and the derived global %.
+   (X h / N h contracted) and the derived global %.
 4. **Cronograma (Gantt)** — rendered Gantt (see §Gantt) with current date
-   marker, milestones (from the proposal: 19/09, 01/10, 20/10, 24/10, 31/10),
+   marker, milestones taken from the proposal,
    and visual status per phase (done / active / at risk / not started).
 5. **O que já foi entregue** — issues resolved + frontend work delivered by the
    Lovable platform, grouped by phase/module, with the issue numbers.
@@ -82,19 +82,19 @@ Order is deliberate — the client reads value first, then details.
    critical open, rate of closure (last 7 days), % resolved vs % by hours
    (explain the gap), test status.
 7. **Tarefas não mapeadas** (mandatory) — explicit table of tasks done/in
-   progress that were NOT in the proposal/issues (e.g. WhatsApp/Meta number
-   connection, Twilio connection, QR reader, event capture, WhatsApp group CTA).
+   progress that were NOT in the proposal/issues (e.g. a third-party
+   integration that was never quoted).
    Each row: tarefa, status real, por que não estava mapeada, impacto.
 8. **Riscos ativos e dependências** — deadlocks (external inputs from the
-   client, e.g. Twilio templates, Meta approval) with the date they were due.
+   client, e.g. an external approval) with the date they were due.
 9. **Próximos passos (2 semanas)** — ordered by the proposal Gantt.
 
 ## Logo
 
-- Use `docs/assets/logo/logo-blue.png` (30.9 KB — fits the 512 KiB data-URI
+- Use the project logo under `docs/assets/logo/` (must fit the 512 KiB data-URI
   limit of `convert-md.py`). Reference it relative to the report:
-  `![Codetomika](./assets/logo-blue.png)`.
-- Copy the logo into `docs/progress/assets/logo-blue.png` when generating.
+  `![Logo](./assets/logo.png)`.
+- Copy the logo into `docs/progress/assets/logo.png` when generating.
 - Never invent a logo; if the asset is missing, warn instead of fabricating.
 
 ## Gantt
@@ -103,7 +103,7 @@ Order is deliberate — the client reads value first, then details.
   rendered offline with
   `~/.codex/flow/scripts/shared/convert-mermaid.sh <in.mmd> <out.svg>`
   (Chrome headless, vendored mermaid, offline-safe).
-- The proposal Gantt (`docs/example-project.md` §5) is the **base**;
+- The project proposal Gantt is the **base**;
   add the current date as a vertical marker (`todayMarker`) and set `done`/
   `active`/`crit` per phase based on the real issue status.
 - The SVG is referenced in the MD as `![Gantt](./assets/<name>.svg)` so

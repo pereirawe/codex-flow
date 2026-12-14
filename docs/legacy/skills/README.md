@@ -122,7 +122,7 @@ Native (`skills/career/` — resume optimization & LinkedIn flow; backed by
 | `competitor-intelligence` | Competitor profiling, positioning gaps, comparison pages |
 | `ab-testing` | Experiment design, statistical analysis, growth programs |
 | `launch` | Product launch strategy, multi-channel distribution |
-| `cold-email` | B2B outreach sequences, deliverability, reply optimization |
+| `cold-email` | Deprecated copy. Do not use for new outreach. See `docs/commercial-process.md` |
 | `influencer-marketing` | Creator partnerships, ambassador programs, measurement |
 | `public-relations` | Media outreach, press releases, crisis comms, thought leadership |
 
@@ -140,10 +140,11 @@ Native (`skills/career/` — resume optimization & LinkedIn flow; backed by
 
 | Skill | Purpose |
 |-------|---------|
+| `sales-proposal` | Commercial proposal drafts. Source of truth. Does not send |
 | `sales-pipeline` | CRM ops, forecasting, MEDDIC, velocity analysis |
-| `prospecting` | Lead gen, account research, ICP targeting, social selling |
+| `prospecting` | Deprecated. Do not use the LinkedIn-first sequence |
 | `sales-enablement` | Collateral, decks, objection handling (LAER) |
-| `proposals` | Proposal writing, pricing, negotiation strategy |
+| `proposals` | Deprecated. Use `sales-proposal` |
 | `account-management` | Expansion, retention, QBRs, health scoring |
 | `sales-psychology` | Buyer behavior, cognitive biases, rapport dynamics |
 
@@ -162,8 +163,8 @@ Native (`skills/career/` — resume optimization & LinkedIn flow; backed by
 
 | Skill | Purpose |
 |-------|---------|
-| `pricing-strategist` | Pricing models, packaging, discount governance |
-| `deal-desk` | Deal structuring, approval workflows, margin protection |
+| `pricing-strategist` | Deprecated. Proposal terms are in `sales-proposal` |
+| `deal-desk` | Deprecated. Proposal terms are in `sales-proposal` |
 | `partnerships-architect` | Channel partnerships, alliances, co-selling |
 | `channel-economics` | Partner margins, incentives, tier programs |
 | `commercial-forecasting` | Pipeline-to-revenue, bookings forecast, scenario planning |

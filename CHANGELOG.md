@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Jira (global)
-- Skill `cf-jira`, standard `standards/jira.md`, portfolio `config/jira/registry.json`
+- Skill `cf-jira`, standard `standards/jira.md`, portfolio `config/jira/registry.example.json` (real map: gitignored `registry.local.json`)
 - `scripts/jira-init.sh` bootstraps `.codex/jira.json` from registry + defaults
 - `jira_config_load` falls back to `config/jira/defaults.json` for baseUrl/email
 - `$flow-sync-jira` / `mcp-registry.md` point at the shared Jira docs

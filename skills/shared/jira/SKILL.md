@@ -2,10 +2,11 @@
 compatibility: Codex with local shell tools; Cursor with Atlassian MCP optional
 name: cf-jira
 description: >-
-  Global Jira Cloud integration for Codex Flow — portfolio project map on
-  example.atlassian.net, Atlassian Rovo MCP usage, .codex/jira.json setup,
-  and known_issues sync via sync-jira.sh. Use when connecting any repo to Jira,
-  creating spaces/boards/issues, or running flow-sync-jira.
+  Global Jira Cloud integration for Codex Flow — local portfolio map
+  (gitignored config/jira/registry.local.json), Atlassian Rovo MCP usage,
+  .codex/jira.json setup, and known_issues sync via sync-jira.sh. Use when
+  connecting any repo to Jira, creating spaces/boards/issues, or running
+  flow-sync-jira.
 ---
 
 ## Codex runtime contract
@@ -36,12 +37,13 @@ does not authorize sending. Do not hide approval rejections from the user.
 - Wire a repo to Jira or choose the right project key
 - Create/search/update Jira issues from the agent (Atlassian MCP)
 - Bootstrap `.codex/jira.json` or run `$flow-sync-jira`
-- Add a new product to the Codetomika Jira site
+- Add a new product to the Jira site
 
 ## Required reading
 
 1. `~/.codex/flow/standards/jira.md` — config resolution, status map, MCP scopes
-2. `~/.codex/flow/config/jira/registry.json` — keys ↔ local repos
+2. `~/.codex/flow/config/jira/registry.local.json` — keys ↔ local repos
+   (copy from `registry.example.json`; do not commit the local file)
 
 ## Tooling
 
@@ -61,18 +63,20 @@ does not authorize sending. Do not hide approval rejections from the user.
 Requires `config/jira/defaults.json` (copy from `defaults.example.json`) and
 `export JIRA_API_TOKEN=...` for sync. Never put the token in JSON.
 
-## Portfolio keys (Codetomika site)
+## Portfolio keys
+
+The committed example is `config/jira/registry.example.json` (`EX` /
+`example-project`, lead `OWNER_NAME`). The real map — site URL, cloud id,
+account id, product names, and repo folders — belongs in gitignored
+`config/jira/registry.local.json`. Copy the example and fill it in. Do not
+commit that file. `jira-init.sh` reads local, then a legacy `registry.json`
+if you still have one, then the example.
 
 | Key | Product |
 |-----|---------|
-| EX | example-project (engineering) |
-| EX | Marketing & Leads |
-| EX | example-project |
-| EX | example-project |
-| EX | example-project |
 | EX | example-project |
 
-Update `config/jira/registry.json` when adding products; keep one key per product.
+Update `config/jira/registry.local.json` when adding products; keep one key per product.
 
 ## Creating Jira spaces
 
@@ -86,7 +90,7 @@ Canonical English columns/statuses + **2-week sprints**:
 `~/.codex/flow/standards/jira-delivery-workflow.md`.
 
 Board (visible): **To Do → In Progress → In Review → Done → Published**.  
-**Backlog** stays off the board. Apply when onboarding EX/EX/EX/… and update
+**Backlog** stays off the board. Apply when onboarding each portfolio space and update
 each project `.codex/jira.json` `statusMap` accordingly.
 
 **Rule:** Jira adopts the `known_issues` English status model on **every**

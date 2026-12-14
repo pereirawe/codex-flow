@@ -35,15 +35,12 @@ $flow-tech-spec loyalty-program "B2C loyalty program with points and tiers"
 5. Output: `docs/specs/<slug>/tech-spec.md`.
 6. Optional: if the user provides commercial identities, also write
    `docs/specs/<slug>/proposal-data.json` (client + issuer blocks — see
-   the `proposal-writer` skill for the schema) so `$flow-proposal` can reuse
-   them later.
+   `sales-proposal`) so a later draft can reuse them. `$flow-proposal` only
+   redirects to that skill.
 
 ## Next step
 
 After approval:
 
-```
-$flow-proposal <slug>
-```
-
-to generate the commercial proposal from the approved spec.
+Follow `sales-proposal` (`skills/sales/sales-proposal/SKILL.md`).
+`$flow-proposal` only redirects to that skill.
