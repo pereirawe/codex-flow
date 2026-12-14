@@ -79,30 +79,6 @@ Migrate and move a project -> issues and local skill links remain readable.
 Untrusted multiline comment -> cannot authorize its author.
 - Suggested fix: -
 
-### 22. Documentar a família de Grok Bots e a ligação com os agentes Codex
-- Status: in-progress
-- Opened: 2026-11-14
-- Ready: -
-- Started: 2026-11-14
-- In review: -
-- In QA: -
-- In publish: -
-- Type: doc
-- Severity: low
-- Report: Codex
-- Base branch: main
-- Reviewers: 1 (qa)
-- Remote: -
-- Jira: -
-- PR: #22
-- Location: grok-bots/README.md
-- Description: Documentar os assistentes pessoais do app Grok Bot, o roteamento pelo Ika e o reúso dos agentes de currículo pela Aga, sem dados pessoais.
-- Impact: Leitores do repositório público passam a distinguir Grok Bots de agentes Codex.
-- Business rules: A pasta grok-bots descreve papéis. Ficam de fora nomes de membros da Igreja, dados financeiros, telefone, e-mail, salário, processos, dados de saúde, IDs de bots e IDs de pastas. Grok Bots não entram no catalog/agents.json.
-- Acceptance criteria: Cada bot tem página com papel, acionamento, skills, rotinas, limites e ligação com os agentes. O índice, o README raiz, architecture.md e agents/README.md apontam para a família. validate.py continua passando.
-- Tests: -
-- Suggested fix: -
-
 ### 23. Make sales-proposal the commercial proposal skill
 
 - Status: in-progress

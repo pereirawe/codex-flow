@@ -98,7 +98,7 @@ portfolio project. Never rewrite `statusMap` to match Spanish/legacy TMP names â
 rename the board statuses instead.
 
 **Full onboard playbook** (TMP backlog/sprints API, columns UI, known_issues sync,
-GitHub for Atlassian + Target Columns, Grok bots): Cursor skill `jira-delivery-onboard`
+GitHub for Atlassian + Target Columns): Cursor skill `jira-delivery-onboard`
 (`~/.cursor/skills/jira-delivery-onboard/` and user Agent Store).
 
 ## Issue tracker field
